@@ -11,7 +11,7 @@
 //
 // Leave both strings empty ("") to run in 100% Free Local-First Offline Mode.
 window.LD_CLOUD_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://gudtksmvtzcszniwuzue.supabase.co",
+  supabaseAnonKey: "sb_publishable_dvbqFg47WpnY6c9oZEerVQ_UKTy0L5l",
   appName: "Little Discoveries"
 };

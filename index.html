@@ -249,6 +249,27 @@ th{background:var(--cream2)}
 .badge-infant{background:#FCE8F3;color:#9B2C6E;border:1px solid #F5C2DF}
 .badge-primary{background:#E8EEFC;color:#2E4A8F;border:1px solid #C4D4F7}
 .badge-capstone{background:#EDE7F6;color:#512DA8;border:1px solid #D1C4E9}
+
+/* === SEAMLESS AUTH GATE & CALM DECLUTTERED UI === */
+.auth-gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#EEF4ED 0%,#FAF8F5 55%,#FFF9EB 100%);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.auth-gate.open{display:flex}
+.auth-card{width:100%;max-width:440px;background:#fff;border:1px solid #DDE7DC;border-radius:22px;padding:28px 26px;box-shadow:0 20px 50px rgba(45,62,50,.10)}
+.calm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+.calm-tab{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--slate);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.calm-tab.active{background:var(--sage-dark);color:#fff;border-color:var(--sage-dark)}
+.calm-panel{display:none}
+.calm-panel.active{display:block}
+details.calm-drawer{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px 16px;margin-top:12px}
+details.calm-drawer>summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--slate);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.calm-drawer>summary::-webkit-details-marker{display:none}
+details.calm-drawer>summary::after{content:'▾';font-size:14px;color:var(--slate2);transition:transform .15s}
+details.calm-drawer[open]>summary::after{transform:rotate(180deg)}
+details.calm-drawer .drawer-body{margin-top:12px}
+.acct-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #CFE0CE;background:#F4F9F3;color:#2E5939;font-size:12.5px;font-weight:700;cursor:pointer}
+.acct-dot{width:8px;height:8px;border-radius:50%;background:#4CAF50;display:inline-block}
+.acct-dot.warn{background:#E9A84C}
+.acct-dot.off{background:#9AA59D}
+
 </style>
 </head>
 <body>
@@ -349,90 +370,109 @@ th{background:var(--cream2)}
       <div class="searchbox"><span>🔍</span><input id="globalSearch" placeholder="Search activities, materials, e.g. cardboard, cars, rainy day..."></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span class="chip chip-sage" id="topAgeChip">—</span>
-        <button class="btn btn-outline btn-small" id="pwaInstallBtn" style="display:none" onclick="installApp()">📲 Install App</button>
-        <button class="btn btn-outline btn-small" id="cloudSyncBtn" onclick="openCloudSyncModal()" title="Free Multi-Device Cloud Database Sync">☁️ Cloud Sync</button>
-        <button class="btn btn-outline btn-small" onclick="openPrivacyModal()" title="100% Private Local-First">🔒 Private</button>
-        <button class="btn btn-outline btn-small" onclick="showView('explore')">Explore</button>
-        <button class="btn btn-primary btn-small" onclick="openCustomModal()">+ Custom Activity</button>
+        <button class="btn btn-outline btn-small" id="pwaInstallBtn" style="display:none" onclick="installApp()">📲 Install</button>
+        <button class="acct-pill" id="cloudSyncBtn" onclick="openCloudSyncModal()" title="Account &amp; Cloud Sync"><span class="acct-dot off"></span> Account</button>
+        <button class="btn btn-primary btn-small" onclick="openCustomModal()">+ Custom</button>
       </div>
     </div>
 
     <!-- DASHBOARD -->
     <section id="view-dashboard" class="view active">
       <div id="dashWelcome"></div>
-      <div class="grid2" style="margin-top:18px">
+      <div class="grid2" style="margin-top:16px;align-items:start">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:18px">☀️ Today’s Learning Opportunities</h3><span class="chip chip-mustard" id="todayThemeChip"></span></div>
-          <p style="font-size:13px;color:var(--slate2);margin:6px 0 12px">3–5 optional ideas. Never forced. Repeat what they love.</p>
-          <div id="todayList" style="display:flex;flex-direction:column;gap:12px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 style="font-size:18px">☀️ Today’s Age-Matched Activities</h3>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="chip chip-mustard" id="todayThemeChip"></span>
+              <button class="btn btn-outline btn-small" onclick="refreshTodayMix()" title="Load 5 fresh age-matched activities">↻ Fresh</button>
+            </div>
+          </div>
+          <p style="font-size:13px;color:var(--slate2);margin:6px 0 12px">5 calm, age-appropriate ideas for today. Never forced — repeat what they love.</p>
+          <div id="todayList" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;flex-direction:column;gap:14px">
           <div class="card">
-            <h3 style="font-size:16px;margin-bottom:10px">📊 Daily Progress <span style="font-weight:400;font-size:12px;color:var(--slate2)">(no scores, no rankings)</span></h3>
+            <h3 style="font-size:16px;margin-bottom:10px">📊 Today’s Progress <span style="font-weight:400;font-size:12px;color:var(--slate2)">(zero pressure)</span></h3>
             <div id="dailyProgress"></div>
           </div>
           <div class="card">
-            <h3 style="font-size:16px;margin-bottom:8px">📅 This Week’s Theme</h3>
+            <h3 style="font-size:16px;margin-bottom:8px">📅 This Week &amp; Month</h3>
             <div id="weekPreview"></div>
-          </div>
-          <div class="card">
-            <h3 style="font-size:16px;margin-bottom:8px">🌙 This Month We’re Working Toward</h3>
+            <div style="border-top:1px dashed var(--line);margin:10px 0"></div>
             <div id="monthPreview"></div>
           </div>
         </div>
       </div>
-      <div id="dashArticlePreview" style="margin-top:18px"></div>
-      <div class="card" style="margin-top:18px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div><h3 style="font-size:16px">💬 Quick Everyday Conversation Games (Zero Prep)</h3><p style="font-size:12.5px;color:var(--slate2)">Playful language moments for meals, walks, bath time &amp; bedtime — no toys or quizzing needed.</p></div>
-          <button class="btn btn-outline btn-small" onclick="shuffleConvGames()">↻ More Ideas</button>
-        </div>
-        <div class="grid3" id="convGamesGrid"></div>
+
+      <!-- CALM TABBED HUB (replaces 9 stacked cards with 1 tidy view at a time) -->
+      <div class="calm-tabs" id="dashCalmTabs">
+        <button class="calm-tab active" data-dtab="gps" onclick="setDashTab('gps')">📍 Where We Are</button>
+        <button class="calm-tab" data-dtab="habits" onclick="setDashTab('habits')">🌟 Daily Habits &amp; Prompt</button>
+        <button class="calm-tab" data-dtab="diy" onclick="setDashTab('diy')">📦 Age-Matched DIY</button>
+        <button class="calm-tab" data-dtab="talk" onclick="setDashTab('talk')">💬 Talk &amp; Calm Scripts</button>
+        <button class="calm-tab" data-dtab="more" onclick="setDashTab('more')">🔁 Favorites &amp; Seasonal</button>
       </div>
-      <div class="card" style="margin-top:18px;background:linear-gradient(135deg,#EFF7EE,#FFFDF5);border:1.5px solid #B8D4B2">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <div>
-            <span class="chip chip-sage" style="margin-bottom:4px">✨ 5 WHOLE-CHILD PILLARS · 100% OFFLINE</span>
-            <h3 style="font-size:17px">Build a 3-Step Personalized Seasonal Activity Guide &amp; View Mastery Card</h3>
-            <p style="font-size:13px;color:var(--slate2);margin-top:2px">Instantly curate 10 balanced next-up activities across Movement, Language, Practical Life, Discovery &amp; Heart — matched to age, season, and your child’s Mastery Progress Card.</p>
+
+      <div class="calm-panel active" id="dpanel-gps">
+        <div id="dashWhereAmIBox"></div>
+      </div>
+
+      <div class="calm-panel" id="dpanel-habits">
+        <div id="dashExcellenceBox"></div>
+      </div>
+
+      <div class="calm-panel" id="dpanel-diy">
+        <div class="card" style="background:linear-gradient(135deg,#FFFDF6,#F3F8F1);border-color:#D6E6D3">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <div>
+              <h3 style="font-size:17px">📦 Cardboard DIY Studio — Age-Matched Picks</h3>
+              <p style="font-size:13px;color:var(--slate2);margin-top:2px">Simple learning boards made from household cardboard — filtered for your child’s stage.</p>
+            </div>
+            <button class="btn btn-primary btn-small" onclick="showView('diy')">All 136 DIY Boards →</button>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" onclick="openSeasonalBuilder()">✨ Build Seasonal Guide</button>
-            <button class="btn btn-outline" onclick="showView('progress')">📋 Open Mastery Progress Card →</button>
-          </div>
+          <div class="grid3" id="dashDiyPreview"></div>
         </div>
       </div>
 
-      <div class="card" style="margin-top:18px;background:linear-gradient(135deg,#F9FBF7,#FFFDF6);border-color:#D6E6D3">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div><h3 style="font-size:16px">💛 Calm Toddler Communication — “Instead of This → Try Saying This”</h3><p style="font-size:12.5px;color:var(--slate2)">Kind, clear, respectful scripts for real toddler moments (tantrums, limits, transitions &amp; bedtime).</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-outline btn-small" onclick="shuffleDashScript()">↻ Another Script</button>
-            <button class="btn btn-primary btn-small" onclick="showView('resources')">Open All 16 Scripts &amp; Room Setup →</button>
+      <div class="calm-panel" id="dpanel-talk">
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div><h3 style="font-size:16px">💬 Quick Everyday Conversation Games</h3><p style="font-size:12.5px;color:var(--slate2)">Zero-prep word play for meals, walks &amp; bath time.</p></div>
+            <button class="btn btn-outline btn-small" onclick="shuffleConvGames()">↻ More Ideas</button>
+          </div>
+          <div class="grid3" id="convGamesGrid"></div>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,#F9FBF7,#FFFDF6);border-color:#D6E6D3">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div><h3 style="font-size:16px">💛 Calm Toddler Scripts (“Instead of This → Try Saying This”)</h3></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-outline btn-small" onclick="shuffleDashScript()">↻ Another</button>
+              <button class="btn btn-primary btn-small" onclick="showView('resources')">All 16 Scripts →</button>
+            </div>
+          </div>
+          <div id="dashScriptSpot"></div>
+        </div>
+      </div>
+
+      <div class="calm-panel" id="dpanel-more">
+        <div id="dashArticlePreview" style="margin-bottom:14px"></div>
+        <div class="card" style="margin-bottom:14px;background:linear-gradient(135deg,#EFF7EE,#FFFDF5);border:1.5px solid #B8D4B2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <h3 style="font-size:16px">✨ Build a Personalized Seasonal Guide &amp; View Mastery Card</h3>
+              <p style="font-size:13px;color:var(--slate2);margin-top:2px">10 balanced next-up activities across all 5 Whole-Child Pillars.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-small" onclick="openSeasonalBuilder()">✨ Seasonal Guide</button>
+              <button class="btn btn-outline btn-small" onclick="showView('progress')">📋 Mastery Card →</button>
+            </div>
           </div>
         </div>
-        <div id="dashScriptSpot"></div>
-      </div>
-      <div class="card" style="margin-top:18px;background:linear-gradient(135deg,#FFFDF6,#F3F8F1);border-color:#D6E6D3">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <div>
-            <h3 style="font-size:17px">📦 Cardboard DIY Studio — All 136 Hands-On Learning Boards</h3>
-            <p style="font-size:13px;color:var(--slate2);margin-top:2px">Counting boards, shape/colour sliders, matching puzzles, lacing cards, tracing paths &amp; zip-bag sensory kits made from household cardboard.</p>
-          </div>
-          <button class="btn btn-primary btn-small" onclick="showView('diy')">Open All 136 DIY Boards →</button>
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:10px">🔁 What to Repeat &amp; What They’ve Explored</h3>
+          <div id="repeatSection" style="display:flex;gap:8px;flex-wrap:wrap"></div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <button class="chip badge-now" onclick="showView('diy');quickDiyAge('NOW')">🟢 18–24 mo Ready (21)</button>
-          <button class="chip badge-adapt" onclick="showView('diy');quickDiyAge('ADAPT')">🟡 24–30 mo Adapt (44)</button>
-          <button class="chip badge-later" onclick="showView('diy');quickDiyAge('LATER')">🔵 3–4+ yrs Preschool (71)</button>
-        </div>
-        <div class="grid3" id="dashDiyPreview"></div>
-      </div>
-      <div id="dashWhereAmIBox"></div>
-      <div id="dashExcellenceBox"></div>
-      <div class="card" style="margin-top:18px">
-        <h3 style="font-size:16px;margin-bottom:10px">🔁 What to Repeat &amp; What They’ve Explored</h3>
-        <div id="repeatSection" style="display:flex;gap:8px;flex-wrap:wrap"></div>
       </div>
     </section>
 
@@ -444,11 +484,20 @@ th{background:var(--cream2)}
 
     <!-- DAILY -->
     <section id="view-daily" class="view">
-      <div class="view-head"><h2>Daily Activities</h2><p>Blends Everyday Play and Cardboard DIY activities. Complete, skip, move to another day, repeat, replace, or add your own. Missed days are not failures.</p></div>
-      <div id="dailyRoutineStrip" style="margin-bottom:16px"></div>
+      <div class="view-head"><h2>Today’s Activities</h2><p>Calm, strictly age-matched activities for your child today. Tap any card for step-by-step guidance — missed days are never failures.</p></div>
       <div id="dailyContent"></div>
-      <div id="dailyExcellenceBox"></div>
-      <div id="dailyWordLabBox"></div>
+      <details class="calm-drawer">
+        <summary>🗣️ Today’s 3-Word Mini-Lesson &amp; 120-Word Lab</summary>
+        <div class="drawer-body"><div id="dailyWordLabBox"></div></div>
+      </details>
+      <details class="calm-drawer">
+        <summary>🌟 Age-Matched Daily Habits, 1-Min Prompt &amp; Rhythm</summary>
+        <div class="drawer-body"><div id="dailyExcellenceBox"></div></div>
+      </details>
+      <details class="calm-drawer">
+        <summary>🃏 Visual Routine Strip (Calm Transitions)</summary>
+        <div class="drawer-body"><div id="dailyRoutineStrip"></div></div>
+      </details>
     </section>
 
     <!-- WEEKLY -->
@@ -792,6 +841,16 @@ th{background:var(--cream2)}
       <button class="btn btn-outline btn-small" onclick="closeModal('addChildModal')">Cancel</button>
       <button class="btn btn-primary btn-small" onclick="saveNewChildProfile()">Create Profile 🌱</button>
     </div>
+  </div>
+</div>
+<div class="auth-gate" id="authGateOverlay">
+  <div class="auth-card">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#7C9885,#5E7B68);color:#fff;font-size:28px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 8px 20px rgba(94,123,104,.25)">🌱</div>
+      <h1 style="font-size:24px;color:var(--slate);margin:0">Little Discoveries</h1>
+      <p style="font-size:13.5px;color:var(--slate2);margin:6px 0 0;line-height:1.5">Your family’s private, age-matched 0–6y home learning plan — automatically saved across every device.</p>
+    </div>
+    <div id="authGateInner"></div>
   </div>
 </div>
 <div class="modal-overlay" id="cloudSyncModal">
@@ -5593,7 +5652,7 @@ function useSampleProfile(){
  document.getElementById('onboarding').classList.remove('open');
  renderActiveView(); toast('Exploring with sample profile (edit anytime in Settings) 🌱');
 }
-function checkOnboarding(){ if(!state.child){document.getElementById('onboarding').classList.add('open'); renderOnboardingLists()} }
+function checkOnboarding(){ if(typeof shouldShowAuthGate==='function' && shouldShowAuthGate()){ openAuthGate(); return; } if(!state.child){document.getElementById('onboarding').classList.add('open'); renderOnboardingLists()} }
 
 // ============ NAVIGATION (LAZY ACTIVE-VIEW RENDERING) ============
 let activeView='dashboard';
@@ -8154,13 +8213,20 @@ function renderWhereAmIGPS(){
 
 
 
-// ============ ZERO-DEPENDENCY SUPABASE CLOUD AUTH & POSTGRESQL SYNC ENGINE ============
+// ============ CALM DASHBOARD TAB SWITCHER ============
+function setDashTab(tab){
+ document.querySelectorAll('#dashCalmTabs .calm-tab').forEach(b=>b.classList.toggle('active', b.dataset.dtab===tab));
+ document.querySelectorAll('#view-dashboard .calm-panel').forEach(p=>p.classList.toggle('active', p.id==='dpanel-'+tab));
+}
+
+// ============ ZERO-DEPENDENCY SUPABASE MULTI-USER AUTH & POSTGRESQL SYNC ENGINE ============
 var CLOUD_SESSION_KEY='ld_cloud_session_v1';
 var CLOUD_OVERRIDE_KEY='ld_cloud_override_v1';
+var CLOUD_GUEST_KEY='ld_cloud_guest_v1';
 var cloudSession=null;
 var cloudSyncStatus='local'; // 'local' | 'ready' | 'syncing' | 'synced' | 'offline' | 'error'
 var cloudLastSync='';
-var cloudAuthMode='signin'; // 'signin' | 'signup'
+var cloudAuthMode='signin'; // 'signin' | 'signup' | 'reset'
 var _cloudPushTimer=null;
 
 function getCloudConfig(){
@@ -8170,6 +8236,40 @@ function getCloudConfig(){
  const url=String(ov.supabaseUrl||cfg.supabaseUrl||'').trim().replace(/\/+$/,'');
  const key=String(ov.supabaseAnonKey||cfg.supabaseAnonKey||'').trim();
  return {url, key, configured:!!(url && key)};
+}
+
+function isGuestDismissed(){
+ try{ return localStorage.getItem(CLOUD_GUEST_KEY)==='1'; }catch(e){ return false; }
+}
+
+function shouldShowAuthGate(){
+ const cfg=getCloudConfig();
+ if(!cfg.configured) return false;
+ if(cloudSession && cloudSession.access_token) return false;
+ if(isGuestDismissed()) return false;
+ return true;
+}
+
+function freshEmptyState(){
+ return {
+  child:null, profiles:[], activeProfileId:'', saved:[], liked:[], completed:{}, mastery:{},
+  journal:[], schedule:{}, weekPlan:{}, todayPlan:{}, dailyReflection:{}, custom:[], cms:[],
+  reflection:{}, pref:'balanced', shelfDone:[], roomDone:[], routineDone:{}, excellenceDone:{},
+  wordProgress:{}, customWords:[], _updatedAt:0, _ownerUserId:''
+ };
+}
+
+function resetLocalStateForAccountSwitch(newOwnerId=''){
+ _cloudApplyingPull=true;
+ try{
+  const blank=freshEmptyState();
+  blank._ownerUserId=newOwnerId||'';
+  Object.keys(state).forEach(k=>{ delete state[k]; });
+  Object.assign(state, blank);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+ }finally{
+  _cloudApplyingPull=false;
+ }
 }
 
 function loadCloudSession(){
@@ -8183,10 +8283,21 @@ function loadCloudSession(){
 function saveCloudSession(sess){
  cloudSession=sess||null;
  try{
-  if(sess) localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(sess));
-  else localStorage.removeItem(CLOUD_SESSION_KEY);
+  if(sess){
+   localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(sess));
+   localStorage.removeItem(CLOUD_GUEST_KEY);
+  } else {
+   localStorage.removeItem(CLOUD_SESSION_KEY);
+  }
  }catch(e){}
  updateCloudButton();
+}
+
+function shortEmail(em){
+ if(!em) return 'Account';
+ const parts=String(em).split('@');
+ const name=parts[0]||'Account';
+ return name.length>14 ? name.slice(0,13)+'…' : name;
 }
 
 function updateCloudButton(){
@@ -8194,25 +8305,30 @@ function updateCloudButton(){
  if(!btn) return;
  const cfg=getCloudConfig();
  if(!cfg.configured){
-  btn.textContent='☁️ Local Mode';
-  btn.title='100% Free Local Mode — click to connect optional free Supabase cloud database';
+  btn.innerHTML='<span class="acct-dot off"></span> Local Mode';
+  btn.title='100% Local Offline Mode — click to connect cloud sync';
   return;
  }
  if(!cloudSession || !cloudSession.access_token){
-  btn.textContent='☁️ Sign In';
-  btn.title='Sign in to sync across phone, tablet & laptop';
+  btn.innerHTML='<span class="acct-dot warn"></span> Sign In';
+  btn.title='Sign in or create a free private family account';
   return;
  }
- if(cloudSyncStatus==='syncing') btn.textContent='☁️ Syncing…';
- else if(cloudSyncStatus==='offline') btn.textContent='☁️ Offline (Saved)';
- else if(cloudSyncStatus==='error') btn.textContent='☁️ Retry Sync';
- else btn.textContent='☁️ Synced';
- btn.title=`Signed in as ${cloudSession.user?.email||''}${cloudLastSync?' · Last synced '+cloudLastSync:''}`;
+ const who=esc(shortEmail(cloudSession.user?.email));
+ if(cloudSyncStatus==='syncing'){
+  btn.innerHTML=`<span class="acct-dot warn"></span> ${who} · Saving…`;
+ } else if(cloudSyncStatus==='offline'){
+  btn.innerHTML=`<span class="acct-dot off"></span> ${who} · Offline`;
+ } else if(cloudSyncStatus==='error'){
+  btn.innerHTML=`<span class="acct-dot warn"></span> ${who} · Retry`;
+ } else {
+  btn.innerHTML=`<span class="acct-dot"></span> ${who} · Saved`;
+ }
+ btn.title=`Signed in as ${cloudSession.user?.email||''}${cloudLastSync?' · Cloud saved at '+cloudLastSync:''}`;
 }
 
 function sanitizeStateForCloud(st){
  const copy=JSON.parse(JSON.stringify(st||{}));
- // Keep heavy camera base64 strings local in IndexedDB so 500 MB free DB serves 10,000+ families!
  const stripPhotos=(arr)=>{
   if(!Array.isArray(arr)) return;
   arr.forEach(j=>{ if(j && typeof j.photo==='string' && j.photo.length>4000) j.photo=''; });
@@ -8269,6 +8385,7 @@ async function cloudPushState(silent=true){
  cloudSyncStatus='syncing'; updateCloudButton();
  try{
   if(typeof syncActiveToProfiles==='function') syncActiveToProfiles();
+  state._ownerUserId=cloudSession.user.id;
   const payload=sanitizeStateForCloud(state);
   const childCount=Array.isArray(payload.profiles)&&payload.profiles.length?payload.profiles.length:1;
   const body={
@@ -8289,12 +8406,12 @@ async function cloudPushState(silent=true){
   cloudSyncStatus='synced';
   cloudLastSync=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
   updateCloudButton();
-  if(!silent) toast('☁️ Synced safely to your family cloud database!');
+  if(!silent) toast('☁️ Saved safely to your private cloud account!');
   return true;
  }catch(e){
   cloudSyncStatus=(typeof navigator!=='undefined' && navigator.onLine===false)?'offline':'error';
   updateCloudButton();
-  if(!silent) toast('Cloud sync paused ('+(e.message||'network error')+'). All progress is still saved locally!');
+  if(!silent) toast('Cloud sync paused ('+(e.message||'network error')+'). Saved safely locally!');
   return false;
  }
 }
@@ -8302,39 +8419,55 @@ async function cloudPushState(silent=true){
 async function cloudPullAndMerge(forceCloud=false, silent=false){
  const cfg=getCloudConfig();
  if(!cfg.configured || !cloudSession?.access_token || !cloudSession?.user?.id) return false;
+ const uid=cloudSession.user.id;
+ // STRICT MULTI-USER ISOLATION: if local state belongs to a DIFFERENT account, wipe it clean before pulling!
+ if(state._ownerUserId && state._ownerUserId !== uid){
+  resetLocalStateForAccountSwitch(uid);
+ }
  cloudSyncStatus='syncing'; updateCloudButton();
  try{
-  const uid=encodeURIComponent(cloudSession.user.id);
-  const res=await cloudAuthedFetch(`/rest/v1/family_state?user_id=eq.${uid}&select=state_json,client_ts,updated_at`);
+  const res=await cloudAuthedFetch(`/rest/v1/family_state?user_id=eq.${encodeURIComponent(uid)}&select=state_json,client_ts,updated_at`);
   if(!res.ok) throw new Error('HTTP '+res.status);
   const rows=await res.json();
   if(!Array.isArray(rows) || !rows.length || !rows[0].state_json || !Object.keys(rows[0].state_json).length){
-   // First time this account synced — upload existing local data automatically!
-   await cloudPushState(true);
-   if(!silent) toast('☁️ Cloud account linked — your local progress is now backed up!');
+   // Brand-new cloud account: if user already entered a child locally as guest, preserve & upload it; otherwise start fresh!
+   state._ownerUserId=uid;
+   if(state.child){
+    await cloudPushState(true);
+    if(!silent) toast('☁️ Account created & your local progress is now backed up!');
+   } else {
+    cloudSyncStatus='synced';
+    cloudLastSync=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    updateCloudButton();
+    if(!silent) toast('☁️ Welcome! Let’s set up your child’s profile.');
+   }
    return true;
   }
   const remote=rows[0].state_json;
   const remoteTs=Number(remote._updatedAt||rows[0].client_ts||0);
   const localTs=Number(state._updatedAt||0);
-  if(forceCloud || remoteTs >= localTs || !state.child){
+  const sameOwner=(state._ownerUserId===uid);
+  if(forceCloud || !sameOwner || !state.child || remoteTs >= localTs){
    _cloudApplyingPull=true;
    try{
-    Object.assign(state, remote);
+    const blank=freshEmptyState();
+    Object.keys(state).forEach(k=>{ delete state[k]; });
+    Object.assign(state, blank, remote, {_ownerUserId:uid});
     if(typeof ensureProfiles==='function') ensureProfiles();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
    }finally{
     _cloudApplyingPull=false;
    }
+   if(typeof wordLabAgeManual!=='undefined') wordLabAgeManual=false;
    if(typeof renderChildCard==='function') renderChildCard();
    if(typeof renderActiveView==='function') renderActiveView();
    cloudSyncStatus='synced';
    cloudLastSync=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
    updateCloudButton();
-   if(!silent) toast('☁️ Loaded your latest family progress from the cloud!');
+   if(!silent) toast('☁️ Restored all your previously saved progress!');
   } else {
    await cloudPushState(true);
-   if(!silent) toast('☁️ Merged & pushed your newer local progress to the cloud!');
+   if(!silent) toast('☁️ Synced your newer updates up to the cloud!');
   }
   return true;
  }catch(e){
@@ -8348,19 +8481,119 @@ function scheduleCloudPush(){
  const cfg=getCloudConfig();
  if(!cfg.configured || !cloudSession?.access_token) return;
  if(_cloudPushTimer) clearTimeout(_cloudPushTimer);
- _cloudPushTimer=setTimeout(()=>{ cloudPushState(true); }, 1500);
+ _cloudPushTimer=setTimeout(()=>{ cloudPushState(true); }, 1200);
 }
 
-async function handleCloudAuthSubmit(ev){
+// Handle Supabase Email Confirmation / Magic Link redirect (#access_token=...) automatically!
+async function handleAuthHashCallback(){
+ const cfg=getCloudConfig();
+ if(!cfg.configured || typeof window==='undefined' || !window.location?.hash) return false;
+ const h=window.location.hash;
+ if(!h.includes('access_token=')) return false;
+ try{
+  const params=new URLSearchParams(h.replace(/^#/,''));
+  const access_token=params.get('access_token');
+  const refresh_token=params.get('refresh_token')||'';
+  if(!access_token) return false;
+  const res=await fetch(cfg.url+'/auth/v1/user',{
+   headers:{'apikey':cfg.key,'Authorization':'Bearer '+access_token}
+  });
+  if(!res.ok) return false;
+  const user=await res.json();
+  saveCloudSession({access_token, refresh_token, user});
+  if(window.history && window.history.replaceState){
+   window.history.replaceState(null,'',window.location.pathname+window.location.search);
+  }
+  closeAuthGate();
+  await cloudPullAndMerge(true, false);
+  if(!state.child){
+   const ob=document.getElementById('onboarding');
+   if(ob){ ob.classList.add('open'); if(typeof renderOnboardingLists==='function') renderOnboardingLists(); }
+  }
+  return true;
+ }catch(e){ return false; }
+}
+
+function buildAuthFormHtml(prefix){
+ const isUp=(cloudAuthMode==='signup');
+ const isReset=(cloudAuthMode==='reset');
+ return `
+  <div style="display:flex;gap:6px;margin-bottom:14px;background:#F3F5F2;padding:4px;border-radius:12px">
+   <button type="button" class="btn ${!isUp&&!isReset?'btn-primary':'btn-outline'}" style="flex:1;border:none;padding:8px 10px;font-size:13.5px;${!isUp&&!isReset?'':'background:transparent'}" onclick="setCloudAuthMode('signin')">Sign In</button>
+   <button type="button" class="btn ${isUp?'btn-primary':'btn-outline'}" style="flex:1;border:none;padding:8px 10px;font-size:13.5px;${isUp?'':'background:transparent'}" onclick="setCloudAuthMode('signup')">Create Account</button>
+  </div>
+  <form onsubmit="handleCloudAuthSubmit(event,'${prefix}')" style="display:grid;gap:10px">
+   <div>
+    <label style="display:block;font-size:12px;font-weight:700;color:var(--slate2);margin-bottom:4px">Email address</label>
+    <input id="${prefix}Email" type="email" required autocomplete="email" placeholder="parent@example.com" style="width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:14.5px">
+   </div>
+   ${isReset?'':`<div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+     <label style="font-size:12px;font-weight:700;color:var(--slate2)">Password</label>
+     ${!isUp?`<button type="button" onclick="setCloudAuthMode('reset')" style="background:none;border:none;color:var(--sage-dark);font-size:12px;font-weight:600;cursor:pointer;padding:0">Forgot password?</button>`:''}
+    </div>
+    <input id="${prefix}Password" type="password" required minlength="6" autocomplete="${isUp?'new-password':'current-password'}" placeholder="${isUp?'Create a password (6+ characters)':'Your password'}" style="width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:11px;font-size:14.5px">
+   </div>`}
+   <div id="${prefix}AuthMsg" style="font-size:12.8px;line-height:1.45;min-height:18px"></div>
+   <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;border-radius:12px">
+    ${isReset?'Send Password Reset Email →':(isUp?'Create Free Family Account →':'Sign In & Load My Progress →')}
+   </button>
+   ${isReset?`<button type="button" class="btn btn-outline btn-small" onclick="setCloudAuthMode('signin')">← Back to Sign In</button>`:''}
+  </form>`;
+}
+
+function openAuthGate(){
+ const ov=document.getElementById('authGateOverlay');
+ const inner=document.getElementById('authGateInner');
+ if(!ov || !inner) return;
+ inner.innerHTML=buildAuthFormHtml('gate')+`
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center">
+   <button type="button" onclick="continueAsGuest()" style="background:none;border:none;color:var(--slate2);font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline">Continue Offline as Guest →</button>
+   <div style="font-size:11.5px;color:var(--slate2);margin-top:6px">🔒 Private per-family account · Protected by PostgreSQL Row-Level Security</div>
+  </div>`;
+ ov.classList.add('open');
+}
+
+function closeAuthGate(){
+ const ov=document.getElementById('authGateOverlay');
+ if(ov) ov.classList.remove('open');
+}
+
+function continueAsGuest(){
+ try{ localStorage.setItem(CLOUD_GUEST_KEY,'1'); }catch(e){}
+ closeAuthGate();
+ if(!state.child){
+  const ob=document.getElementById('onboarding');
+  if(ob){ ob.classList.add('open'); if(typeof renderOnboardingLists==='function') renderOnboardingLists(); }
+ }
+}
+
+async function handleCloudAuthSubmit(ev, prefix='cloud'){
  if(ev && ev.preventDefault) ev.preventDefault();
  const cfg=getCloudConfig();
- const msgEl=document.getElementById('cloudAuthMsg');
+ const msgEl=document.getElementById(prefix+'AuthMsg')||document.getElementById('cloudAuthMsg');
  const setMsg=(txt, ok=false)=>{ if(msgEl){ msgEl.style.color=ok?'#2E6B3E':'#A84432'; msgEl.textContent=txt; } };
- if(!cfg.configured){ setMsg('Connect your free Supabase URL & Anon Key first (see setup below).'); return; }
- const email=(document.getElementById('cloudEmail')?.value||'').trim();
- const password=(document.getElementById('cloudPassword')?.value||'');
- if(!email || password.length<6){ setMsg('Please enter a valid email and a password of at least 6 characters.'); return; }
- setMsg(cloudAuthMode==='signup'?'Creating your private family account…':'Signing in…', true);
+ if(!cfg.configured){ setMsg('Connect your Supabase URL & Publishable Key first.'); return; }
+ const email=(document.getElementById(prefix+'Email')?.value||document.getElementById('cloudEmail')?.value||'').trim();
+ if(!email){ setMsg('Please enter your email address.'); return; }
+
+ if(cloudAuthMode==='reset'){
+  setMsg('Sending password reset link…', true);
+  try{
+   const res=await fetch(cfg.url+'/auth/v1/recover',{
+    method:'POST',
+    headers:{'apikey':cfg.key,'Content-Type':'application/json'},
+    body:JSON.stringify({email})
+   });
+   if(!res.ok) throw new Error('Could not send reset email.');
+   setMsg('✓ Password reset link sent! Check your email inbox.', true);
+  }catch(e){ setMsg(e.message||'Error sending reset link.'); }
+  return;
+ }
+
+ const password=(document.getElementById(prefix+'Password')?.value||document.getElementById('cloudPassword')?.value||'');
+ if(password.length<6){ setMsg('Password must be at least 6 characters.'); return; }
+ setMsg(cloudAuthMode==='signup'?'Creating your private family account…':'Signing in & loading your saved data…', true);
  try{
   const endpoint=cloudAuthMode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
   const res=await fetch(cfg.url+endpoint,{
@@ -8370,38 +8603,62 @@ async function handleCloudAuthSubmit(ev){
   });
   const data=await res.json().catch(()=>({}));
   if(!res.ok){
-   setMsg(data.error_description||data.msg||data.message||'Authentication failed. Check your email/password.');
+   const rawErr=data.error_description||data.msg||data.message||'';
+   if(/email not confirmed/i.test(rawErr)) setMsg('Please click the confirmation link in your email inbox first, then Sign In.');
+   else if(/invalid login/i.test(rawErr)) setMsg('Incorrect email or password. Try again or tap “Forgot password?”.');
+   else if(/already registered/i.test(rawErr)) setMsg('An account with this email already exists — switch to Sign In!');
+   else setMsg(rawErr||'Authentication failed. Please check your email and password.');
    return;
   }
   if(data.access_token){
    saveCloudSession({access_token:data.access_token, refresh_token:data.refresh_token, user:data.user||{email}});
-   await cloudPullAndMerge(false, true);
-   renderCloudSyncModal();
-   toast('☁️ Welcome! Multi-device cloud sync is active.');
+   closeAuthGate();
+   closeModal('cloudSyncModal');
+   await cloudPullAndMerge(false, false);
+   if(!state.child){
+    const ob=document.getElementById('onboarding');
+    if(ob){ ob.classList.add('open'); if(typeof renderOnboardingLists==='function') renderOnboardingLists(); }
+   } else {
+    const ob=document.getElementById('onboarding');
+    if(ob) ob.classList.remove('open');
+   }
   } else {
-   setMsg('Account created! Check your email inbox to confirm your address, then Sign In.', true);
+   setMsg('✓ Account created! Please check your email inbox and click the confirmation link — it will sign you straight in.', true);
   }
  }catch(e){
-  setMsg('Network error contacting Supabase: '+(e.message||'check your Project URL.'));
+  setMsg('Network error contacting database: '+(e.message||'please check connection.'));
  }
 }
 
 async function handleCloudSignOut(){
  const cfg=getCloudConfig();
+ // Flush any final unsaved edits right before signing out!
  if(cfg.configured && cloudSession?.access_token){
+  try{ await cloudPushState(true); }catch(e){}
   try{ await cloudAuthedFetch('/auth/v1/logout',{method:'POST'}); }catch(e){}
  }
  saveCloudSession(null);
  cloudSyncStatus='ready';
  cloudLastSync='';
- renderCloudSyncModal();
- toast('Signed out of Cloud Sync — your local copy remains safe on this device.');
+ // STRICT MULTI-USER PRIVACY: clear active account state from browser so next person starts fresh!
+ if(cfg.configured){
+  resetLocalStateForAccountSwitch('');
+  if(typeof renderChildCard==='function') renderChildCard();
+  if(typeof renderActiveView==='function') renderActiveView();
+ }
+ closeModal('cloudSyncModal');
+ if(cfg.configured){
+  openAuthGate();
+  toast('Signed out cleanly — your data is safely stored in your cloud account ☁️');
+ } else {
+  toast('Signed out.');
+ }
 }
 
 function saveCloudOverrideConfig(){
  const u=(document.getElementById('cloudOvUrl')?.value||'').trim().replace(/\/+$/,'');
  const k=(document.getElementById('cloudOvKey')?.value||'').trim();
- if(!u || !k){ toast('Please enter both your Supabase Project URL and Public Anon Key.'); return; }
+ if(!u || !k){ toast('Please enter both your Supabase Project URL and Publishable Key.'); return; }
  try{ localStorage.setItem(CLOUD_OVERRIDE_KEY, JSON.stringify({supabaseUrl:u, supabaseAnonKey:k})); }catch(e){}
  updateCloudButton();
  renderCloudSyncModal();
@@ -8413,10 +8670,14 @@ function clearCloudOverrideConfig(){
  saveCloudSession(null);
  updateCloudButton();
  renderCloudSyncModal();
- toast('Switched back to default config.');
 }
 
-function setCloudAuthMode(m){ cloudAuthMode=m; renderCloudSyncModal(); }
+function setCloudAuthMode(m){
+ cloudAuthMode=m;
+ const gate=document.getElementById('authGateOverlay');
+ if(gate && gate.classList.contains('open')) openAuthGate();
+ renderCloudSyncModal();
+}
 
 function openCloudSyncModal(){
  renderCloudSyncModal();
@@ -8432,66 +8693,63 @@ function renderCloudSyncModal(){
   body.innerHTML=`
    <div style="background:#EEF5EF;border:1px solid #C6DDC9;border-radius:12px;padding:12px 14px;margin-bottom:14px">
     <strong style="font-size:14px;color:#2E6B3E">✓ Running in 100% Free Local-First Offline Mode</strong>
-    <p style="font-size:13px;color:var(--slate2);margin:6px 0 0;line-height:1.5">All 420 activities, child profiles, Word Lab words, and mastery progress save privately on this device with zero servers or accounts required.</p>
-   </div>
-   <div style="font-size:13.5px;line-height:1.55;margin-bottom:14px">
-    <strong>Want Multi-User Accounts &amp; Cross-Device Cloud DB for 100s–10,000+ Families ($0/mo)?</strong>
-    <ol style="margin:6px 0 0 18px;font-size:13px;color:var(--slate2)">
-     <li>Create a free project on <b>Supabase</b> and run <code>supabase/schema.sql</code> in SQL Editor (enables PostgreSQL + strict Row-Level Security).</li>
-     <li>Copy your <b>Project URL</b> and <b>anon public key</b> from <i>Settings → API</i> into <code>config.js</code> and redeploy to <b>Cloudflare Pages</b>.</li>
-     <li>See <code>CLOUD-DEPLOY-AND-DB-GUIDE.md</code> in your project ZIP for every click step-by-step!</li>
-    </ol>
+    <p style="font-size:13px;color:var(--slate2);margin:6px 0 0;line-height:1.5">Everything saves privately on this device. Add your Supabase URL &amp; Publishable Key in <code>config.js</code> to enable multi-user cloud accounts.</p>
    </div>
    <details style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#FAF8F5">
-    <summary style="cursor:pointer;font-size:13px;font-weight:700">🔧 Test Your Supabase Keys Right Here (Browser Override)</summary>
+    <summary style="cursor:pointer;font-size:13px;font-weight:700">🔧 Connect Supabase Keys Manually</summary>
     <div style="margin-top:10px;display:grid;gap:8px">
-     <input id="cloudOvUrl" placeholder="Supabase Project URL (e.g. your-id.supabase.co)" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px">
-     <input id="cloudOvKey" placeholder="Supabase Public Anon Key (eyJ...)" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px">
-     <button class="btn btn-primary btn-small" onclick="saveCloudOverrideConfig()">Connect &amp; Test Cloud Sync</button>
+     <input id="cloudOvUrl" placeholder="Supabase Project URL" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+     <input id="cloudOvKey" placeholder="Supabase Publishable / Anon Key" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+     <button class="btn btn-primary btn-small" onclick="saveCloudOverrideConfig()">Connect Cloud DB</button>
     </div>
    </details>`;
   return;
  }
 
  if(cloudSession && cloudSession.access_token){
+  const profCnt=(state.profiles&&state.profiles.length)||1;
+  const doneCnt=Object.keys(state.completed||{}).length;
+  const wordCnt=Object.keys(state.wordProgress||{}).length+(state.customWords||[]).length;
   body.innerHTML=`
-   <div style="background:#EEF5EF;border:1px solid #C6DDC9;border-radius:12px;padding:14px;margin-bottom:14px">
-    <div style="font-size:14px;font-weight:700;color:#2E6B3E">☁️ Cloud Sync Active</div>
-    <div style="font-size:13px;color:var(--slate);margin-top:4px">Signed in as <b>${esc(cloudSession.user?.email||'Family Account')}</b></div>
-    <div style="font-size:12px;color:var(--slate2);margin-top:3px">Status: <b>${esc(cloudSyncStatus)}</b>${cloudLastSync?' · Last synced at '+esc(cloudLastSync):''} · Protected by PostgreSQL Row-Level Security (only you can read your family’s data).</div>
+   <div style="background:#EEF5EF;border:1px solid #C6DDC9;border-radius:14px;padding:14px 16px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="font-size:14.5px;font-weight:700;color:#2E6B3E">☁️ Signed In &amp; Auto-Saving</div>
+      <span class="chip badge-now" style="font-size:11px">${esc(cloudSyncStatus==='syncing'?'Saving…':'Saved')}</span>
+    </div>
+    <div style="font-size:13.5px;color:var(--slate);margin-top:4px"><b>${esc(cloudSession.user?.email||'Family Account')}</b></div>
+    <div style="font-size:12px;color:var(--slate2);margin-top:4px">${profCnt} child profile${profCnt===1?'':'s'} · ${doneCnt} activities logged · ${wordCnt} words tracked${cloudLastSync?' · Synced '+esc(cloudLastSync):''}</div>
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
     <button class="btn btn-primary btn-small" onclick="cloudPullAndMerge(false,false).then(()=>renderCloudSyncModal())">🔄 Sync Now</button>
-    <button class="btn btn-outline btn-small" onclick="cloudPushState(false).then(()=>renderCloudSyncModal())">⬆️ Push This Device to Cloud</button>
-    <button class="btn btn-outline btn-small" onclick="cloudPullAndMerge(true,false).then(()=>renderCloudSyncModal())">⬇️ Pull Cloud to This Device</button>
+    <button class="btn btn-outline btn-small" onclick="cloudPushState(false).then(()=>renderCloudSyncModal())">⬆️ Force Backup</button>
     <button class="btn btn-terra btn-small" onclick="handleCloudSignOut()">Sign Out</button>
    </div>
-   <p style="font-size:12px;color:var(--slate2);line-height:1.5">Changes automatically sync whenever you are online and stay safely saved locally when offline. Journal camera photos stay in local IndexedDB so cloud sync stays fast and free.</p>`;
+   <div style="font-size:12px;color:var(--slate2);line-height:1.55;background:#FAF8F5;border-radius:10px;padding:10px 12px">
+    <b>How your account works:</b> Every change auto-saves to your private row in PostgreSQL (<code>user_id</code> locked by Row-Level Security). Sign in on any other phone or laptop with this same email &amp; password and all your progress loads automatically!
+   </div>`;
   return;
  }
 
- body.innerHTML=`
-  <p style="font-size:13.5px;color:var(--slate2);margin-bottom:12px">Sign in or create a free private family account to sync child profiles, 420 activity logs, mastery badges, and Word Lab words across your phone, tablet, and laptop.</p>
-  <div style="display:flex;gap:8px;margin-bottom:12px">
-   <button class="chip ${cloudAuthMode==='signin'?'chip-sage':''}" onclick="setCloudAuthMode('signin')">Sign In</button>
-   <button class="chip ${cloudAuthMode==='signup'?'chip-sage':''}" onclick="setCloudAuthMode('signup')">Create Free Account</button>
-  </div>
-  <form onsubmit="handleCloudAuthSubmit(event)" style="display:grid;gap:10px">
-   <input id="cloudEmail" type="email" required placeholder="Parent email address" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px">
-   <input id="cloudPassword" type="password" required minlength="6" placeholder="Password (6+ characters)" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px">
-   <div id="cloudAuthMsg" style="font-size:12.5px;min-height:18px"></div>
-   <button type="submit" class="btn btn-primary">${cloudAuthMode==='signup'?'Create Free Family Account ☁️':'Sign In & Sync ☁️'}</button>
-  </form>
-  <div style="margin-top:12px;font-size:12px;color:var(--slate2)">🔒 Protected by PostgreSQL Row-Level Security — only your account can ever access your family’s records.</div>`;
+ body.innerHTML=buildAuthFormHtml('cloud')+`
+  <div style="margin-top:12px;font-size:12px;color:var(--slate2)">🔒 Private per-family database — protected by Row-Level Security.</div>`;
 }
 
 if(typeof window!=='undefined' && window.addEventListener){
  window.addEventListener('online', ()=>{ if(cloudSession?.access_token) cloudPushState(true); });
 }
 loadCloudSession();
-if(getCloudConfig().configured && cloudSession?.access_token){
- setTimeout(()=>{ cloudPullAndMerge(false, true); }, 500);
-}
+(async function bootCloudAuth(){
+ const handledHash=await handleAuthHashCallback();
+ if(handledHash) return;
+ if(getCloudConfig().configured && cloudSession?.access_token){
+  setTimeout(()=>{ cloudPullAndMerge(false, true); }, 350);
+ } else if(shouldShowAuthGate()){
+  // Hide local onboarding behind clean Auth Gate if it opened during early boot
+  const ob=document.getElementById('onboarding');
+  if(ob) ob.classList.remove('open');
+  openAuthGate();
+ }
+})();
 
 </script>
 </body>

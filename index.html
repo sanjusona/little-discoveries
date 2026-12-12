@@ -270,6 +270,65 @@ details.calm-drawer .drawer-body{margin-top:12px}
 .acct-dot.warn{background:#E9A84C}
 .acct-dot.off{background:#9AA59D}
 
+
+/* ===== v16 INTELLIGENT TIMETABLE, MASTERY PROGRESSION & WEEKLY ACHIEVEMENT ===== */
+.tt-card{background:linear-gradient(135deg,#FBFDF9,#F6FAF4);border:1px solid #D9E6D6;border-radius:18px;padding:18px;margin-bottom:18px}
+.tt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tt-meta-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tt-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--slate)}
+.tt-pill.sage{background:var(--sage-soft);border-color:#CFE0CC;color:var(--sage-dark)}
+.tt-pill.amber{background:#FFF8E7;border-color:#F0DFAF;color:#7A5410}
+.tt-timeline{display:grid;gap:10px}
+.tt-slot{display:grid;grid-template-columns:118px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:start;transition:border-color .15s,box-shadow .15s}
+.tt-slot:hover{border-color:#BDD4B8;box-shadow:0 4px 14px rgba(45,62,48,.06)}
+.tt-slot.anchor{background:#FAFAF7;border-style:dashed;opacity:.92}
+.tt-slot.done-slot{background:#F4FBF2;border-color:#B7D7B2}
+.tt-time{font-size:12.5px;font-weight:800;color:var(--sage-dark);line-height:1.3}
+.tt-dur{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--sage-soft);color:var(--sage-dark)}
+.tt-slot.anchor .tt-dur{background:#EEECE4;color:var(--slate2)}
+.tt-why{font-size:12px;color:var(--slate2);margin-top:3px;line-height:1.45}
+.tt-ladder-tag{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:8px;background:#F3F7FF;border:1px solid #D8E4FA;color:#23468C;font-size:11.5px;font-weight:700}
+.tt-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wk-achieve{background:linear-gradient(135deg,#F3F8F1,#FFF9EC);border:1px solid #D7E5D3;border-radius:16px;padding:16px;margin-bottom:16px}
+.wk-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-top:12px}
+.wk-pillar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.wk-pillar b{font-size:12px;display:block;margin-bottom:4px}
+.wk-pillar .mini-bar{height:6px;border-radius:99px;background:#E9ECE7;overflow:hidden}
+.wk-pillar .mini-bar>div{height:100%;background:var(--sage);border-radius:99px;transition:width .3s}
+.day-arc-tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;padding:2px 7px;border-radius:6px;background:#EEF5EC;color:var(--sage-dark);margin-bottom:6px}
+.goal-chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;margin-top:8px}
+.goal-chip{display:flex;align-items:flex-start;gap:8px;padding:10px 11px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:12.5px;line-height:1.35;transition:all .15s}
+.goal-chip.on{background:var(--sage-soft);border-color:var(--sage);color:var(--sage-dark);font-weight:600}
+.goal-chip input{margin-top:2px;accent-color:var(--sage)}
+.sched-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.sched-field label{display:block;font-size:12px;font-weight:700;color:var(--slate);margin-bottom:4px}
+.sched-field input,.sched-field select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px}
+.dash-next-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,#F3F8F1,#FFF9EB);border:1px solid #D7E5D3;margin-bottom:14px}
+@media(max-width:680px){
+  .tt-slot{grid-template-columns:1fr;gap:6px}
+}
+
+
+/* ===== v17 CALM CARD TIME RIBBONS, OPTIONAL RHYTHM PILL & SMART SUGGESTION CHIPS ===== */
+.card-time-ribbon{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;margin:-4px -4px 8px -4px;border-radius:12px;background:linear-gradient(135deg,#F2F8F0,#FFFBF0);border:1px solid #D9E8D5}
+.ctr-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--sage-dark)}
+.ctr-clock{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--sage);color:#fff;font-size:11px;font-weight:800}
+.ctr-dur{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #CFE0CC;color:var(--sage-dark);font-size:11px;font-weight:700}
+.ctr-why{font-size:11.5px;color:var(--slate2);margin:0 0 6px 0;line-height:1.4}
+.ctr-ladder{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:8px;background:#F3F7FF;border:1px solid #D8E4FA;color:#23468C;font-size:11px;font-weight:700;margin-bottom:6px}
+.rhythm-cute-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;border-radius:15px;background:linear-gradient(135deg,#FAFDF8,#FFF9EC);border:1px solid #DCE7D7;margin-bottom:14px}
+.rhythm-cute-bar p{margin:0;font-size:13px;color:var(--slate);line-height:1.45}
+.sug-wrap{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 8px 0;align-items:center}
+.sug-lbl{font-size:11px;font-weight:700;color:var(--slate2);margin-right:2px}
+.sug-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:1px solid #D5E2D2;background:#F7FAF6;color:var(--sage-dark);font-size:11.5px;font-weight:600;cursor:pointer;transition:all .15s;min-height:30px}
+.sug-chip:hover,.sug-chip:focus-visible{background:var(--sage-soft);border-color:var(--sage);outline:none;transform:translateY(-1px)}
+.sug-chip.picked{background:var(--sage);color:#fff;border-color:var(--sage)}
+.signal-pill-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 13px;border-radius:12px;background:#F4F8FF;border:1px solid #D7E5FC;color:#214380;font-size:12px;margin-bottom:12px}
+.cat-card-clean{cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;display:flex;flex-direction:column;justify-content:space-between}
+.cat-card-clean:hover,.cat-card-clean:focus-visible{transform:translateY(-2px);border-color:var(--sage);box-shadow:0 8px 20px rgba(45,62,48,.08);outline:none}
+.cat-ladders-box{background:linear-gradient(135deg,#F6FAF4,#FFFDF6);border:1px solid #D6E6D3;border-radius:14px;padding:14px;margin:14px 0}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -307,8 +366,10 @@ details.calm-drawer .drawer-body{margin-top:12px}
         <div class="check-grid" id="ob-interests"></div>
         <label style="display:block;font-weight:600;font-size:13px;margin:16px 0 6px">What would you like to encourage?</label>
         <input id="ob-goals" placeholder="e.g. independence, language, problem-solving" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px">
+        <div class="sug-wrap" id="sug-ob-goals"></div>
         <label style="display:block;font-weight:600;font-size:13px;margin:14px 0 6px">Current communication & abilities (optional)</label>
         <textarea id="ob-abilities" rows="3" placeholder="e.g. Says ~20 words, loves stacking, avoids messy play..." style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px"></textarea>
+        <div class="sug-wrap" id="sug-ob-abilities"></div>
         <div style="display:flex;justify-content:space-between;margin-top:20px"><button class="btn btn-outline" onclick="obNext(1)">← Back</button><button class="btn btn-primary" onclick="obNext(3)">Continue →</button></div>
       </div>
       <!-- Step 3 -->
@@ -321,11 +382,26 @@ details.calm-drawer .drawer-body{margin-top:12px}
           <button class="chip" data-pref="firstprinciples" onclick="setPref(this)">First-principles-focused</button>
         </div>
         <div class="check-grid" id="ob-materials"></div>
-        <div style="display:flex;justify-content:space-between;margin-top:20px"><button class="btn btn-outline" onclick="obNext(2)">← Back</button><button class="btn btn-primary" onclick="obNext(4)">Review →</button></div>
+        <div style="display:flex;justify-content:space-between;margin-top:20px"><button class="btn btn-outline" onclick="obNext(2)">← Back</button><button class="btn btn-primary" onclick="obNext(4)">Daily Schedule →</button></div>
       </div>
       <!-- Step 4 -->
       <div class="step" data-step="4">
-        <h2 style="font-size:22px;margin-bottom:12px">4. Your personalized plan is ready</h2>
+        <h2 style="font-size:22px;margin-bottom:6px">4. Mastery priorities &amp; optional sleep rhythm</h2>
+        <p style="color:var(--slate2);font-size:13.5px;margin-bottom:12px">Pick your growth priorities below. Sleep times are <b>100% optional</b> — leave them blank to use our research-backed peak brain windows, or add them anytime for exact clock times!</p>
+        <details style="background:#FAFDF8;border:1px solid #D7E5D3;border-radius:14px;padding:10px 14px;margin-bottom:12px">
+          <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--sage-dark);list-style:none">✨ Optional: Add Wake-Up, Nap &amp; Bedtime for exact clock times ▾</summary>
+          <div class="sched-grid" style="margin-top:10px">
+            <div class="sched-field"><label>🌅 Wake-Up (optional)</label><input id="ob-wake" type="time" value=""></div>
+            <div class="sched-field"><label>😴 Nap Rhythm</label><select id="ob-napmode" onchange="toggleObNapFields()"><option value="">Not set / Flexible</option><option value="1nap">1 Main Nap</option><option value="2naps">2 Naps (Infant)</option><option value="none">No Nap / Quiet Time</option></select></div>
+            <div class="sched-field" id="ob-nap1-wrap"><label>Nap Start (optional)</label><input id="ob-napstart" type="time" value=""></div>
+            <div class="sched-field" id="ob-nap1dur-wrap"><label>Nap Length</label><select id="ob-napmins"><option value="60">60 min</option><option value="90" selected>90 min</option><option value="120">120 min</option></select></div>
+            <div class="sched-field" id="ob-nap2-wrap" style="display:none"><label>2nd Nap Start</label><input id="ob-nap2start" type="time" value=""></div>
+            <div class="sched-field"><label>🌙 Bedtime (optional)</label><input id="ob-bed" type="time" value=""></div>
+          </div>
+        </details>
+        <label style="display:block;font-weight:700;font-size:13px;margin:12px 0 4px">🎯 Priority Pillars (curates daily mastery — nothing random)</label>
+        <div class="goal-chip-grid" id="ob-focus-goals"></div>
+        <div id="ob-summary" style="background:var(--cream);padding:14px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;margin-top:14px"></div>
         <div id="ob-summary" style="background:var(--cream);padding:16px;border-radius:12px;border:1px solid var(--line);font-size:14px"></div>
         <p style="font-size:13px;color:var(--slate2);margin-top:12px">💡 Missed days are never failures. Repeat, skip, or replace any activity. Follow your child’s pace and interests.</p>
         <div style="display:flex;justify-content:space-between;margin-top:20px"><button class="btn btn-outline" onclick="obNext(3)">← Back</button><button class="btn btn-terra" onclick="finishOnboarding()">Start Learning Journey 🌱</button></div>
@@ -349,7 +425,7 @@ details.calm-drawer .drawer-body{margin-top:12px}
       <div class="nav-label">Curriculum</div>
       <a href="#" class="nav-item" data-view="weekly"><span class="ico">📅</span> Weekly Curriculum</a>
       <a href="#" class="nav-item" data-view="monthly"><span class="ico">🌙</span> Monthly Goals</a>
-      <a href="#" class="nav-item" data-view="explore"><span class="ico">🔍</span> Explore All <span class="chip" style="margin-left:auto;padding:2px 7px;font-size:11px">420</span></a>
+      <a href="#" class="nav-item" data-view="explore"><span class="ico">🔍</span> Explore All <span class="chip" style="margin-left:auto;padding:2px 7px;font-size:11px">484</span></a>
       <a href="#" class="nav-item" data-view="diy"><span class="ico">📦</span> Cardboard DIY Studio <span class="chip badge-diy" style="margin-left:auto;padding:2px 7px;font-size:11px">136</span></a>
       <a href="#" class="nav-item" data-view="categories"><span class="ico">🧩</span> Learning Categories</a>
       <div class="nav-label">Your Family</div>
@@ -505,7 +581,7 @@ details.calm-drawer .drawer-body{margin-top:12px}
       <div class="view-head"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2>Weekly Curriculum &amp; Calendar</h2><button class="btn btn-outline btn-small" onclick="ensureWeekPlan(true);renderWeekly();toast('Rebuilt 7-day calendar strictly for '+getAgeGroup()+' 📅')">↻ Rebuild Age-Matched Week</button></div><p>Monday–Sunday. Easily <b>Move</b> any activity between days in one click, add from all 300 original progressive activities, or remove anytime.</p></div>
       <div class="card" style="margin-bottom:16px"><h3 style="font-size:16px;margin-bottom:8px">Weekly Materials Checklist — “Use What You Have”</h3><div id="weeklyMaterials" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
       <div class="calendar" id="weeklyCalendar"></div>
-      <div class="card" style="margin-top:16px"><h3 style="font-size:16px;margin-bottom:10px">Weekly Reflection</h3><div class="grid2"><div><label style="font-size:13px;font-weight:600">Favorite activity</label><input id="ref-fav" class="w-full" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"></div><div><label style="font-size:13px;font-weight:600">Most repeated</label><input id="ref-rep" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"></div></div><label style="font-size:13px;font-weight:600">New interests, skills observed, activities to revisit, comments</label><textarea id="ref-notes" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"></textarea><button class="btn btn-primary btn-small" onclick="saveReflection()">Save Reflection</button> <span id="refSaved" style="font-size:13px;color:var(--sage-dark)"></span></div>
+      <div class="card" style="margin-top:16px"><h3 style="font-size:16px;margin-bottom:10px">Weekly Reflection</h3><div class="grid2"><div><label style="font-size:13px;font-weight:600">Favorite activity</label><input id="ref-fav" class="w-full" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"><div class="sug-wrap" id="sug-ref-fav"></div></div><div><label style="font-size:13px;font-weight:600">Most repeated</label><input id="ref-rep" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"><div class="sug-wrap" id="sug-ref-rep"></div></div></div><label style="font-size:13px;font-weight:600">New interests, skills observed, activities to revisit, comments</label><textarea id="ref-notes" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"></textarea><div class="sug-wrap" id="sug-ref-notes"></div><button class="btn btn-primary btn-small" onclick="saveReflection()">Save Reflection</button> <span id="refSaved" style="font-size:13px;color:var(--sage-dark)"></span></div>
     </section>
 
     <!-- MONTHLY -->
@@ -596,15 +672,10 @@ details.calm-drawer .drawer-body{margin-top:12px}
 
     <!-- CATEGORIES -->
     <section id="view-categories" class="view">
-      <div class="view-head"><h2>Learning Categories &amp; Progressive Skill Paths</h2><p>Follow 18 step-by-step Montessori Practical Life, Dressing Frames, Sensorial, Geometry, Math, Language, Art, Geography &amp; Grace/Courtesy Skill Ladders or explore all 15 categories — cleanly organized from Stage 1 (18–24 mo) through Stage 4 (3–4+ yrs).</p></div>
-      <div class="card" style="background:linear-gradient(135deg,#F3F8F1,#FFFDF4);border-color:#CFE2CB;margin-bottom:20px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-          <div><h3 style="font-size:18px">🪜 18 Progressive Montessori Skill Mastery Paths</h3><p style="font-size:13px;color:var(--slate2);margin-top:3px">Each path builds step-by-step from earliest toddler readiness to proud 3+ independence. Tap any step pill to open its guide, setup diagram &amp; focus tips.</p></div>
-          <span class="chip chip-sage">Stage 1 → Stage 4 Progression</span>
-        </div>
-        <div class="grid2" id="laddersGrid"></div>
+      <div class="view-head">
+        <h2>Learning Categories</h2>
+        <p>Tap any of the <b>15 clean categories</b> below to explore its step-by-step Mastery Paths, topics, and age-matched activities — clutter-free and easy to navigate.</p>
       </div>
-      <h3 style="font-size:17px;margin-bottom:12px">📚 All 15 Learning Categories (300 Activities)</h3>
       <div class="grid3" id="catGrid"></div>
       <div id="catDetail" style="margin-top:20px"></div>
     </section>
@@ -645,11 +716,11 @@ details.calm-drawer .drawer-body{margin-top:12px}
       <div class="card" style="margin-bottom:16px">
         <h3 style="font-size:16px;margin-bottom:10px">Add Observation</h3>
         <div class="grid2">
-          <div><label style="font-size:13px;font-weight:600">Title</label><input id="j-title" placeholder="e.g. New word: 'more!'" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"></div>
+          <div><label style="font-size:13px;font-weight:600">Title</label><input id="j-title" placeholder="e.g. New word: 'more!'" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"><div class="sug-wrap" id="sug-j-title"></div></div>
           <div><label style="font-size:13px;font-weight:600">Type</label><select id="j-type" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"><option>Note</option><option>New words & communication</option><option>Independent action</option><option>Problem-solving attempt</option><option>New interest</option><option>Activity enjoyed</option><option>Milestone observed (not claimed as mastered)</option></select></div>
         </div>
         <label style="font-size:13px;font-weight:600">Observation</label>
-        <textarea id="j-note" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0" placeholder="What did you notice? Context, what they tried, how they responded..."></textarea>
+        <textarea id="j-note" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0" placeholder="What did you notice? Context, what they tried, how they responded..."></textarea><div class="sug-wrap" id="sug-j-note"></div>
         <label style="font-size:13px;font-weight:600">Optional photo</label>
         <input type="file" id="j-photo" accept="image/*" style="margin:6px 0">
         <div id="j-preview" style="margin:8px 0"></div>
@@ -5045,6 +5116,83 @@ const EXTRA_PARENT_GUIDES=[
 
 
 // ============ 7 PROGRESSIVE MONTESSORI SKILL MASTERY LADDERS ============
+// ============ v16 ELITE RESEARCH-SYNTHESIZED CURRICULUM (+64 PROGRESSIVE ACTIVITIES, 8 PER EXACT AGE STAGE) ============
+const ELITE_RAW_64 = [{"id": "el01", "title": "Serve-and-Return Sound Pause Conversation", "age": "0-12", "cat": "language", "pillar": "executive", "slotType": "peak", "mins": 6, "phil": "balanced", "diff": "Gentle Infant", "prep": "0 min", "dur": "4–6 min", "obj": "Builds foundational brain architecture, sustained attention, and early turn-taking through warm vocal serve-and-return.", "matHouse": ["Your face and calm voice", "Quiet distraction-free floor mat"], "steps": ["Sit face-to-face during calm alert time and wait for your baby to coo, babble, or shift gaze.", "Mirror the exact sound and facial expression warmly, then pause silently for 5 full seconds.", "When baby answers with a kick, smile, or new sound, add one gentle variation and pause again.", "Tell a brief warm story about their day, pausing after gentle questions so they chime in vocally."], "phrases": ["I hear your bright sound — tell me more!", "Your turn! I am listening."], "observe": ["Sustained eye gaze during pauses", "Excited kicks or vocal responses when mirrored"], "prog": ["L1: Mirror single coos and smiles.", "L2: Alternate 3–4 conversational turns.", "L3: Baby initiates sounds to spark interaction."], "safety": "Follow tired cues immediately; stop and cuddle if baby turns away."}, {"id": "el02", "title": "Anticipation Lap Rhyme & Tempo-Shift Bounce", "age": "0-12", "cat": "social", "pillar": "executive", "slotType": "movement", "mins": 6, "phil": "balanced", "diff": "Gentle Infant", "prep": "0 min", "dur": "4–6 min", "obj": "Exercises infant working memory and early self-regulation by predicting a rhythmic surprise and shifting speed.", "matHouse": ["Parent lap on a firm chair or sofa"], "steps": ["Hold baby securely facing you on your knees and chant a short rhythmic bounce rhyme steadily.", "Slow your voice dramatically right before the playful dip or gentle lift so baby anticipates the ending.", "Repeat the exact same sequence 2–3 times, then vary between slow-motion and lively tempo.", "Pause before the final lift and watch baby tense joyfully in anticipation before giggling."], "phrases": ["Slow, slow, slow... and UP we go!", "You remembered the surprise!"], "observe": ["Anticipatory smile or stilling right before the lift", "Regulating high excitement calmly"], "prog": ["L1: Gentle steady rhythm with small lift.", "L2: Dramatic pause before surprise ending.", "L3: Baby bounces knees to request another round."], "safety": "Support head and neck fully; never shake or bounce forcefully."}, {"id": "el03", "title": "Acoustic Hide-and-Track Object Permanence", "age": "0-12", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 8, "phil": "montessori", "diff": "Gentle Infant", "prep": "1 min", "dur": "5–8 min", "obj": "Strengthens infant working memory and spatial tracking by linking a hidden sound cue to object permanence.", "matHouse": ["Soft rattle or safe jingling object", "Lightweight washable cloth or scarf"], "steps": ["Shake the rattle gently in front of baby until their eyes lock onto the source.", "Slowly cover half the rattle with a cloth while baby watches and invite them to pull the cloth away.", "Progress to hiding it completely under the cloth while giving one tiny jingle so baby tracks by sound.", "For 9–12m explorers, move the hidden toy visibly from cloth A to cloth B so baby tracks the move mentally."], "phrases": ["Listen! Where did the gentle jingle hide?", "You tracked it right under the cloth!"], "observe": ["Head turning toward sound source", "Lifting cloth intentionally to retrieve the hidden toy"], "prog": ["L1: Partially covered toy.", "L2: Fully hidden toy with sound cue.", "L3: Visible switch between two cloths (A→B tracking)."], "safety": "Use only large infant-safe objects; keep loose cloth away from baby’s face."}, {"id": "el04", "title": "Baby See, Baby Do Gesture Imitation", "age": "0-12", "cat": "social", "pillar": "executive", "slotType": "hands", "mins": 6, "phil": "balanced", "diff": "Gentle Infant", "prep": "0 min", "dur": "4–6 min", "obj": "Develops working memory, observation, and turn-taking control by holding a gesture in mind and copying it.", "matHouse": ["Calm face-to-face play space"], "steps": ["Make one clear slow gesture — open and close your hand, wave slowly, or tap the floor twice.", "Pause patiently for 8 seconds to give baby’s brain time to plan and coordinate the motor copy.", "When baby tries any piece of the gesture, smile warmly and copy baby’s next spontaneous gesture right back.", "At 9–12 months, progress to copying one simple action with a safe block, like tapping two blocks together."], "phrases": ["Watch my hands — open, shut!", "Now I am copying your clever wave!"], "observe": ["Intense mouth/hand concentration while watching", "Waiting for turn before copying"], "prog": ["L1: Single facial expression or wave.", "L2: Two-beat hand clap or floor tap.", "L3: Baby invents gestures for adult to copy."], "safety": "Keep sessions short and joyful; never force hands physically."}, {"id": "el05", "title": "Window Weather & Sky Cycle Storytelling", "age": "0-12", "cat": "nature", "pillar": "waldorf", "slotType": "calm", "mins": 6, "phil": "balanced", "diff": "Gentle Infant", "prep": "0 min", "dur": "4–6 min", "obj": "Nurtures calm visual focus, nature reverence, and Earth day-night cycle vocabulary through rhythmic storytelling.", "matHouse": ["Secure seated spot near a bright window"], "steps": ["Hold baby comfortably near a closed window during morning light and again near dusk.", "Point slowly to one moving feature at a time: swaying branches, drifting clouds, birds, or evening moon.", "Weave a gentle two-sentence rhythmic story repeating calm anchor words (\"bright morning sky\", \"soft twilight\").", "Pause quietly so baby can gaze and absorb the peaceful rhythm without chatter."], "phrases": ["Look how the tall green leaves dance in the breeze.", "Bright morning light — calm evening sky."], "observe": ["Sustained calm gazing outdoors", "Turning eyes toward pointed sky features"], "prog": ["L1: Single named object at window.", "L2: Compare bright morning vs dim evening sky.", "L3: Baby points toward window during routine."], "safety": "Keep away from window cords, open windows, and direct sunlight."}, {"id": "el06", "title": "Lullaby Gesture & Pause-Predict Song", "age": "0-12", "cat": "creativity", "pillar": "waldorf", "slotType": "creative", "mins": 6, "phil": "balanced", "diff": "Gentle Infant", "prep": "0 min", "dur": "5–6 min", "obj": "Builds auditory memory, pattern prediction, and soothing nervous-system rhythm using repeated verses and hand motions.", "matHouse": ["Your voice and gentle hands"], "steps": ["Sing one short soothing verse paired with slow, graceful hand motions inside baby’s visual field.", "Repeat the exact same verse twice so the melody becomes a predictable anchor.", "On the third pass, pause silently for two beats right before the last word and watch baby’s eyes light up.", "Finish the verse warmly when baby kicks, smiles, or vocalizes."], "phrases": ["Listen to the quiet pause... here comes our song!", "Soft hands, calm rhythm."], "observe": ["Calming breath rate during song", "Vocalizing or kicking during the silent pause"], "prog": ["L1: Steady full verse with hand sway.", "L2: Two-beat predictive silence before ending.", "L3: Baby sways hands or hums on cue."], "safety": "Keep voice gentle and volume soothing."}, {"id": "el07", "title": "Slow-Motion Scarf Motion & Contrast Tracking", "age": "0-12", "cat": "science", "pillar": "stem", "slotType": "hands", "mins": 6, "phil": "firstprinciples", "diff": "Gentle Infant", "prep": "1 min", "dur": "4–6 min", "obj": "Introduces visual physics of motion, velocity, and air drift while strengthening binocular eye tracking.", "matHouse": ["One large lightweight bright scarf held by parent"], "steps": ["Hold the scarf 30–40 cm away while baby lies comfortably awake on a firm mat.", "Glide the scarf slowly left to right, pausing at midline so both eyes lock smoothly.", "Lift the scarf slightly and let one corner drift down gently in the air while narrating \"up... floating down!\"", "Let older infants reach out and grasp the drifting edge for cause-and-effect agency."], "phrases": ["Watch it float slowly across... and drift down!", "Your eyes followed it all the way!"], "observe": ["Smooth horizontal and vertical eye tracking", "Reaching with coordinated grasp"], "prog": ["L1: Slow horizontal arc.", "L2: Vertical lift and gentle drift.", "L3: Baby reaches to tug the moving edge."], "safety": "Parent holds scarf at all times; never drape fabric over baby’s face or sleep area."}, {"id": "el08", "title": "Grocery Market Sensory Narration Walk", "age": "0-12", "cat": "wordlab", "pillar": "language", "slotType": "movement", "mins": 10, "phil": "montessori", "diff": "Gentle Infant", "prep": "0 min", "dur": "8–10 min", "obj": "Wires rich real-world nomenclature, color/texture discrimination, and conversational language during everyday errands.", "matHouse": ["Baby carrier or stroller during market trip or kitchen produce basket"], "steps": ["Notice exactly what captures baby’s gaze in the produce aisle or kitchen basket.", "Hold one whole fruit or vegetable at safe viewing distance and name its exact color, shape, and aroma.", "Let older infants safely touch the bumpy peel of an avocado or smooth skin of an apple while narrating clearly.", "Pause after every descriptive sentence so baby can babble back in a real-world dialogue."], "phrases": ["You spotted the bright yellow lemon — smell how fresh!", "Smooth red apple, bumpy green avocado."], "observe": ["Pointing or staring closely at vivid produce", "Vocalizing back during produce naming"], "prog": ["L1: Visual naming of 2 bright fruits.", "L2: Supervised touch of smooth vs bumpy peel.", "L3: Baby reaches toward named produce."], "safety": "Wash produce first; keep small fruits and stems strictly out of mouth."}, {"id": "el09", "title": "Lazy-Susan / Multi-Cloth Invisible Tracking", "age": "12-18", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 8, "phil": "firstprinciples", "diff": "Beginner", "prep": "2 min", "dur": "6–8 min", "obj": "Challenges toddler working memory to mentally track a hidden object across spatial rotation or multiple locations.", "matHouse": ["2–3 opaque cups or small cloths", "One chunky wooden animal or ball", "Optional turntable/lazy Susan"], "steps": ["Place two cups side by side, hide the chunky animal visibly under cup A, and invite your toddler to lift it.", "Once effortless, hide under cup A, then slowly slide or rotate the cups half a turn while they watch closely.", "Ask warmly \"Where did the bear travel?\" and let them search without giving away the answer.", "Upgrade to 3 cups or hide two different toys at once to stretch working memory joyfully."], "phrases": ["Keep your detective eyes on the bear cup!", "You remembered where it moved!"], "observe": ["Tracking the cup visually as it moves", "Searching systematically without frustration"], "prog": ["L1: 2 stationary cups.", "L2: 2 cups swapped slowly.", "L3: 3 cups or rotating turntable track."], "safety": "Use large choking-safe toys only; keep tone light and celebratory."}, {"id": "el10", "title": "“It’s For You!” Symbolic Pretend Phone", "age": "12-18", "cat": "language", "pillar": "language", "slotType": "creative", "mins": 8, "phil": "balanced", "diff": "Beginner", "prep": "0 min", "dur": "5–8 min", "obj": "Sparks symbolic representation, conversational turn-taking, and expressive first words through playful imitation.", "matHouse": ["Wooden block, banana, or cupped hand as pretend phone"], "steps": ["Hold a wooden block or banana to your ear, make a playful ring sound, and greet a beloved family member.", "Have a short animated two-line pretend chat, then smile and say \"Oh! Grandma wants to talk to YOU!\"", "Hand the pretend phone to your toddler and pause enthusiastically while they babble or say \"Hi!\"", "Model saying \"Bye-bye!\" and handing it back to practice social turn-taking sequences."], "phrases": ["Ring-ring! Hello? Oh, it is for you!", "Tell Grandpa what you built today!"], "observe": ["Holding object to ear symbolically", "Pausing to \"listen\" before babbling back"], "prog": ["L1: Imitate holding phone to ear.", "L2: Vocalize back-and-forth turns.", "L3: Child initiates ringing and hands phone to parent."], "safety": "Avoid real small phones with loose cases; keep props large and safe."}, {"id": "el11", "title": "Cushion & Floor-Level Obstacle Navigation", "age": "12-18", "cat": "grossmotor", "pillar": "grit", "slotType": "movement", "mins": 10, "phil": "montessori", "diff": "Beginner", "prep": "2 min", "dur": "8–10 min", "obj": "Builds motor planning, balance persistence, and spatial problem-solving by conquering safe floor-level challenges.", "matHouse": ["2–3 firm sofa cushions laid flat on non-slip rug", "One favorite soft toy at the finish"], "steps": ["Lay firm cushions flat in a low stepping path between you and your toddler on a non-slip floor.", "Sit on the floor at their eye level across the cushions and invite them to crawl, step, or climb across to you.", "Let them figure out how to adjust balance or go around an obstacle without immediately rescuing them.", "Cheer their persistence and let them rearrange or carry cushions to invent a new path."], "phrases": ["Your feet figured out how to balance over that cushion!", "Try another way — you’ve got this!"], "observe": ["Adjusting foot/hand placement after a wobble", "Repeating the course joyfully"], "prog": ["L1: Crawl over one flat cushion.", "L2: Step across two flat cushions holding one hand.", "L3: Independent stepping and carrying cushions."], "safety": "Keep cushions strictly single-layer on non-slip floor; never stack high."}, {"id": "el12", "title": "Purposeful Container Fill, Carry & Sort", "age": "12-18", "cat": "practical", "pillar": "montessori", "slotType": "hands", "mins": 10, "phil": "montessori", "diff": "Beginner", "prep": "1 min", "dur": "8–10 min", "obj": "Channels natural toddler dump-and-fill urges into focused sorting, spatial judgment, and purposeful independence.", "matHouse": ["Two wide low baskets", "6–8 large wooden blocks or rolled socks"], "steps": ["Place 6–8 large objects inside basket A and set empty basket B two steps away.", "Demonstrate carrying one item with two hands and placing it deliberately into basket B.", "Invite your toddler to transfer all items, then walk together to carry the loaded basket to its shelf home.", "For 15–18m toddlers, add a simple two-type sort: soft socks in basket A, wooden blocks in basket B."], "phrases": ["One block in... now walk to the basket!", "Look how carefully you filled the whole basket!"], "observe": ["Intentional placing instead of frantic dumping", "Pride in carrying a heavy-work basket"], "prog": ["L1: Single container fill and empty.", "L2: Carry across room to second basket.", "L3: Sort soft vs hard items into two baskets."], "safety": "Use only large non-choking objects on a clear walkway."}, {"id": "el13", "title": "Human Robot: One-Command Action Game", "age": "12-18", "cat": "systems", "pillar": "stem", "slotType": "peak", "mins": 8, "phil": "firstprinciples", "diff": "Beginner", "prep": "0 min", "dur": "6–8 min", "obj": "Introduces early algorithmic thinking, verb comprehension, and cause-and-effect leadership.", "matHouse": ["Clear open floor space"], "steps": ["Stand gently like a friendly robot and explain: \"When you say WALK, robot walks! When you say STOP, robot freezes!\"", "Let your toddler give one simple action word or gesture (\"walk\", \"stomp\", \"sit\", \"turn\", \"stop\") and obey playfully.", "Switch roles: give one clear action command at a time while your toddler moves and freezes like a robot.", "Celebrate accurate stopping — freezing on cue directly strengthens toddler impulse control!"], "phrases": ["Beep-boop! Command received: STOP!", "You are the programmer — what should robot do next?"], "observe": ["Immediate stopping on \"stop\" command", "Using action verbs purposefully to control outcome"], "prog": ["L1: Follow 1 demonstrated verb.", "L2: Switch between \"walk\" and \"stop\".", "L3: Child commands parent with 3+ distinct verbs."], "safety": "Move slowly on clear non-slip flooring."}, {"id": "el14", "title": "Three-Animal Finger Story & Rhythm Verse", "age": "12-18", "cat": "creativity", "pillar": "waldorf", "slotType": "creative", "mins": 8, "phil": "balanced", "diff": "Beginner", "prep": "0 min", "dur": "5–8 min", "obj": "Cultivates early imagination, sequential listening, and fine-motor finger imitation through warm rhythmic storytelling.", "matHouse": ["Your hands and gentle expressive voice"], "steps": ["Tell a tiny three-part finger story using three fingers as a hopping bunny, slow turtle, and flying bird.", "Give each animal one memorable sound and repeated rhythmic phrase.", "Pause before the third animal so your toddler can wiggle their fingers or say the animal sound.", "Repeat the exact same story on consecutive days — familiarity builds deep toddler memory and confidence."], "phrases": ["Hop, hop goes the little bunny... who comes next?", "Show me your flying bird fingers!"], "observe": ["Watching fingers intently and attempting to copy gestures", "Anticipating the repeated phrase"], "prog": ["L1: Watch and smile at 3 finger characters.", "L2: Imitate one animal sound/motion.", "L3: Request specific animal and join all 3 motions."], "safety": "Use bare hands (avoid tiny detachable finger puppets under 3 years)."}, {"id": "el15", "title": "Roll-and-Barrier Cause & Physics Play", "age": "12-18", "cat": "science", "pillar": "stem", "slotType": "hands", "mins": 8, "phil": "firstprinciples", "diff": "Beginner", "prep": "1 min", "dur": "6–8 min", "obj": "Demonstrates motion, momentum, and stopping barriers through playful turn-taking experimentation.", "matHouse": ["One large soft ball", "One firm pillow or cardboard box barrier"], "steps": ["Roll the soft ball slowly across a clear floor toward your toddler and celebrate catching it.", "Place a firm cushion across the path and ask \"Hmm, what happens when the ball hits the cushion?\"", "Roll gently into the cushion so your toddler sees motion stop, then move the cushion aside to watch it roll far.", "Add a brief \"Ready... set... ROLL!\" pause before each turn to strengthen early impulse waiting."], "phrases": ["Ready... set... ROLL! Boom — the cushion stopped it!", "Move the pillow — now how far does it travel?"], "observe": ["Waiting during \"ready, set\"", "Testing placing and removing the barrier themselves"], "prog": ["L1: Back-and-forth gentle roll.", "L2: Wait for \"ready, set, roll\" cue.", "L3: Child moves barrier to test stop vs go."], "safety": "Use lightweight ball on clear open floor."}, {"id": "el16", "title": "Two-Item Sock Match & Wipe-the-Table Helper", "age": "12-18", "cat": "practical", "pillar": "montessori", "slotType": "calm", "mins": 8, "phil": "montessori", "diff": "Beginner", "prep": "1 min", "dur": "6–8 min", "obj": "Builds visual pairing, sequencing, and proud family contribution through real household care.", "matHouse": ["2–3 pairs of clean contrasting socks in a basket", "Small plain-water damp cloth"], "steps": ["Lay 2 distinct pairs of clean socks side by side, pick one up, scan slowly, and match its twin.", "Hand one sock to your toddler to find its partner and drop the matched pair into the basket.", "After snack, offer a small damp cloth (plain water only) and model wiping one small table spot in slow arcs.", "Finish by walking together to drop the cloth in the laundry hamper — closing the full cycle of work!"], "phrases": ["Let’s find the twin sock!", "Thank you for helping make our table clean and ready!"], "observe": ["Scanning visually for matching color/pattern", "Pride in finishing the clean-up cycle"], "prog": ["L1: Match 2 high-contrast sock pairs.", "L2: Match 3–4 pairs independently.", "L3: Wipe table and place cloth in hamper unprompted."], "safety": "Plain water only; remove socks with loose buttons or trim."}, {"id": "el17", "title": "Silly Opposites Basket Sort (Impulse Control)", "age": "18-24", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 10, "phil": "firstprinciples", "diff": "Beginner", "prep": "2 min", "dur": "8–10 min", "obj": "Directly exercises inhibitory self-control and cognitive flexibility by overriding the automatic \"like with like\" urge.", "matHouse": ["One BIG basket and one SMALL bowl", "4 large soft blocks and 4 smaller safe blocks"], "steps": ["First play standard matching: put BIG blocks in the BIG basket and SMALL blocks in the SMALL bowl.", "Once your toddler smiles with mastery, switch playfully: \"Now Silly Rules! BIG blocks go in the SMALL bowl, SMALL blocks go in the BIG basket!\"", "Demonstrate one slow silly placement with a chuckle so they see the rule flip clearly.", "Pause patiently when their hand starts toward the old spot — catching and redirecting themselves builds prefrontal strength!"], "phrases": ["Wait — remember our silly rule! Where does the tiny block go?", "Your brain switched rules so cleverly!"], "observe": ["Pausing mid-reach to self-correct", "Giggling at the rule flip while staying accurate"], "prog": ["L1: Standard big-to-big / small-to-small sort.", "L2: Silly opposite sort with gentle reminders.", "L3: Child independently sorts all 8 by silly rule."], "safety": "Ensure all \"small\" blocks are still well above choking size (>4.5 cm)."}, {"id": "el18", "title": "Child-Directed Pretend Role Play (\"You’re the Chef!\")", "age": "18-24", "cat": "social", "pillar": "executive", "slotType": "creative", "mins": 12, "phil": "balanced", "diff": "Beginner", "prep": "1 min", "dur": "10–12 min", "obj": "Develops sustained working memory and self-regulation by letting the toddler hold a simple plot and direct an adult.", "matHouse": ["Real safe wooden spoon, pot, bowls, and cloth napkin"], "steps": ["Follow your toddler’s pretend cue — if they stir a pot, ask curiously \"What are we cooking today, Chef?\"", "Let your toddler tell YOU what role to play and what to do (\"Sit here!\", \"Blow on hot soup!\").", "Extend the plot by one gentle step: after stirring, set the bowl on the table and pretend to taste together.", "Narrate vividly so rich action verbs and sequencing words lock in naturally."], "phrases": ["Chef, should I stir fast or slow?", "Mmm, it smells delicious — what happens next?"], "observe": ["Sustaining a 2–3 step pretend sequence", "Directing parent’s role with words or gestures"], "prog": ["L1: Single imitative action (stirring).", "L2: Two-step plot (cook → serve).", "L3: Three-step role play directing parent."], "safety": "Use unbreakable kitchenware; keep pretend items large."}, {"id": "el19", "title": "Playful Beat-the-Song Helper Chores", "age": "18-24", "cat": "practical", "pillar": "montessori", "slotType": "hands", "mins": 10, "phil": "montessori", "diff": "Beginner", "prep": "1 min", "dur": "8–10 min", "obj": "Transforms real household contribution into joyful executive-function focus, working memory, and independence.", "matHouse": ["Child-sized broom or cloth", "Laundry basket", "One upbeat 2-minute song"], "steps": ["Choose one concrete job: tossing clean socks into the laundry basket or sweeping crumbs into a tape square.", "Turn on one cheerful song or set a calm 3-minute visual sand timer.", "Work side-by-side at first using clear two-word cues (\"Pick up, toss in!\"), then step back quietly.", "Acknowledge the real impact warmly: \"You cleared the whole floor so we have space to play!\""], "phrases": ["Can we land every sock in the basket before the song ends?", "You worked steadily until the job was done!"], "observe": ["Staying focused on the chore despite distractions", "Initiating tidy-up routines later"], "prog": ["L1: Side-by-side chore with rhythmic song.", "L2: Complete one small zone with verbal cue.", "L3: Independent tidy-up habit."], "safety": "Use child-safe lightweight tools; zero chemical sprays."}, {"id": "el20", "title": "Wait-and-Go Pause Ball & Tempo Freeze", "age": "18-24", "cat": "grossmotor", "pillar": "grit", "slotType": "movement", "mins": 10, "phil": "balanced", "diff": "Beginner", "prep": "0 min", "dur": "8–10 min", "obj": "Strengthens body inhibition, listening focus, and frustration tolerance through playful start-stop rhythm.", "matHouse": ["Large soft ball and open floor space"], "steps": ["Roll the soft ball back and forth, adding a deliberate \"Ready... wait... GO!\" pause before every roll.", "Gradually stretch the \"wait\" from 1 second to 3 full seconds while smiling warmly.", "Transition into a 2-minute musical start-stop game: stomp like elephants while music plays, FREEZE like statues when it pauses!", "Keep mistakes giggly — the learning happens in the effort to brake their own body."], "phrases": ["Hold steady... wait for GO... ROLL!", "Freeze like a stone statue — amazing self-control!"], "observe": ["Holding hands still during the pause", "Braking running/stomping smoothly on cue"], "prog": ["L1: 1-second pause before rolling.", "L2: 3-second pause + freeze on music stop.", "L3: Fast vs slow tempo switching on cue."], "safety": "Clear trip hazards; shorten pause if toddler becomes frustrated."}, {"id": "el21", "title": "Our Shared-Day Memory Story Book", "age": "18-24", "cat": "language", "pillar": "language", "slotType": "calm", "mins": 10, "phil": "balanced", "diff": "Beginner", "prep": "2 min", "dur": "8–10 min", "obj": "Trains episodic working memory, chronological sequencing, and expressive language by retelling real family moments.", "matHouse": ["3 folded sheets of paper stapled or taped", "Chunky crayons"], "steps": ["Sit calmly after a walk or snack and sketch 3 ultra-simple stick-figure scenes of what you JUST did together.", "Narrate sequentially: \"First we put on boots. Next we saw the big red dog. Then we ate sweet berries!\"", "Pause before key words so your toddler fills in the sound or word (\"big red... DOG!\").", "Keep the homemade 3-page book on their shelf and reread it before bedtime to reinforce memory recall."], "phrases": ["What happened right after we saw the dog?", "You remembered the whole story in order!"], "observe": ["Pointing to scenes in sequence", "Supplying key words from memory"], "prog": ["L1: Point and label 1 remembered moment.", "L2: Sequence First → Next.", "L3: Retell 3-event memory story aloud."], "safety": "Use thick non-toxic crayons; tape spine smoothly."}, {"id": "el22", "title": "Emotion Picture & Feeling-Story Check-In", "age": "18-24", "cat": "social", "pillar": "executive", "slotType": "calm", "mins": 8, "phil": "balanced", "diff": "Beginner", "prep": "1 min", "dur": "6–8 min", "obj": "Builds emotional literacy and nervous-system regulation by giving toddlers clear words for big feelings during calm moments.", "matHouse": ["3 simple hand-drawn face cards (Happy, Frustrated/Mad, Sad/Worried)"], "steps": ["During calm play, look at 3 simple emotion faces together and model each facial expression gently.", "Tell a tiny relatable bear story: \"Little Bear’s tower fell down. Look at his eyebrows — he feels frustrated!\"", "Practice one concrete calm-down move together: \"Smell the warm soup... blow it cool!\" (slow belly breath).", "Revisit the words calmly during real everyday bumps so feelings become manageable instead of overwhelming."], "phrases": ["Bear felt frustrated when his blocks tumbled — let’s blow cool soup breath!", "Every feeling is okay; we can handle it together."], "observe": ["Copying facial expressions and breathing slowly", "Pointing to or naming a feeling later"], "prog": ["L1: Match Happy vs Sad face.", "L2: Connect feeling face to simple story.", "L3: Practice slow breath cue during real frustration."], "safety": "Never use emotion cards to shame or scold; keep warm and empathetic."}, {"id": "el23", "title": "Watercolour Two-Colour Wash & Kitchen Rhythm Band", "age": "18-24", "cat": "creativity", "pillar": "waldorf", "slotType": "creative", "mins": 12, "phil": "balanced", "diff": "Beginner", "prep": "2 min", "dur": "10–12 min", "obj": "Fosters color-mixing wonder, wrist control, and auditory rhythm imitation through calm artistic expression.", "matHouse": ["Washable toddler watercolour paint (2 primary colours), thick brush, large paper", "Wooden spoon & sturdy bowl"], "steps": ["Offer just TWO primary colours (e.g. yellow and blue) with a chunky brush on taped-down paper.", "Let your toddler sweep wide strokes freely and watch with wonder where the two colours meet to create green!", "After painting dries, tap a gentle 2-beat rhythm on an inverted plastic bowl with a wooden spoon and pause.", "Copy whatever rhythm your toddler invents back to them — musical serve-and-return builds auditory working memory!"], "phrases": ["Whoa! Yellow and blue kissed and turned bright green!", "Tap-tap... now I copy YOUR beat!"], "observe": ["Noticing colour blending spontaneously", "Holding a 2-beat rhythm pause cleanly"], "prog": ["L1: Broad single-colour brush strokes.", "L2: Notice two-colour blend + copy 2-beat tap.", "L3: Invent and alternate 3-beat rhythms."], "safety": "Use certified non-toxic washable paint; supervise so brushes stay out of mouths."}, {"id": "el24", "title": "Cardboard Road Design & Block Wall Stability", "age": "18-24", "cat": "engineering", "pillar": "stem", "slotType": "hands", "mins": 12, "phil": "firstprinciples", "diff": "Beginner", "prep": "2 min", "dur": "10–12 min", "obj": "Introduces early engineering stability (wide base vs narrow base) and spatial route design.", "matHouse": ["Large flattened cardboard box & chunky crayon", "Large wooden blocks & chunky toy car"], "steps": ["Draw one wide curving road on cardboard and let your toddler drive a chunky car along the track.", "Build two short block walls side-by-side: one narrow single-column tower and one wide 2-block-base wall.", "Let your toddler test tapping both gently — notice aloud: \"The wide bottom stays steady!\"", "Rebuild together using a wide foundation and celebrate experimenting after every tumble."], "phrases": ["Let’s test: does a wide bottom hold up stronger?", "Tumbles give us clues — let’s build an even steadier wall!"], "observe": ["Widening the base intentionally on second try", "Guiding car along drawn curves"], "prog": ["L1: Drive car along straight drawn road.", "L2: Compare narrow vs wide base stability.", "L3: Build stable wide-base tunnel for car."], "safety": "Keep block walls below shoulder height; use large cars without detachable wheels."}, {"id": "el25", "title": "Follow-the-Leader Working Memory Parade", "age": "24-30", "cat": "grossmotor", "pillar": "executive", "slotType": "movement", "mins": 12, "phil": "balanced", "diff": "Beginner", "prep": "0 min", "dur": "10–12 min", "obj": "Builds sustained attention, body coordination, and working memory by observing, holding, and copying changing movement sequences.", "matHouse": ["Clear living room or backyard path"], "steps": ["Start as the Leader walking slowly in distinct styles: giant elephant stomps, tiptoe mouse steps, wide airplane arms.", "Change movement every 6–8 steps so your toddler must watch closely, inhibit the old motion, and switch cleanly.", "Switch roles after 2 minutes! Follow your toddler’s exact movements enthusiastically so they practice leadership.", "Add a 2-step combo (\"Clap twice, then hop!\") for an extra memory stretch."], "phrases": ["Watch closely — leader is switching to tiptoes!", "Your turn to lead — I will copy every move!"], "observe": ["Smooth transition when leader changes style", "Inventing creative movements as leader"], "prog": ["L1: Copy 1 continuous movement.", "L2: Switch cleanly between 3 styles.", "L3: Lead parent through 3+ distinct movements."], "safety": "Clear sharp furniture edges; barefoot gives best balance."}, {"id": "el26", "title": "Freeze Dance with Tempo & Statue-Pose Cards", "age": "24-30", "cat": "social", "pillar": "executive", "slotType": "peak", "mins": 10, "phil": "balanced", "diff": "Beginner", "prep": "2 min", "dur": "8–10 min", "obj": "Trains rapid inhibitory braking and visual-to-motor switching by freezing into a pictured body pose on cue.", "matHouse": ["Music player", "3–4 simple stick-figure pose cards (arms up, touch toes, crouch tiny, star wide)"], "steps": ["Play lively music and dance freely together — fast when music speeds up, slow-motion when music slows.", "Pause the music suddenly and hold up ONE stick-figure pose card!", "Your toddler stops moving, scans the card, and freezes their body into that exact shape for 3 calm seconds.", "Let your toddler play DJ and hold up pose cards for YOU to freeze into!"], "phrases": ["FREEZE! Check the card — can you make a giant star?", "Look how fast your brain braked your body!"], "observe": ["Inhibiting motion immediately on silence", "Matching body posture to stick-figure drawing"], "prog": ["L1: Freeze in any still position.", "L2: Match 2 simple pose cards.", "L3: Switch rapidly across 4 pose cards + take turns as DJ."], "safety": "Non-slip floor with plenty of open space."}, {"id": "el27", "title": "Two-Rule Switch Sorting (Colour → Size)", "age": "24-30", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 12, "phil": "firstprinciples", "diff": "Beginner", "prep": "2 min", "dur": "10–12 min", "obj": "Builds cognitive flexibility (mental set-shifting) by sorting the exact same objects by one rule, then switching rules.", "matHouse": ["8–10 large safe items in 2 colours and 2 sizes (e.g. big/small red & blue cups/blocks)", "2 trays"], "steps": ["Invite your child to sort all pieces by COLOUR first: reds on Tray A, blues on Tray B.", "Dump them gently back into the center and announce a rule switch: \"New game! Now ignore colour — sort BIG on Tray A, SMALL on Tray B!\"", "Model the first two placements slowly so they see a red and blue piece happily sharing the BIG tray.", "Give calm wait-time when they hesitate — overcoming the previous rule is pure executive-function gold!"], "phrases": ["Now our brains switch rules: BIG ones together, SMALL ones together!", "You noticed the size even when the colour tried to trick you!"], "observe": ["Pausing to check the new rule before placing", "Sorting accurately after switching dimensions"], "prog": ["L1: Sort accurately by single rule (colour).", "L2: Switch to size with 1 visual reminder.", "L3: Switch back and forth across 2 rounds independently."], "safety": "Use large choking-safe blocks/cups only."}, {"id": "el28", "title": "Action-Song Working Memory Circuits", "age": "24-30", "cat": "language", "pillar": "language", "slotType": "creative", "mins": 10, "phil": "balanced", "diff": "Beginner", "prep": "0 min", "dur": "8–10 min", "obj": "Synchronizes lyrics, working memory, and body-part sequencing using multi-movement action songs.", "matHouse": ["Your voice and clear floor spot"], "steps": ["Sing a rich multi-movement song (like Head, Shoulders, Knees & Toes, or a bilingual body-action rhyme).", "Sing once at slow, crisp pace so your toddler links every spoken word to its exact movement.", "On round two, sing in whispered slow-motion; on round three, drop ONE word silently and only do the motion!", "Ask your toddler to invent a silly new verse (\"elbows, ankles, ears, and nose!\")."], "phrases": ["Wait — let’s hide the word HEAD and just touch it silently!", "Your hands remembered the exact order!"], "observe": ["Synchronizing words with accurate body taps", "Holding silent-word rule without blurting"], "prog": ["L1: Follow slow full song.", "L2: Speed up and slow down smoothly.", "L3: Keep silent-word inhibition rule for 1–2 words."], "safety": "Plenty of space so arms do not bump furniture."}, {"id": "el29", "title": "Plan-Build-Review Block Tower Challenge", "age": "24-30", "cat": "engineering", "pillar": "stem", "slotType": "hands", "mins": 12, "phil": "firstprinciples", "diff": "Beginner", "prep": "1 min", "dur": "10–12 min", "obj": "Introduces the engineering design loop (Plan → Build → Review → Improve) and calm frustration recovery.", "matHouse": ["Large wooden or cardboard blocks", "Paper and chunky crayon"], "steps": ["Before touching blocks, sketch a 10-second simple plan together: \"Should we build a tall tower or a wide garage?\"", "Build according to the plan, stepping back so your toddler tests balance themselves.", "When a wobble or tumble happens, model calm scientist talk: \"Aha! What gave us a clue? Let’s try wider blocks at the bottom!\"", "Finish with a 2-sentence review: name ONE thing that worked well and ONE change for next time."], "phrases": ["Scientists draw a quick plan first — what shall we build?", "Ooh, that wobble taught us a clue! What can we change?"], "observe": ["Referring back to the drawn plan while building", "Bouncing back calmly after a collapse"], "prog": ["L1: Choose between 2 simple build plans.", "L2: Test and modify base after 1 tumble.", "L3: Name 1 thing that worked and 1 tweak."], "safety": "Keep structures below child’s shoulder height."}, {"id": "el30", "title": "Story Soundtrack Percussion Studio", "age": "24-30", "cat": "creativity", "pillar": "waldorf", "slotType": "creative", "mins": 10, "phil": "balanced", "diff": "Beginner", "prep": "2 min", "dur": "8–10 min", "obj": "Deepens narrative listening, auditory imagination, and impulse timing by scoring live sound effects to a spoken story.", "matHouse": ["Wooden spoon & bowl (footsteps)", "Paper sheet (wind/rain)", "Two wooden blocks (knocking door)"], "steps": ["Assign each safe household sound maker to a story cue: tapping fingers = rain, blocks = knocking, swishing paper = wind.", "Tell a cozy 2-minute original story about a little woodland fox walking home before a rainstorm.", "Pause dramatically at each sound word so your toddler plays the matching effect right on cue!", "Retell once more letting your toddler choose a brand-new sound effect for the ending."], "phrases": ["Suddenly the wind began to blow... [pause for sound!] ...and knock-knock at the cottage door!", "You brought the whole story alive with sound!"], "observe": ["Waiting patiently for the story cue before striking", "Matching volume (soft rain vs loud knock)"], "prog": ["L1: Play 1 sound effect on cue.", "L2: Switch between 2 distinct sound props.", "L3: Match soft/loud dynamics across 3 story cues."], "safety": "Use unbreakable props; keep sound volume ear-friendly."}, {"id": "el31", "title": "Float-or-Sink Scientific Prediction Basin", "age": "24-30", "cat": "science", "pillar": "stem", "slotType": "hands", "mins": 12, "phil": "firstprinciples", "diff": "Beginner", "prep": "3 min", "dur": "10–12 min", "obj": "Builds hypothesis formation, evidence checking, and material density curiosity through safe hands-on water testing.", "matHouse": ["Shallow clear basin with 6 cm water on a bath towel", "6 large household items (wooden spoon, cork, metal spoon, stone, plastic lid, sponge)"], "steps": ["Lay all 6 items on a dry tray beside the basin and place two cards: FLOAT (boat sketch) and SINK (stone sketch).", "Before dropping each object, ask your toddler to touch its weight and predict: \"Will this float on top or sink down?\"", "Drop gently, observe the real evidence together, and sort the wet item onto the matching result card.", "Notice surprises warmly (\"That big wooden spoon floated, while the smaller metal spoon sank!\")."], "phrases": ["Feel how heavy it is — what is your prediction?", "Look at the evidence! Our test showed us the truth."], "observe": ["Making a verbal or pointing prediction before testing", "Comparing material weight vs size"], "prog": ["L1: Predict and test 3 contrasting objects.", "L2: Sort 6 objects into Float/Sink piles.", "L3: Predict a new mystery item using past clues."], "safety": "Adult stays within arm’s reach at all times; empty basin immediately afterward."}, {"id": "el32", "title": "Pretend Market Exchange & Two-Choice Café", "age": "24-30", "cat": "math", "pillar": "montessori", "slotType": "calm", "mins": 12, "phil": "montessori", "diff": "Beginner", "prep": "2 min", "dur": "10–12 min", "obj": "Blends graceful social dialogue, one-to-one counting (1–3), and decision-making in joyful family role-play.", "matHouse": ["Reusable shopping bag", "3–5 large fruits/play foods", "Large wooden tokens or paper tickets"], "steps": ["Set up a cozy two-choice kitchen market stand and invite your toddler to be shopkeeper first.", "Order clearly: \"Good afternoon! May I please have TWO apples?\" and hand over TWO large paper tickets.", "Let your toddler count out the exact items into your bag and exchange polite \"Thank you / You’re welcome!\"", "Swap roles so your toddler practices asking clearly, choosing, and counting tickets to pay."], "phrases": ["May I please have two crunchy apples? One... two!", "Thank you, shopkeeper — have a wonderful day!"], "observe": ["Counting 1–3 items accurately into bag", "Using polite greeting and turn-taking spontaneously"], "prog": ["L1: Exchange 1 chosen item with polite words.", "L2: Count 2–3 items accurately.", "L3: Swap roles smoothly and run a 3-item menu."], "safety": "Use large items and paper tickets only (no real coins under 3 years)."}, {"id": "el33", "title": "Shadow Size & Distance Physics Theatre", "age": "30-36", "cat": "firstprinciples", "pillar": "stem", "slotType": "hands", "mins": 12, "phil": "firstprinciples", "diff": "Intermediate", "prep": "2 min", "dur": "10–12 min", "obj": "Discovers optics and proportion (closer to light = bigger shadow) through playful hypothesis and hand-shadow storytelling.", "matHouse": ["Stable table lamp or flashlight operated safely", "Plain wall", "2 large household shapes (wooden spoon, toy animal)"], "steps": ["Dim the room slightly and shine a steady lamp toward a blank wall (never toward eyes).", "Hold a toy animal halfway to the wall so a crisp shadow appears, then slowly move it CLOSER to the lamp.", "Ask in wonder: \"Whoa — how did the shadow grow giant without the toy changing size?!\"", "Let your toddler experiment moving objects near and far to shrink and grow shadows while telling a mini story."], "phrases": ["Move it closer to the light — watch what happens to the shadow!", "Can you make the bear shadow tiny, then giant?"], "observe": ["Discovering the closer=bigger distance rule", "Testing different shapes deliberately"], "prog": ["L1: Notice hand/toy shadow on wall.", "L2: Shrink and grow shadow by moving distance.", "L3: Predict big vs small shadow before moving object."], "safety": "Use cool LED lamp secured firmly; never stare into light source."}, {"id": "el34", "title": "Place-Setting Blueprint & Self-Check Mat", "age": "30-36", "cat": "practical", "pillar": "montessori", "slotType": "hands", "mins": 10, "phil": "montessori", "diff": "Intermediate", "prep": "2 min", "dur": "8–10 min", "obj": "Builds spatial mapping, left-right sequencing, and proud self-correcting independence before real family meals.", "matHouse": ["Paper placemat with traced outlines of plate, cup, spoon, fork, napkin", "Unbreakable child tableware"], "steps": ["Trace a clean outline of plate, cup, napkin, spoon, and fork onto a plain placemat as a visual control-of-error.", "Demonstrate carrying ONE item at a time with two hands and aligning it neatly over its outline.", "Invite your child to set their own place (and later the whole family’s!), stepping back completely.", "Let them inspect their finished setting against the outline and fix any misplaced piece independently."], "phrases": ["Check your blueprint mat — does every tool match its home?", "You prepared the whole table for our family!"], "observe": ["Carrying items calmly with two hands", "Self-correcting alignment using the visual outline"], "prog": ["L1: Set 1 place using traced outline mat.", "L2: Set 2–3 places using a picture card.", "L3: Set family table from memory without outlines."], "safety": "Use break-resistant dishes and blunt child cutlery only."}, {"id": "el35", "title": "Kitchen Material Lab: Rigid vs Flexible & Purpose", "age": "30-36", "cat": "science", "pillar": "stem", "slotType": "peak", "mins": 12, "phil": "firstprinciples", "diff": "Intermediate", "prep": "2 min", "dur": "10–12 min", "obj": "Develops first-principles materials reasoning: testing physical properties to choose the right material for a real job.", "matHouse": ["Clean large samples: wooden block, cotton cloth, metal spoon, silicone spatula, cardboard"], "steps": ["Invite your child to bend, tap, and feel each clean sample and sort them into RIGID (stiff) vs FLEXIBLE (bendy).", "Next pose real-world engineering dilemmas: \"We spilled water — should we wipe it with wood, metal, or cotton? Why?\"", "Test their chosen material on a tiny drop of water so real physical evidence confirms their reasoning.", "Ask a second dilemma: \"Which material makes the strongest bridge for a toy truck?\""], "phrases": ["Test it with your hands — does it bend or stay rigid?", "Why did cotton soak up the water while metal didn’t?"], "observe": ["Justifying material choice with an observed property", "Sorting accurately by physical feel"], "prog": ["L1: Sort soft/flexible vs hard/rigid.", "L2: Pick best material for 2 household jobs.", "L3: Explain WHY using words like absorbent, rigid, smooth."], "safety": "Use clean blunt household objects with zero sharp edges."}, {"id": "el36", "title": "Feelings Traffic Light Self-Regulation Builder", "age": "30-36", "cat": "social", "pillar": "executive", "slotType": "calm", "mins": 10, "phil": "balanced", "diff": "Intermediate", "prep": "2 min", "dur": "8–10 min", "obj": "Builds metacognitive emotional awareness and proactive calm-down habits so children develop genuine mental strength.", "matHouse": ["3 large coloured paper circles (Green, Yellow, Red)", "Simple calm-down menu card (hug, deep breaths, cozy pillow)"], "steps": ["During a peaceful moment, introduce the 3 colours: GREEN = calm & ready, YELLOW = wiggly/frustrated & needs a pause, RED = overwhelmed & needs a safe reset.", "Practice playful scenarios with stuffed animals: \"Teddy’s shoe won’t go on — what colour is Teddy? What helps Yellow?\"", "Let your child choose their own favorite Yellow/Red reset tool (slow star breathing, squeezing a pillow, asking for a hug).", "Hang the circles low on the wall so your child can proudly point to Yellow BEFORE a meltdown escalates!"], "phrases": ["You noticed you were in Yellow and asked for a breath — that takes real strength!", "Let’s do 3 slow breaths until your engine feels Green again."], "observe": ["Identifying Yellow state during pretend play", "Choosing a calm-down strategy voluntarily"], "prog": ["L1: Match feelings to Green/Yellow/Red with toys.", "L2: Name own colour during calm check-ins.", "L3: Spot Yellow early and choose a reset tool."], "safety": "Never use the traffic light as a punishment or behaviour chart; any colour is always safe to share."}, {"id": "el37", "title": "Floor Number Path: Forward & Countdown Hop", "age": "30-36", "cat": "math", "pillar": "stem", "slotType": "movement", "mins": 12, "phil": "montessori", "diff": "Intermediate", "prep": "3 min", "dur": "10–12 min", "obj": "Connects whole-body movement to one-to-one number correspondence, magnitude, and backward counting (working memory!).", "matHouse": ["10 taped paper squares numbered 1 to 10 on non-slip floor"], "steps": ["Tape large numbered squares 1–5 (then 1–10) in a straight stepping path on a clear floor.", "Step onto each square together saying one number per step (\"1, 2, 3, 4, 5 — rocket launch!\").", "Play Number Detective: \"Can you hop to 4? Now take ONE step backward — what number are you standing on?\"", "Practice a gentle 5-4-3-2-1 countdown walk backward — counting in reverse powerfully trains working memory!"], "phrases": ["Start on 3 — take one step forward, where did you land?", "Countdown like mission control: 5, 4, 3, 2, 1!"], "observe": ["Matching one step strictly to one spoken number", "Counting backward from 5 accurately"], "prog": ["L1: Walk and count forward 1–5.", "L2: Walk 1–10 and locate called numbers.", "L3: Count backward 5→1 and solve \"+1 / -1 step\"."], "safety": "Tape paper edges completely flat on non-slip surface."}, {"id": "el38", "title": "Sound Detective Listening Walk", "age": "30-36", "cat": "nature", "pillar": "waldorf", "slotType": "movement", "mins": 12, "phil": "balanced", "diff": "Intermediate", "prep": "0 min", "dur": "10–12 min", "obj": "Sharpens selective auditory attention, spatial listening, and vivid descriptive language outdoors.", "matHouse": ["Safe neighbourhood walk or backyard spot"], "steps": ["Pause together at 3 calm listening stations during a short walk, close eyes for 5 seconds, and cup ears gently.", "Ask: \"What are THREE sounds hiding in the air right now?\" (bird chirp, distant truck, rustling leaves, wind).", "Compare each sound on two contrasts: NEAR or FAR? NATURAL or HUMAN-MADE? LOUD or QUIET?", "At home, sketch or count how many nature sounds vs machine sounds you discovered."], "phrases": ["Cup your detective ears — do you hear a near sound or a far-away sound?", "That crisp crunch was a dry leaf under our boots!"], "observe": ["Staying quietly still for 5–10 seconds to listen", "Classifying near/far and natural/human-made"], "prog": ["L1: Spot and name 2 distinct outdoor sounds.", "L2: Distinguish loud/quiet and near/far.", "L3: Classify natural vs human-made sounds on a walk."], "safety": "Hold hands near roads; pause only in safe shaded spots."}, {"id": "el39", "title": "Story Stones Narrative Sequence Builder", "age": "30-36", "cat": "language", "pillar": "waldorf", "slotType": "creative", "mins": 12, "phil": "balanced", "diff": "Intermediate", "prep": "3 min", "dur": "10–12 min", "obj": "Develops story structure (Beginning → Problem → Solution), imagination, and perspective-taking.", "matHouse": ["6 large smooth stones or wooden tiles with simple drawn icons (sun, house, bear, boat, rain, tree)"], "steps": ["Place 3 large picture stones in a left-to-right row and start a short story linking the first two images.", "Pause at the third stone and invite your child to invent what happens next and how the character solves a small problem!", "Swap just the last stone and ask: \"Ooh, now the ending changed! How does the bear get home in the boat?\"", "Write down your child’s exact words on a page and read their own authored story back to them proudly."], "phrases": ["First the bear left his house... what problem happened when the rain stone appeared?", "You are the author — how does our story end?"], "observe": ["Linking 3 images into a coherent left-to-right plot", "Inventing a logical solution to a story problem"], "prog": ["L1: Name 3 stones and add 1 ending sentence.", "L2: Tell a 3-stone story in order.", "L3: Swap ending stone to invent an alternate solution."], "safety": "Use stones larger than a child’s fist with smooth edges."}, {"id": "el40", "title": "Three-Stage Photo Sequence & Narration", "age": "30-36", "cat": "systems", "pillar": "stem", "slotType": "calm", "mins": 10, "phil": "firstprinciples", "diff": "Intermediate", "prep": "2 min", "dur": "8–10 min", "obj": "Builds chronological logic, cause-and-effect storytelling, and mindful purposeful use of tools.", "matHouse": ["Parent phone/camera operated together", "Simple 3-step activity (making snack, watering plant, or building tower)"], "steps": ["Invite your child to help snap 3 clear photos of a real mini-project: BEFORE (empty bowl), DURING (mixing), and AFTER (finished snack).", "Look at the 3 photos together immediately afterward (screens away once reviewed) and ask your child to narrate what happened first, next, and last.", "Ask a cause-and-effect question: \"What changed between photo 1 and photo 3? What did YOUR hands do to make that happen?\"", "Optionally print or draw the 3 frames as a proud \"How I Did It\" recipe card!"], "phrases": ["Look at Photo 1 vs Photo 3 — what changed?", "First, next, last — you explained the whole process!"], "observe": ["Ordering 3 stages accurately", "Explaining what action caused the change"], "prog": ["L1: Identify Before and After photos.", "L2: Narrate First → Next → Last.", "L3: Explain the cause-and-effect step connecting frames."], "safety": "Keep device strictly adult-guided; never post identifiable child photos publicly."}, {"id": "el41", "title": "Drawn Play-Plan Before Pretend Adventure", "age": "3-4", "cat": "social", "pillar": "executive", "slotType": "peak", "mins": 15, "phil": "balanced", "diff": "Growing", "prep": "2 min", "dur": "12–15 min", "obj": "Master-level executive function builder: thinking and drawing a plan BEFORE acting trains inhibitory control, working memory, and follow-through.", "matHouse": ["Blank paper & crayons", "Open-ended props (scarves, cardboard tubes, boxes, bowls)"], "steps": ["Before starting pretend play (veterinarian clinic, rocket mission, bakery), pause for 3 minutes with paper and crayons.", "Ask: \"Who will you be, what will you do first, and what prop do we need to invent?\" Have your child draw a quick Play Plan.", "Write their dictated caption underneath (\"I am the vet fixing a puppy’s paw with a paper-tube cast\").", "Keep the Play Plan nearby during play — gently revisit it if they get distracted, and celebrate repurposing household items into props!"], "phrases": ["Think first, draw your plan, then bring it to life!", "What household item could we repurpose into a stethoscope or cast?"], "observe": ["Holding the planned role for 10+ minutes", "Repurposing everyday items creatively (cognitive flexibility)"], "prog": ["L1: Draw 1 character role and act it out for 5 min.", "L2: Draw character + 1 invented prop + follow plan.", "L3: Co-plan a 2-role scenario and adjust smoothly when ideas shift."], "safety": "Adult supervises any cardboard cutting for DIY props."}, {"id": "el42", "title": "Opposites Bingo / Day-Night Brain Switch", "age": "3-4", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 15, "phil": "firstprinciples", "diff": "Growing", "prep": "3 min", "dur": "10–15 min", "obj": "Directly strengthens prefrontal inhibitory control and cognitive flexibility by forcing the brain to suppress the automatic match.", "matHouse": ["6 hand-drawn pair cards (Day/Night, Hot/Cold, Big/Small, Up/Down, Fast/Slow, Wet/Dry)", "6 large counters"], "steps": ["First play warm-up matching: call \"Day!\" and place a counter on the Sun picture.", "Now flip to Opposites Brain Mode: \"When I call DAY, put your counter on NIGHT! When I call HOT, cover COLD!\"", "Keep the pace cheerful and slow at first so your child feels the satisfying \"brain brake\" before placing.", "Switch roles so your child calls words and catches YOU trying not to slip!"], "phrases": ["Careful — Opposite Mode! I said SUN... so which card gets the chip?", "Whoa! You caught your hand and switched to the opposite!"], "observe": ["Visible pause before placing counter", "Laughing joyfully while mastering the mental override"], "prog": ["L1: 2 opposite pairs (Day/Night, Big/Small).", "L2: 4 opposite pairs with steady speed.", "L3: 6 pairs + child acts as caller verifying adult moves."], "safety": "Use large counters/buttons too big for younger siblings to swallow."}, {"id": "el43", "title": "Unplugged Floor-Grid Delivery Robot & Bug Fix", "age": "3-4", "cat": "systems", "pillar": "stem", "slotType": "peak", "mins": 15, "phil": "firstprinciples", "diff": "Growing", "prep": "3 min", "dur": "12–15 min", "obj": "Teaches foundational algorithms, spatial sequencing, and calm debugging without any screens.", "matHouse": ["Floor tiles or painter’s tape 3×3 grid", "Paper arrow cards (↑ ← →)", "Favourite stuffed animal & target \"house\""], "steps": ["Lay a 3×3 tape grid on the floor with a toy \"robot\" on Start and a paper \"house\" 3 squares away (plus 1 \"puddle\" obstacle).", "Have your child lay paper arrow cards side-by-side to write a program moving the robot around the puddle to the house.", "Execute the arrows literally step-by-step! If an arrow lands in the puddle, cheer: \"Awesome! We found a BUG — let’s debug it!\"", "Swap just the buggy arrow and re-run the program to celebrate reaching the house!"], "phrases": ["Let’s test your code one arrow at a time!", "Bugs aren’t mistakes — they are clues! Which arrow should we swap?"], "observe": ["Planning 3–4 directional steps ahead", "Locating and fixing a single wrong arrow calmly"], "prog": ["L1: Straight 3-step path.", "L2: Path with one 90-degree turn around an obstacle.", "L3: Deliberately spot and fix 1 planted bug in parent’s code."], "safety": "Tape grid flat on non-slip floor."}, {"id": "el44", "title": "Foil Boat Cargo & Buoyancy Iteration Lab", "age": "3-4", "cat": "engineering", "pillar": "stem", "slotType": "hands", "mins": 15, "phil": "firstprinciples", "diff": "Growing", "prep": "3 min", "dur": "12–15 min", "obj": "Applies problem-first engineering iteration: designing, load-testing, analyzing failure, and reshaping to hold more cargo.", "matHouse": ["2 squares of aluminum foil (15×15 cm)", "Shallow water basin on towel", "15–20 large counters or wooden beads"], "steps": ["Fold the first foil sheet into a simple boat shape and float it gently in the shallow basin.", "Add counters ONE by ONE while counting aloud until water spills over the rim — record the score!", "Ask like an engineer: \"Why did it tip? Would wider walls or a flatter bottom hold MORE cargo?\"", "Shape Boat #2 using their hypothesis and test again to compare both scores side-by-side!"], "phrases": ["Boat 1 held 8 counters before tipping — how shall we redesign Boat 2?", "Look! Widening the hull doubled our cargo capacity!"], "observe": ["Testing a deliberate structural change on Boat 2", "Counting accurately and comparing two test results"], "prog": ["L1: Build 1 floating boat and count cargo.", "L2: Redesign Boat 2 to beat Boat 1’s score.", "L3: Test cargo placement (center vs edge balance)."], "safety": "Adult supervises water within arm’s reach; empty basin right after."}, {"id": "el45", "title": "Rockets by Size: Measurement & Launch Sequence", "age": "3-4", "cat": "math", "pillar": "stem", "slotType": "hands", "mins": 15, "phil": "montessori", "diff": "Growing", "prep": "3 min", "dur": "12–15 min", "obj": "Builds concrete measurement, seriation (shortest → tallest), and comparative math language through space play.", "matHouse": ["5 paper rockets cut to clearly graded lengths (6 cm to 18 cm)", "Child-safe crayons", "Non-standard measurer (wooden blocks or paperclips)"], "steps": ["Invite your child to colour and inspect 5 paper rockets of graded lengths scattered randomly on a mat.", "Challenge them to line up all 5 rockets on a flat \"launch pad\" baseline from SHORTEST to TALLEST.", "Measure two rockets using identical wooden cubes: \"Rocket A is 3 cubes long; Rocket E is 7 cubes long!\"", "Close eyes while parent hides one rocket — can your child spot the exact missing gap in the sequence?"], "phrases": ["Line every tail flat on the launch pad so our measurement is fair!", "How many cubes taller is the big rocket than the small one?"], "observe": ["Aligning bottoms along a common baseline", "Counting unit cubes accurately to compare length"], "prog": ["L1: Order 3 rockets shortest to tallest.", "L2: Order 5 rockets and spot a missing gap.", "L3: Measure each rocket in unit cubes and compare differences."], "safety": "Adult pre-cuts paper rockets if child is still building scissor control."}, {"id": "el46", "title": "Stereognostic Mystery Bag: 3D Geometric Solids", "age": "3-4", "cat": "sensory", "pillar": "montessori", "slotType": "hands", "mins": 12, "phil": "montessori", "diff": "Growing", "prep": "2 min", "dur": "10–12 min", "obj": "Refines stereognostic touch (visualizing 3D form purely by feel) and precise geometric vocabulary.", "matHouse": ["Opaque cloth bag", "4–6 household 3D geometric objects: ball (sphere), block (cube), soup can (cylinder), party hat (cone), rectangular box (prism)"], "steps": ["First examine each 3D object eyes-open using a calm 3-Period naming intro: sphere, cube, cylinder, cone.", "Roll and stack each shape to discover properties: \"A sphere rolls every way; a cylinder rolls one way and stacks flat!\"", "Place 3–4 solids inside the opaque cloth bag. Have your child reach in WITHOUT peeking, feel edges/curves, and name it before pulling it out!", "Celebrate every verification pull — matching mental image to tactile clues wires deep spatial intelligence."], "phrases": ["Feel slowly with your fingertips — flat faces, sharp corners, or curved all around?", "Your fingers saw a CYLINDER without even using your eyes!"], "observe": ["Feeling around entire object systematically before guessing", "Using precise terms (sphere, cube, cylinder, cone)"], "prog": ["L1: Match 3 solids eyes-open by roll vs stack.", "L2: Identify 3 solids inside mystery bag by touch.", "L3: Identify 5–6 solids and describe flat vs curved faces."], "safety": "Use smooth, clean household solids with no sharp rims."}, {"id": "el47", "title": "Paper-Bag Puppet Conflict-Solver Theatre", "age": "3-4", "cat": "creativity", "pillar": "waldorf", "slotType": "creative", "mins": 15, "phil": "balanced", "diff": "Growing", "prep": "3 min", "dur": "12–15 min", "obj": "Builds empathy, flexible social problem-solving, and oral storytelling through imaginative puppet play.", "matHouse": ["2 paper bags, crayons, taped paper ears/eyes"], "steps": ["Decorate two friendly paper-bag characters together (e.g., Fox and Squirrel) and give them names.", "Act out a tiny relatable conflict: \"Oh no! Both Fox and Squirrel want the exact same shiny acorn at the exact same time!\"", "Pause the puppet show and ask your child: \"What are TWO kind, clever ways they could solve this problem?\"", "Act out BOTH endings together and notice how each character feels afterward!"], "phrases": ["Hmm, grabbing made Squirrel sad — let’s rewind and try Solution #2!", "You invented a fair solution where both friends felt proud!"], "observe": ["Generating more than one possible solution", "Taking the perspective of both characters"], "prog": ["L1: Act out 1 simple puppet dialogue.", "L2: Invent 1 fair solution to a puppet dilemma.", "L3: Act out 2 contrasting endings and compare feelings."], "safety": "Adult handles scissors; tape decorations firmly."}, {"id": "el48", "title": "Sound-Game Phonological I-Spy & Seasonal Nature Table", "age": "3-4", "cat": "wordlab", "pillar": "language", "slotType": "calm", "mins": 12, "phil": "montessori", "diff": "Growing", "prep": "2 min", "dur": "10–12 min", "obj": "Builds phonemic ear for reading (initial/ending sounds) paired with calm seasonal nature observation.", "matHouse": ["Seasonal tray with 3–4 safe nature finds (pinecone, smooth rock, fallen leaf, shell)", "Small basket"], "steps": ["Arrange 3–4 distinct seasonal objects on a calm nature tray — name each clearly and notice one seasonal detail.", "Play Montessori Sound I-Spy using pure phonetic sounds (not letter names!): \"I spy something starting with /l/... (leaf)!\"", "Once initial sounds click effortlessly, level up to ENDING sounds: \"I spy something ending with /k/... (rock)!\"", "Invite your child to sketch one nature treasure for the seasonal table and lead the next Sound I-Spy turn."], "phrases": ["Listen to the very first sound in my mouth: /s/... /s/... shell!", "Now listen to the caboose sound at the END of the word!"], "observe": ["Distinguishing pure phonetic sounds (/m/ not \"em\")", "Isolating initial and ending phonemes accurately"], "prog": ["L1: Initial sound from 2 contrasting objects.", "L2: Initial sound from 4–5 objects.", "L3: Ending sound + child leads Sound I-Spy."], "safety": "Use only known non-toxic local finds; wash hands after outdoor gathering."}, {"id": "el49", "title": "Parachute Landing Probe Engineering Challenge", "age": "4-5", "cat": "engineering", "pillar": "stem", "slotType": "hands", "mins": 20, "phil": "firstprinciples", "diff": "Primary", "prep": "4 min", "dur": "15–20 min", "obj": "Applies aerospace drag physics and iterative engineering design to slow a falling probe onto a target.", "matHouse": ["Coffee filter or light tissue square", "4 equal strings (25 cm) & tape", "Small clothespin or toy figurine \"probe\"", "Paper target circle on floor"], "steps": ["Drop the bare clothespin gently from standing shoulder height onto a paper target — notice how fast and hard it lands!", "Ask: \"How can we trap air to slow our space probe down?\" Tape 4 strings from the coffee-filter canopy to the probe.", "Drop from the same height and count seconds aloud (\"1-one-thousand, 2-one-thousand...\") — compare both landings!", "Test ONE variable change: wider canopy vs smaller canopy, or adding a tiny top vent hole for steadier target landing!"], "phrases": ["Watch how the wide canopy catches invisible air molecules (drag)!", "Which design landed slowest and closest to the target?"], "observe": ["Testing one design change at a time", "Connecting canopy surface area to fall speed"], "prog": ["L1: Build and compare bare drop vs parachute drop.", "L2: Measure hang-time by counting seconds.", "L3: Modify canopy size/vent to hit floor target softly."], "safety": "Drop from standing floor height only — never climb onto high chairs or tables."}, {"id": "el50", "title": "“Guess My Secret Rule” Deductive Logic Game", "age": "4-5", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 15, "phil": "firstprinciples", "diff": "Primary", "prep": "2 min", "dur": "12–15 min", "obj": "Trains deductive reasoning, hypothesis testing, and cognitive flexibility by discovering hidden classification rules.", "matHouse": ["12–16 mixed blocks/buttons/household items varying by colour, shape, size, and material", "One paper circle (\"Rule Zone\")"], "steps": ["Silently choose a secret rule (e.g., \"ONLY round things\" or \"ONLY blue things\") without telling your child.", "Place 2 items that fit INSIDE the circle and 2 items that do NOT fit OUTSIDE the circle.", "Have your child pick a new item and test it: \"Does this belong inside?\" Answer YES or NO so they refine their theory!", "Once they deduce and prove your secret rule, swap roles so your child invents a secret rule (even a 2-attribute rule like \"Red AND small!\")."], "phrases": ["Test a new piece to check your theory!", "Aha — that piece went OUTSIDE, so what does that rule out?"], "observe": ["Revising a hypothesis after a \"NO\" clue", "Creating consistent secret rules when leading"], "prog": ["L1: Single-attribute rule (colour or shape).", "L2: Material or function rule (rolls vs stacks).", "L3: Two-attribute AND rule (\"blue AND curved\")."], "safety": "Use large safe manipulatives if younger siblings are nearby."}, {"id": "el51", "title": "30-Day Moon Shape Journal & Day-Night Globe", "age": "4-5", "cat": "science", "pillar": "stem", "slotType": "calm", "mins": 15, "phil": "firstprinciples", "diff": "Primary", "prep": "3 min", "dur": "10–15 min", "obj": "Builds scientific astronomy observation, pattern prediction, and 3D planetary rotation reasoning.", "matHouse": ["Simple folded Moon Journal & pencil", "Ball (Earth) + sticker for home city + steady lamp (Sun)"], "steps": ["On clear evenings, step outside or look from a window to sketch the exact shape of the visible Moon in your journal.", "After 4–5 entries, look back at the sequence and ask: \"Is the lit slice growing wider or thinner? Predict tomorrow’s shape!\"", "Indoors, shine a lamp on one side of a ball marked with a sticker for your city — rotate the ball slowly so your city turns from daylight into night!", "Connect both models: Earth’s spin makes day and night; the Moon’s orbit shifts how much sunlit side we see."], "phrases": ["Let’s check your Moon Journal — did your prediction match the sky tonight?", "Spin Earth slowly: when is our city having morning sunrise?"], "observe": ["Sketching observed Moon shape accurately", "Demonstrating Earth rotation creating day/night"], "prog": ["L1: Draw Moon shape on 3 evenings.", "L2: Model day/night with lamp and rotating ball.", "L3: Predict next Moon phase trend from journal data."], "safety": "Never look directly at the Sun or bare lamp bulb; adult controls lamp."}, {"id": "el52", "title": "Memory Concentration & Suit-or-Number Card Switch", "age": "4-5", "cat": "math", "pillar": "executive", "slotType": "peak", "mins": 15, "phil": "balanced", "diff": "Primary", "prep": "1 min", "dur": "12–15 min", "obj": "Exercises visuospatial working memory and dual-dimension cognitive flexibility through classic strategy card play.", "matHouse": ["Standard deck of cards (pull Ace through 6 in 2–4 suits)"], "steps": ["Begin with 12 face-down cards (6 pairs) in a neat grid for Concentration — flip two at a time, memorizing locations.", "Next play a Crazy-Eights-style Flex Match: lay one face-up card in the center and deal 5 cards each.", "To play a card, match EITHER the same number OR the same suit/colour — requiring constant flexible scanning!", "Step back as soon as rules click so your child tracks turns and enforces fair rules independently."], "phrases": ["Pause and picture where you saw the red 4 two turns ago!", "No matching heart? Switch your brain to match the number instead!"], "observe": ["Remembering card grid positions across turns", "Switching cleanly between matching colour vs number"], "prog": ["L1: 6-pair Concentration memory grid.", "L2: 10-pair Concentration grid.", "L3: Dual-rule (suit OR number) card matching independently."], "safety": "Keep games light and cooperative; use coin flip to settle ties gracefully."}, {"id": "el53", "title": "Junior Chef: Multi-Step Recipe & Measurement Lab", "age": "4-5", "cat": "practical", "pillar": "montessori", "slotType": "hands", "mins": 20, "phil": "montessori", "diff": "Primary", "prep": "4 min", "dur": "15–20 min", "obj": "Integrates working memory, inhibitory waiting, real fractions (½ cup, ¼ tsp), and independent self-care.", "matHouse": ["Simple 4-step picture recipe (e.g. overnight oats, fruit yogurt parfait, or pancake batter)", "Measuring cups & spoons", "Mixing bowl"], "steps": ["Read the 4-step picture recipe together BEFORE touching ingredients and have your child gather every tool needed.", "Invite your child to measure leveled scoops (notice how two ½-cups equal ONE whole cup!).", "Step back while they hold the sequence in working memory, checking each step off their recipe card.", "Finish the full cycle by setting the snack neatly and wiping the prep space together."], "phrases": ["Look! Two half-cups filled the whole 1-cup measure — that’s fractions in action!", "Check Step 3 on your recipe card — what comes next?"], "observe": ["Holding multi-step instructions without rushing ahead", "Leveling measurements accurately and tidying up"], "prog": ["L1: Follow 3-step picture snack recipe.", "L2: Measure ½ and 1 full cup accurately.", "L3: Plan, prep, serve, and tidy a simple breakfast independently."], "safety": "Adult handles all heat, sharp knives, and allergy checks."}, {"id": "el54", "title": "Group Add-On Story Chain & Act-It-Out", "age": "4-5", "cat": "language", "pillar": "waldorf", "slotType": "creative", "mins": 15, "phil": "balanced", "diff": "Primary", "prep": "1 min", "dur": "12–15 min", "obj": "Strengthens verbal working memory, active listening, and narrative structure by co-authoring and dramatizing an original tale.", "matHouse": ["Notebook & pen for parent scribe", "Clear space to act out scenes"], "steps": ["Start a story with one vivid opening sentence (\"Deep in a cedar forest lived an inventor otter who lost her compass...\").", "Pass the story to your child to add the next plot event — they must listen closely and keep their addition consistent with what came before!", "Alternate 6–8 sentences until you reach a clever resolution, jotting every line down verbatim.", "Read the completed story aloud while your child acts out the exact plot (inhibiting the impulse to derail the written sequence!)."], "phrases": ["Remember she lost her compass — how does your next clue help her find it?", "Now let’s perform your exact story on stage!"], "observe": ["Maintaining plot continuity across turns", "Following the written story sequence while acting"], "prog": ["L1: Co-author a 4-sentence story.", "L2: Co-author 8-sentence story with problem & resolution.", "L3: Act out full story faithfully + illustrate a cover page."], "safety": "Clear floor space for movement."}, {"id": "el55", "title": "Precipitation Towers: Stacking-Cube Weather Graphing", "age": "4-5", "cat": "math", "pillar": "stem", "slotType": "hands", "mins": 15, "phil": "firstprinciples", "diff": "Primary", "prep": "3 min", "dur": "12–15 min", "obj": "Turns real-world weather data into tangible 3D bar graphs for comparing quantities, differences, and seasonal patterns.", "matHouse": ["Stacking cubes or Lego bricks", "Paper calendar strip for 7 days (or 4 seasons)", "Weather symbol cards (Sun, Rain, Cloud, Wind)"], "steps": ["Track daily weather for a week (or compare 4 sample months of rainy days from two cities: e.g., desert vs rainforest).", "Stack ONE cube per rainy/sunny day directly above each column label to build a real physical 3D bar graph!", "Ask rich quantitative questions: \"Which tower is tallest? How many MORE sunny days than rainy days did we have?\"", "Predict what next week’s tower might look like based on the current season."], "phrases": ["Your cube towers just turned weather into real scientist data!", "Line up the two towers side-by-side — how many cubes taller is Sunny?"], "observe": ["Matching cube count 1-to-1 with recorded days", "Computing \"how many more\" visually"], "prog": ["L1: Build 2-category cube graph (Sunny vs Cloudy).", "L2: Build 4-category weekly graph and identify most/least.", "L3: Compare two different climates/months and find exact differences."], "safety": "Use large stacking cubes away from infants."}, {"id": "el56", "title": "Slow-Breath Balance Beam & Obstacle Grit Course", "age": "4-5", "cat": "grossmotor", "pillar": "grit", "slotType": "movement", "mins": 15, "phil": "montessori", "diff": "Primary", "prep": "3 min", "dur": "12–15 min", "obj": "Combines intense physical grit with calm mindful nervous-system control (alternating fast energy with slow-breath precision).", "matHouse": ["Floor painter’s tape balance line (3 meters)", "2 cushions to hop over", "Small soft beanbag to balance on head"], "steps": ["Design a 3-station home circuit together: (1) Hop over 2 cushions, (2) Crawl under a chair tunnel, (3) Slow-motion balance walk along the tape line carrying a beanbag.", "Before stepping onto the balance line, pause for ONE deep belly breath to shift from fast energy to laser-calm control!", "If the beanbag drops, practice resilient self-talk: \"Reset calmly and try again — steady eyes ahead!\"", "Let your child redesign one station to make the course trickier on round two."], "phrases": ["Take one slow anchor breath before the balance line — feel your focus lock in!", "You fell off twice and kept going calmly — that is real grit!"], "observe": ["Shifting smoothly from high-energy hops to slow deliberate balance", "Persisting calmly after a slip"], "prog": ["L1: Walk straight tape line heel-to-toe.", "L2: Complete 3-station course with calm breath pause.", "L3: Balance beanbag across line + design own obstacle variation."], "safety": "Keep all obstacles low on non-slip flooring; clear sharp corners."}, {"id": "el57", "title": "Touchdown Shock-Absorber Space Lander Lab", "age": "5-6", "cat": "engineering", "pillar": "stem", "slotType": "hands", "mins": 25, "phil": "firstprinciples", "diff": "Advanced Primary", "prep": "5 min", "dur": "20–25 min", "obj": "Challenges young engineers to absorb impact energy using springs, cushions, and iterative prototype testing.", "matHouse": ["Paper cup \"cabin\"", "2 large marshmallows or cotton balls (\"astronauts\")", "Index cards, rubber bands, straws, tape"], "steps": ["Place two open \"astronauts\" inside an uncapped paper cup (no lid allowed — they must stay inside safely upon landing!).", "Challenge: design shock-absorbing landing legs underneath using folded accordion paper springs, straws, or cushions.", "Drop from waist height (then shoulder height) — did both astronauts stay safely inside without bouncing out?", "Examine what happened on impact, revise your shock absorbers, and re-test until you nail 3 safe landings in a row!"], "phrases": ["Where did the landing force go? How can accordion paper absorb that jolt?", "Engineers test, observe failure, and upgrade — what is Prototype #2?"], "observe": ["Folding/cushioning materials intentionally to absorb shock", "Running fair repeated drop trials and improving design"], "prog": ["L1: Design 1 cushioned base and test from knee height.", "L2: Upgrade shock absorbers to survive waist-height drop.", "L3: Achieve 3 consecutive safe landings from shoulder height and explain why."], "safety": "Drop from standing floor height only; supervise scissors."}, {"id": "el58", "title": "Pasta & Cardboard Compression-Tension Bridge", "age": "5-6", "cat": "engineering", "pillar": "stem", "slotType": "hands", "mins": 25, "phil": "firstprinciples", "diff": "Advanced Primary", "prep": "4 min", "dur": "20–25 min", "obj": "Discovers why triangles and folded pleats dramatically multiply structural strength under real weight loads.", "matHouse": ["Two stacks of books spaced 20 cm apart", "Plain paper sheets or dry spaghetti + tape/clay", "Toy car or stack of coins as test load"], "steps": ["Lay ONE flat sheet of paper across the 20 cm gap between book stacks and test a toy car — watch it sag instantly!", "Ask from first principles: \"Same exact paper, zero extra weight — how can changing its SHAPE make it strong?\"", "Test folding the paper into accordion pleats (triangles!) or rolled cylinders, then load coins/cars one by one.", "Record how much load the flat bridge vs pleated bridge held and look for real triangles in bridges outside!"], "phrases": ["Same single sheet of paper — why did folding triangles make it 10× stronger?", "Let’s measure exact load capacity before and after your redesign!"], "observe": ["Discovering structural geometry (pleats/triangles) increases strength", "Recording and comparing quantitative load tests"], "prog": ["L1: Compare flat sheet vs folded edge rails.", "L2: Build accordion-pleat span holding toy car.", "L3: Combine piers + triangular truss to maximize coin load."], "safety": "Keep test stacks low on tabletop."}, {"id": "el59", "title": "“Do As I Say, Not As I Do” & Cumulative Mission Chain", "age": "5-6", "cat": "systems", "pillar": "executive", "slotType": "peak", "mins": 15, "phil": "firstprinciples", "diff": "Advanced Primary", "prep": "0 min", "dur": "12–15 min", "obj": "Peak-level executive function workout combining visual-vs-auditory interference suppression with expanding working-memory chains.", "matHouse": ["Open play space"], "steps": ["Game A (Interference Control): Stand face-to-face and say \"Touch your NOSE!\" while YOU deliberately touch your KNEES — your child must obey your WORDS and ignore your trick actions!", "Take turns after 6 rounds so your child tries to trick YOU (which demands holding two conflicting plans in mind simultaneously!).", "Game B (Mission Memory Chain): Play \"Packing for Mars\" — Player 1 says \"I’m packing an Apple (A)\"; Player 2 repeats A and adds \"Compass (B/C)\" up to 8–10 items!", "Encourage mental visualization (\"Picture the astronaut wearing boots while eating an apple\") as a real memory strategy."], "phrases": ["Don’t let my sneaky hands fool your ears — obey the words only!", "Picture all 6 items like a movie in your mind to remember them in order!"], "observe": ["Suppressing automatic visual mirroring cleanly", "Using visualization to recall 6–8 sequential items"], "prog": ["L1: 5 rounds of \"Do As I Say\" at slow pace.", "L2: Fast-pace switch + 5-item Mission Memory Chain.", "L3: Lead trick actions + recall 8+ alphabetized chain items."], "safety": "Keep tone playful and celebratory."}, {"id": "el60", "title": "Strategy Board Reasoning: Mancala / Checkers / Traffic Logic", "age": "5-6", "cat": "logic", "pillar": "executive", "slotType": "peak", "mins": 20, "phil": "firstprinciples", "diff": "Advanced Primary", "prep": "2 min", "dur": "15–20 min", "obj": "Builds multi-move lookahead planning, impulse control, and graceful sportsmanship through true strategic board play.", "matHouse": ["Egg carton (12 cups) + 2 bowls + 36 beans/beads for DIY Mancala (or Checkers / simple chess pawns)"], "steps": ["Set up a 12-cup egg-carton Mancala board with 3 beads in each cup and teach the simple sowing-and-capture rule.", "Before every turn, model thinking TWO moves ahead aloud: \"If I pick cup 3, I land in my store and earn an extra turn!\"", "Encourage your child to pause 5 seconds before moving (\"Think first, touch second\") to build strategic discipline.", "End every match with a warm handshake and one reflection: \"What was the smartest move either of us spotted today?\""], "phrases": ["Pause and look two moves ahead before your fingers touch a piece!", "Ooh, great trap! How did you spot that capture?"], "observe": ["Checking consequences of 2 candidate moves before playing", "Handling wins and losses with poise and curiosity"], "prog": ["L1: Learn rules and count sowing accurately.", "L2: Spot 1-move extra-turn or capture opportunities.", "L3: Plan 2 moves ahead and block opponent’s capture."], "safety": "Store small beads securely away from children under 3."}, {"id": "el61", "title": "Fraction Paper Kitchen & Decimal Place-Value Bank", "age": "5-6", "cat": "math", "pillar": "montessori", "slotType": "peak", "mins": 20, "phil": "montessori", "diff": "Advanced Primary", "prep": "3 min", "dur": "15–20 min", "obj": "Makes fractions, equivalent parts, and base-10 place value (units, tens, hundreds) concrete before abstract paper drills.", "matHouse": ["3 identical paper circles (cut into 1 whole, 2 halves, 4 quarters)", "Bundled toothpicks/straws (single units, rubber-banded bundles of 10, tray of 100)"], "steps": ["Fold and cut paper \"pizzas\" into halves and quarters; stack two quarters right on top of one half to PROVE 2/4 = 1/2 visually!", "Solve real kitchen sharing problems: \"3 friends share 1½ pizzas — how many halves is that?\"", "Switch to the Base-10 Bank: build two-digit numbers (like 34) with 3 bundles of Ten + 4 single Units.", "Practice \"crossing the ten\" (adding 8 + 4 → trade 10 singles for 1 new Ten-bundle!) so regrouping makes total physical sense!"], "phrases": ["Stack two quarters right on top of the half — your eyes can PROVE they are equal!", "Ten singles trade up at the bank for ONE bundle of ten!"], "observe": ["Demonstrating 2/4 = 1/2 concretely", "Trading 10 units for 1 ten-bundle cleanly"], "prog": ["L1: Fold and name halves and quarters.", "L2: Prove equivalent fractions + build numbers 11–50 with tens/units.", "L3: Add two 2-digit numbers by trading 10 singles for a ten-bundle."], "safety": "Use blunt straws/popsicle sticks for bundling."}, {"id": "el62", "title": "Land & Water Forms Clay Geography + Personal Timeline", "age": "5-6", "cat": "nature", "pillar": "montessori", "slotType": "creative", "mins": 20, "phil": "montessori", "diff": "Advanced Primary", "prep": "4 min", "dur": "15–20 min", "obj": "Connects physical Earth geography (island/lake, peninsula/gulf, isthmus/strait) and historical time awareness (past/present/future).", "matHouse": ["2 shallow trays, modeling clay/playdough, tiny cup of blue-tinted water", "Long paper strip & crayons for Personal Timeline"], "steps": ["Sculpt an ISLAND (clay surrounded by water) in Tray 1 and its exact opposite, a LAKE (water surrounded by clay), in Tray 2!", "Pour a spoonful of water into each tray so the real physical geography leaps to life — then explore PENINSULA vs GULF.", "Locate one real island and one real peninsula on a globe or map afterward.", "For History & Time: draw a Personal Biography Timeline marking Age 0 (born), Age 1, Age 2... up to today, plus one exciting future goal!"], "phrases": ["Notice how an island and a lake are exact opposites of land and water!", "Look at your life timeline: past behind you, present right here, future ahead!"], "observe": ["Distinguishing opposite landforms accurately", "Sequencing life milestones in past/present/future"], "prog": ["L1: Sculpt and name Island vs Lake.", "L2: Add Peninsula vs Gulf + locate on map.", "L3: Draw 6-point Personal Timeline + read o’clock & half-past on a clock."], "safety": "Wipe spills calmly; wash hands after clay."}, {"id": "el63", "title": "Moon Crater Impact & Sound-Vibration Physics Lab", "age": "5-6", "cat": "firstprinciples", "pillar": "stem", "slotType": "hands", "mins": 20, "phil": "firstprinciples", "diff": "Advanced Primary", "prep": "4 min", "dur": "15–20 min", "obj": "Reveals unseen physical forces — kinetic impact energy and acoustic sound waves — through clean, testable home experiments.", "matHouse": ["Tray with 3 cm flour dusted lightly with cocoa powder + 2 safe rocks/marbles", "Bowl tightly wrapped with plastic wrap + 10 grains of dry rice"], "steps": ["Experiment A (Moon Craters): Drop a small rock from low height vs higher height into the cocoa-dusted flour tray.", "Measure crater width and notice bright flour \"ejecta rays\" blasting outward — just like real lunar craters!", "Experiment B (Sound Waves): Stretch plastic wrap tight over a bowl like a drum, sprinkle 10 rice grains on top, and hum loudly right beside it (do NOT touch the bowl!).", "Watch the rice dance from invisible sound vibrations — test quiet hum vs deep loud hum and explain what moved the rice!"], "phrases": ["Higher drop = more energy = bigger crater and longer splash rays!", "Nothing touched the rice — your invisible sound wave shook the air and made it jump!"], "observe": ["Connecting drop height to crater diameter", "Explaining sound as physical vibration"], "prog": ["L1: Observe low vs high crater size.", "L2: Measure crater widths and predict a heavier rock.", "L3: Demonstrate quiet vs loud hum vibrations on rice drum and explain why."], "safety": "Adult supervises closely; dispose of stretched plastic wrap immediately after activity (never leave around younger children)."}, {"id": "el64", "title": "Singing in Rounds, Clapping Rhythms & Folktale Author", "age": "5-6", "cat": "creativity", "pillar": "waldorf", "slotType": "calm", "mins": 15, "phil": "balanced", "diff": "Advanced Primary", "prep": "2 min", "dur": "12–15 min", "obj": "Integrates high-level auditory working memory (holding a melody while hearing another!), rhythmic precision, and creative authorship.", "matHouse": ["Notebook & pencil", "Voice and clapping hands"], "steps": ["Warm up with a 4-beat clapping pattern (clap-lap-snap-clap) that speeds up cleanly without losing the beat.", "Try singing \"Row, Row, Row Your Boat\" as a TWO-PART ROUND: parent starts first, and child enters cleanly on line 2 — holding their own melody while hearing yours is elite executive control!", "Finish with a cozy Waldorf-style nature folktale: pick one real thing you noticed outdoors this week (e.g., why leaves turn gold) and write/dictate an imaginative folktale explaining it.", "Label the story proudly as \"Fiction Tale\" and contrast it with 1 real scientific fact you know about the same topic!"], "phrases": ["Hold onto your own song line even when my voice overlaps — incredible focus!", "We have BOTH an artist’s story AND a scientist’s explanation!"], "observe": ["Maintaining steady melody in a two-part round", "Distinguishing imaginative fiction from scientific explanation"], "prog": ["L1: Master a 4-beat rhythm sequence.", "L2: Hold a 2-part round for 1 full cycle.", "L3: Author and illustrate a seasonal folktale + label fiction vs science fact."], "safety": "Keep rhythm and storytelling relaxed and joyful."}];
+const ELITE_CURRICULUM_64 = ELITE_RAW_64.map(r => {
+ const subMap = {
+  executive: 'Executive Function, Focus & Mental Strength',
+  stem: 'Hands-On STEM, Space & First-Principles Lab',
+  montessori: 'Montessori Independence & Primary Mastery',
+  waldorf: 'Imaginative Storytelling, Art & Daily Rhythm',
+  language: 'Language, Phonology & Storytelling Mastery',
+  grit: 'Physical Confidence, Nature & Mental Grit'
+ };
+ const a = act(
+  r.id, r.title, r.age, r.cat,
+  subMap[r.pillar] || 'Progressive Mastery Curriculum',
+  r.phil || 'balanced',
+  r.diff || 'Beginner',
+  r.prep || '2 min',
+  r.dur || (r.mins + ' min'),
+  r.obj,
+  r.matHouse || ['Everyday household items'],
+  [],
+  ['Prepare materials calmly in a quiet clear spot before inviting your child.','Verify all pieces are age-safe and keep adult tools out of reach.'],
+  r.steps,
+  r.phrases,
+  r.observe,
+  r.prog,
+  ['Repeat calmly on another day to deepen neural mastery.','Invite your child to lead or invent one safe twist.','Connect this skill to an everyday family moment.'],
+  r.safety || 'Adult supervises closely at all times.',
+  {setting: r.slotType==='movement'?'outdoor':'indoor', messFree:true, skills:[subMap[r.pillar]||'Mastery'], materialsTags:r.matHouse||[], interests:[]}
+ );
+ a.pillar = r.pillar;
+ a.slotType = r.slotType;
+ a.mins = r.mins || 12;
+ a.elite = true;
+ return a;
+});
+
+const ELITE_SKILL_LADDERS = [
+ {id:'ef_memory',icon:'🧠',name:'Working Memory & Deep Focus',
+   pattern:'Serve-and-return pauses → acoustic hiding → multi-cup tracking → Follow-the-Leader → Drawn Play-Plans → Card Concentration → Cumulative Mission Chains.',
+   ids:['el01','el03','el09','el21','el25','el41','el52','el59']},
+ {id:'ef_control',icon:'🛡️',name:'Mental Strength, Impulse Control & Grit',
+   pattern:'Anticipation rhymes → Human Robot stop → Silly Opposites sort → Wait-and-Go & Freeze → Feelings Traffic Light → Opposites Brain Switch → Slow-Breath Grit Course → Strategy Board Lookahead.',
+   ids:['el02','el13','el17','el20','el26','el36','el42','el56','el60']},
+ {id:'ef_flex',icon:'⚡',name:'Cognitive Flexibility & Deductive Logic',
+   pattern:'Gesture copying → Pretend phone → Child-directed roles → 2-Rule Switch sort → Unplugged Delivery Robot → Guess My Secret Rule → Strategy Board Reasoning.',
+   ids:['el04','el10','el18','el27','el43','el50','el60']},
+ {id:'nasa_stem',icon:'🚀',name:'Space, Physics & Engineering Design Lab',
+   pattern:'Scarf motion tracking → Roll barrier → Cardboard road & wall stability → Float/Sink & Plan-Build → Shadow theatre & Foil boat → Parachute & Moon Journal → Shock-Absorber Lander, Pasta Bridge & Crater/Sound Lab.',
+   ids:['el07','el15','el24','el29','el31','el33','el44','el45','el49','el51','el55','el57','el58','el63']},
+ {id:'waldorf_rhythm',icon:'🎨',name:'Imaginative Rhythm, Storytelling & Art',
+   pattern:'Window weather & lullaby pauses → 3-animal finger stories → Colour wash & rhythm band → Story soundtrack & stones → Paper-bag puppet conflict solver → Group add-on story → Singing in rounds & folktales.',
+   ids:['el05','el06','el14','el23','el30','el38','el39','el47','el54','el64']},
+ {id:'primary_intellect',icon:'🌍',name:'Montessori Independence, Math, Geography & Science',
+   pattern:'Market naming → Sock/wipe helper → Beat-the-song chores → Pretend market → Place-setting & number path → 3D geometric solids & sound I-Spy → Junior Chef recipe → Fractions, Base-10 Bank & Land/Water Geography.',
+   ids:['el08','el12','el16','el19','el32','el34','el35','el37','el40','el46','el48','el53','el61','el62']}
+];
+
+const FOCUS_PILLARS = [
+ {id:'executive', icon:'🧠', label:'Executive Function & Mental Strength', desc:'Deep focus, working memory, impulse control & resilience'},
+ {id:'stem', icon:'🚀', label:'STEM, Math & First-Principles', desc:'Engineering labs, space science, measurement & logic'},
+ {id:'montessori', icon:'🌿', label:'Deep Independence & Practical Life', desc:'Real household mastery, kitchen skills & self-direction'},
+ {id:'language', icon:'🗣️', label:'Language, Reading & Storytelling', desc:'Rich vocabulary, sound games, narration & communication'},
+ {id:'waldorf', icon:'🎨', label:'Imagination, Art & Calm Rhythm', desc:'Storytelling, music, nature tables & creative expression'},
+ {id:'grit', icon:'💪', label:'Physical Mastery, Nature & Grit', desc:'Balance, outdoor discovery & calm perseverance'}
+];
+
+const WEEK_ARC_THEMES = [
+ {day:0, tag:'Day 1 · Foundation', focus:'Fresh ladder foundations & morning peak brain focus'},
+ {day:1, tag:'Day 2 · Deepen & Repeat', focus:'Repeat key skills to wire durable neural mastery'},
+ {day:2, tag:'Day 3 · STEM & Inquiry', focus:'Problem-first experiments, measurement & testing'},
+ {day:3, tag:'Day 4 · Executive Grit', focus:'Impulse control, planning, independence & calm focus'},
+ {day:4, tag:'Day 5 · Creative Transfer', focus:'Storytelling, art, music & cross-subject play'},
+ {day:5, tag:'Day 6 · Family Project', focus:'Hands-on build, outdoor nature & real-world life'},
+ {day:6, tag:'Day 7 · Mastery Review', focus:'Celebrate wins, revisit favorites & unlock next level'}
+];
+
 const SKILL_LADDERS=[
  {id:'kitchen',icon:'🥑',name:'Kitchen & Food Preparation',pattern:'Hands first (tear, wash) → blunt spreader → soft slicing → wavy chopper → dough & table setting → juicing & grating.',
   ids:['m1','m2','m3','a37','m4','m5','m6','m7']},
@@ -5064,7 +5212,8 @@ const SKILL_LADDERS=[
   ids:['n8','n9','n10','n11','n12','n13','n14']},
  ...EXTRA_SKILL_LADDERS,
  ...SENSORIAL_EXTRA_LADDERS,
- ...CURRICULUM_EXTRA_LADDERS
+ ...CURRICULUM_EXTRA_LADDERS,
+ ...ELITE_SKILL_LADDERS
 ];
 
 // ============ 10-STAGE HOME SHELF & FOCUS ENVIRONMENT BLUEPRINT ============
@@ -5552,7 +5701,9 @@ function save(){
  }
  if(!_cloudApplyingPull && typeof scheduleCloudPush==='function') scheduleCloudPush();
 }
-function allActivities(){return sortProgressive([...SEED,...MONTESSORI_PROGRESSION,...MONTESSORI_EXTRA,...MONTESSORI_SENSORIAL,...MONTESSORI_CURRICULUM,...MONTESSORI_FULL06,...FIRST_PRINCIPLES_20,...DIY_ALL,...state.custom,...state.cms])}
+
+
+function allActivities(){return sortProgressive([...SEED,...MONTESSORI_PROGRESSION,...MONTESSORI_EXTRA,...MONTESSORI_SENSORIAL,...MONTESSORI_CURRICULUM,...MONTESSORI_FULL06,...FIRST_PRINCIPLES_20,...ELITE_CURRICULUM_64,...DIY_ALL,...state.custom,...state.cms])}
 function getAgeGroup(){
  if(!state.child||!state.child.dob) return '18-24';
  const dob=new Date(state.child.dob), now=new Date();
@@ -5599,6 +5750,8 @@ let obPref='balanced';
 function renderOnboardingLists(){
  document.getElementById('ob-interests').innerHTML=INTERESTS.map(i=>`<label class="check-item"><input type="checkbox" value="${esc(i)}"> ${esc(i)}</label>`).join('');
  document.getElementById('ob-materials').innerHTML=MATERIALS_LIB.map(m=>`<label class="check-item"><input type="checkbox" value="${esc(m.name)}"> ${esc(m.name)}</label>`).join('');
+ renderFocusGoalCheckboxes('ob-focus-goals', ['executive','stem','montessori','language']); toggleObNapFields();
+ mountSugChips('sug-ob-goals','ob-goals',SMART_SUGGESTIONS.obGoals); mountSugChips('sug-ob-abilities','ob-abilities',SMART_SUGGESTIONS.obAbilities);
 }
 function setPref(el){document.querySelectorAll('#ob-pref .chip').forEach(c=>c.classList.remove('chip-sage'));el.classList.add('chip-sage');obPref=el.dataset.pref}
 function obNext(n){
@@ -5610,7 +5763,7 @@ function obNext(n){
    const d=new Date(dob),now=new Date();
    let mo=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth());
    if(now.getDate()<d.getDate()) mo--;
-   document.getElementById('ob-age').textContent=`→ Stage: ${mo<24?'18–24 months':mo<30?'24–30 months':mo<36?'30–36 months':'3–4 years'} (guides recommendations, never limits)`;
+   const stg=mo<12?'0–12 months':mo<18?'12–18 months':mo<24?'18–24 months':mo<30?'24–30 months':mo<36?'30–36 months':mo<48?'3–4 years':mo<60?'4–5 years':'5–6 years'; document.getElementById('ob-age').textContent=`→ Exact Age Stage: ${stg} (activities strictly matched)`; 
   }
  }
  if(n===4){
@@ -5629,8 +5782,25 @@ function finishOnboarding(){
  const mats=[...document.querySelectorAll('#ob-materials input:checked')].map(x=>x.value);
  const goals=document.getElementById('ob-goals').value;
  const abilities=document.getElementById('ob-abilities').value;
- state.child={name,dob,lang,extra,interests:ints,materials:mats,goals,abilities};
+ const obGoals=[...document.querySelectorAll('#ob-focus-goals input:checked')].map(x=>x.value);
+ const _ow=document.getElementById('ob-wake')?.value||'';
+ const _ons=document.getElementById('ob-napstart')?.value||'';
+ const _obed=document.getElementById('ob-bed')?.value||'';
+ const _onm=document.getElementById('ob-napmode')?.value||'';
+ const obSched={
+  custom: Boolean(_ow || _ons || _obed),
+  wakeTime: _ow,
+  napMode: _onm || (_ons ? '1nap' : ''),
+  napStart: _ons,
+  napMins: Number(document.getElementById('ob-napmins')?.value || 90),
+  nap2Start: document.getElementById('ob-nap2start')?.value || '',
+  nap2Mins: 45,
+  bedTime: _obed
+ };
+ state.child={name,dob,lang,extra,interests:ints,materials:mats,goals,abilities,schedule:obSched,focusGoals:obGoals.length?obGoals:['executive','stem','montessori','language']};
  state.pref=obPref;
+ state.todayPlan[todayKey()]=defaultTodayIds();
+ ensureWeekPlan(true);
  save();
  document.getElementById('onboarding').classList.remove('open');
  renderActiveView(); toast(`Welcome, ${name}! Your play plan is ready 🌱`);
@@ -5703,55 +5873,705 @@ function isStrictAgeMatch(a, age){
  if(a.diy && age==='18-24' && a.guide && a.guide!=='NOW') return false;
  return true;
 }
+
+
+// ============ v17 SMART TAP SUGGESTIONS, LIVE NOTE PERSONALIZATION & RESEARCH TIME WINDOWS ============
+const SMART_SUGGESTIONS = {
+ dailyRef: [
+  'Focused deeply for 10+ min',
+  'Tried it completely independently',
+  'Loved pouring & water play',
+  'Loved building & stacking',
+  'Asked lots of "why" questions',
+  'Got frustrated — needed a calm pause',
+  'Loved outdoor movement & climbing',
+  'Spoke or repeated new words today',
+  'Avoided messy textures today',
+  'Wants to repeat this tomorrow'
+ ],
+ journalTitle: [
+  'Spoke a brand-new word!',
+  'Deep independent concentration',
+  'Solved a tricky problem alone',
+  'Kindness & emotional growth',
+  'Loved outdoor discovery'
+ ],
+ journalNote: [
+  'Stayed deeply focused without help',
+  'Needed gentle step-by-step guidance',
+  'Loves stacking, ramps & building',
+  'Enjoyed sorting & matching patterns',
+  'Practiced waiting & calm breathing',
+  'Avoided messy textures — prefers neat trays',
+  'Loved music, rhythm & storytelling',
+  'Showed curiosity & asked "why?"'
+ ],
+ activityNote: [
+  'Mastered smoothly!',
+  'Enjoyed and wants to repeat',
+  'A bit tricky — step back next time',
+  'Great calm focus & patience',
+  'Loved hands-on sensory part',
+  'Avoided messy texture',
+  'Did it independently!'
+ ],
+ weeklyNotes: [
+  'Concentration span grew noticeably this week',
+  'Loves STEM building & experiments',
+  'Needs more outdoor movement before focus',
+  'Vocabulary & storytelling jumped forward',
+  'Responds best to calm, mess-free trays',
+  'Working on frustration tolerance & patience'
+ ],
+ obGoals: [
+  'Deep focus & independence',
+  'Strong vocabulary & speaking',
+  'STEM, logic & problem-solving',
+  'Mental strength & calm emotions',
+  'Creative art, music & imagination',
+  'Outdoor confidence & physical grit'
+ ],
+ obAbilities: [
+  'Loves building & stacking',
+  'Curious & asks lots of questions',
+  'High energy — loves moving outdoors',
+  'Prefers neat, mess-free activities',
+  'Loves books, songs & new words',
+  'Working on patience & waiting'
+ ]
+};
+
+const RESEARCH_SLOTS = [
+ {slot:'peak', icon:'🌅', title:'Morning Peak Focus', genericWhen:'~1 hr after waking', why:'Prefrontal alertness peaks after breakfast — best for focus, executive function, math & memory.'},
+ {slot:'hands', icon:'☀️', title:'Mid-Morning Discovery', genericWhen:'Before lunch', why:'High tactile energy — ideal for Montessori practical life, STEM builds & hands-on inquiry.'},
+ {slot:'creative', icon:'🌤️', title:'Post-Rest Creative Flow', genericWhen:'After nap / midday rest', why:'Expansive "breathing-out" window — nurtures imagination, art, rhythm & storytelling.'},
+ {slot:'movement', icon:'🌳', title:'Afternoon Outdoor & Movement', genericWhen:'Late afternoon', why:'Active outdoor grit builds balance, emotional resilience & deeper restorative sleep.'},
+ {slot:'calm', icon:'🌙', title:'Evening Calm Connection', genericWhen:'30–45 min before bed', why:'Low-stimulation story, feelings check-in & sky-watching calm the nervous system.'}
+];
+
+function renderSugChipsHtml(inputId, list){
+ if(!Array.isArray(list) || !list.length) return '';
+ const cur = (document.getElementById(inputId)?.value || '').toLowerCase();
+ return `<span class="sug-lbl">💡 Quick tap:</span>` + list.map(txt => {
+  const picked = cur.includes(txt.toLowerCase());
+  const safeTxt = txt.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  return `<button type="button" class="sug-chip ${picked?'picked':''}" onclick="toggleSugChip('${esc(inputId)}','${safeTxt}',this)">${picked?'✓ ':'+ '}${esc(txt)}</button>`;
+ }).join('');
+}
+function mountSugChips(containerId, inputId, list){
+ const el = document.getElementById(containerId);
+ if(el) el.innerHTML = renderSugChipsHtml(inputId, list);
+}
+function toggleSugChip(inputId, text, btn){
+ const inp = document.getElementById(inputId);
+ if(!inp) return;
+ const cur = inp.value.trim();
+ const parts = cur ? cur.split(/\s*[•;\n]\s*/).filter(Boolean) : [];
+ const idx = parts.findIndex(p => p.toLowerCase() === text.toLowerCase());
+ if(idx >= 0){
+  parts.splice(idx, 1);
+  if(btn){ btn.classList.remove('picked'); btn.textContent = '+ ' + text; }
+ } else {
+  parts.push(text);
+  if(btn){ btn.classList.add('picked'); btn.textContent = '✓ ' + text; }
+ }
+ inp.value = parts.join(' • ');
+ inp.focus();
+}
+
+// Parse EVERY saved observation, reflection, goal & ability into live adaptive personalization signals!
+function extractParentSignals(){
+ const chunks = [];
+ if(state.child){
+  if(state.child.goals) chunks.push(state.child.goals);
+  if(state.child.abilities) chunks.push(state.child.abilities);
+ }
+ Object.values(state.dailyReflection||{}).forEach(v => { if(typeof v==='string' && v.trim()) chunks.push(v); });
+ Object.values(state.reflection||{}).forEach(r => { if(r){ chunks.push(r.fav||'', r.rep||'', r.notes||''); } });
+ (state.journal||[]).slice(0,20).forEach(j => { chunks.push(j.title||'', j.note||''); });
+ Object.values(state.completed||{}).forEach(c => { if(c && c.notes) chunks.push(c.notes); });
+ const corpus = chunks.join(' ').toLowerCase();
+
+ const sig = {
+  avoidMessy: /(avoid\w*\s+mess|mess[\s-]*free|dislike\w*\s+mess|no\s+mess|neat\s+tray)/i.test(corpus),
+  boostCalmEF: /(frustrat|patience|waiting|tantrum|meltdown|calm\s+pause|emotion|feeling|overwhelm)/i.test(corpus),
+  boostSTEM: /(why|build|stack|ramp|block|space|science|engineer|puzzle|experiment|logic|problem)/i.test(corpus),
+  boostWaterPractical: /(pour|water|kitchen|cook|wash|sweep|independently|help)/i.test(corpus),
+  boostLanguage: /(word|speak|talk|story|book|vocab|read|sound|chat)/i.test(corpus),
+  boostOutdoor: /(outdoor|climb|run|energy|nature|walk|movement|balance|park)/i.test(corpus),
+  boostCreative: /(music|rhythm|paint|draw|art|pretend|puppet|imagin|sing)/i.test(corpus),
+  wantsRepeat: /(repeat|again|revisit)/i.test(corpus),
+  readyStretch: /(focused\s+deeply|mastered\s+smoothly|independently|without\s+help|easily)/i.test(corpus),
+  gentleStepBack: /(tricky|step\s+back|too\s+hard|struggled|needed\s+gentle)/i.test(corpus),
+  labels: []
+ };
+ if(sig.avoidMessy) sig.labels.push('✨ Mess-free trays');
+ if(sig.boostCalmEF) sig.labels.push('🛡️ Calm focus & patience');
+ if(sig.boostSTEM) sig.labels.push('🚀 STEM & "Why?" builds');
+ if(sig.boostWaterPractical) sig.labels.push('🌿 Pouring & independence');
+ if(sig.boostLanguage) sig.labels.push('🗣️ Vocabulary & stories');
+ if(sig.boostOutdoor) sig.labels.push('🌳 Outdoor movement');
+ if(sig.boostCreative) sig.labels.push('🎨 Rhythm & imagination');
+ if(sig.readyStretch) sig.labels.push('⬆️ Next-step stretch');
+ if(sig.gentleStepBack) sig.labels.push('💛 Gentle confidence pace');
+ return sig;
+}
+
+function hasCustomSchedule(){
+ const s = state.child && state.child.schedule;
+ return Boolean(s && s.custom === true && (s.wakeTime || s.bedTime));
+}
+
+function clearCustomSchedule(){
+ if(state.child && state.child.schedule){
+  state.child.schedule = { custom:false, wakeTime:'', napMode:'', napStart:'', napMins:90, nap2Start:'', nap2Mins:45, bedTime:'' };
+  save();
+  closeModal('scheduleModal');
+  renderActiveView();
+  toast('Switched to Natural Research Peak-Potential Flow 🌿');
+ }
+}
+
+// Compute the exact research-backed (or parent-customized) time window for each Today activity!
+function mapTodayWithTimeWindows(todayList){
+ const acts = (todayList || []).slice(0,5);
+ const custom = hasCustomSchedule();
+ const sch = custom ? getChildSchedule() : null;
+ const wake = custom ? parseHHMM(sch.wakeTime, 7*60) : null;
+ const nap1 = custom && sch.napStart ? parseHHMM(sch.napStart, 12*60+30) : (wake ? wake + 330 : null);
+ const nap1End = nap1 ? nap1 + (sch.napMode==='none' ? 45 : (sch.napMins||90)) : null;
+ const nap2 = custom && sch.napMode==='2naps' && sch.nap2Start ? parseHHMM(sch.nap2Start, 14*60+45) : null;
+ const nap2End = nap2 ? nap2 + (sch.nap2Mins||45) : null;
+ const bed = custom ? parseHHMM(sch.bedTime, 19*60+30) : null;
+
+ const customClockTimes = custom ? [
+  wake + 70,
+  sch.napMode==='2naps' && nap1End ? (nap1End + 30) : Math.min((nap1||wake+330) - 90, wake + 165),
+  sch.napMode==='2naps' && nap2End ? (nap2End + 25) : (sch.napMode==='none' ? Math.max(wake + 360, 13*60+45) : ((nap1End||wake+420) + 35)),
+  Math.min((bed||wake+750) - 145, ((nap1End||wake+420) + 125)),
+  (bed||wake+750) - 45
+ ] : null;
+
+ // Order activities cleanly into the 5 research brain-focus windows
+ const used = new Set();
+ return RESEARCH_SLOTS.map((rs, idx) => {
+  const best = acts.find(a => !used.has(a.id) && inferSlotType(a)===rs.slot) || acts.find(a => !used.has(a.id));
+  if(!best) return null;
+  used.add(best.id);
+  const mins = recommendedDurationMins(best);
+  const whenText = customClockTimes ? fmtClock(customClockTimes[idx]) : rs.genericWhen;
+  return {
+   act: best,
+   icon: rs.icon,
+   windowTitle: rs.title,
+   whenText,
+   isCustomClock: custom,
+   mins,
+   why: rs.why,
+   ladder: getLadderContext(best.id)
+  };
+ }).filter(Boolean);
+}
+
+function renderCuteRhythmBar(){
+ const custom = hasCustomSchedule();
+ const sch = getChildSchedule();
+ const sig = extractParentSignals();
+ const sigHtml = sig.labels.length
+  ? `<div class="signal-pill-bar"><b>✨ Adapted from your notes:</b> ${sig.labels.slice(0,5).map(l=>`<span class="chip" style="background:#fff;font-size:11px;padding:2px 8px">${esc(l)}</span>`).join('')}</div>`
+  : '';
+ if(!custom){
+  return `
+   <div class="rhythm-cute-bar">
+     <p>✨ <b>Smart Research Rhythm:</b> Each activity below shows the <b>best time of day &amp; duration</b> for peak focus. Want exact clock times matched to your child’s wake, nap &amp; bedtime?</p>
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+       <button class="btn btn-primary btn-small" onclick="openScheduleModal()">⏰ Add My Times (Optional)</button>
+       <button class="btn btn-outline btn-small" onclick="refreshTodayMix()">↻ Next Mastery Set</button>
+     </div>
+   </div>${sigHtml}`;
+ }
+ const napTxt = sch.napMode==='none' ? 'Quiet Time' : (sch.napStart ? `Nap ${fmtClock(parseHHMM(sch.napStart,750))}` : 'Flexible Nap');
+ return `
+  <div class="rhythm-cute-bar">
+    <p>⏰ <b>Personalized to Your Rhythm:</b> Wake <b>${sch.wakeTime?fmtClock(parseHHMM(sch.wakeTime,420)):'Flexible'}</b> · ${napTxt} · Bed <b>${sch.bedTime?fmtClock(parseHHMM(sch.bedTime,1170)):'Flexible'}</b> <span style="color:var(--slate2)">(saved to your account)</span></p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-small" onclick="openScheduleModal()">✏️ Edit Times &amp; Goals</button>
+      <button class="btn btn-outline btn-small" onclick="clearCustomSchedule()">🌿 Natural Flow</button>
+      <button class="btn btn-outline btn-small" onclick="refreshTodayMix()">↻ Next Mastery Set</button>
+    </div>
+  </div>${sigHtml}`;
+}
+
+function getLaddersForCategory(catId){
+ const byId = _getFastActMap();
+ return SKILL_LADDERS.filter(lad => {
+  const acts = (lad.ids||[]).map(id=>byId.get(id)).filter(Boolean);
+  if(!acts.length) return false;
+  const counts = {};
+  acts.forEach(a => { counts[a.cat] = (counts[a.cat]||0)+1; });
+  // Match if primary category OR at least 2 steps belong to this category
+  const primaryCat = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  return primaryCat === catId || (counts[catId]||0) >= 2;
+ });
+}
+
+// ============ v16 INTELLIGENT SCHEDULE, MASTERY PROGRESSION & TIMETABLE ENGINE ============
+function parseHHMM(s, fallbackMins){
+ if(!s || typeof s!=='string' || !s.includes(':')) return fallbackMins;
+ const [h,m] = s.split(':').map(Number);
+ if(isNaN(h)||isNaN(m)) return fallbackMins;
+ return Math.max(0, Math.min(23*60+59, h*60+m));
+}
+function fmtClock(totalMins){
+ const t = ((Math.round(totalMins)%1440)+1440)%1440;
+ const h24 = Math.floor(t/60), m = t%60;
+ const ampm = h24>=12?'PM':'AM';
+ const h12 = h24%12===0?12:h24%12;
+ return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+function getChildSchedule(){
+ const age = getAgeGroup();
+ const defNapMode = age==='0-12' ? '2naps' : (['4-5','5-6'].includes(age) ? 'none' : '1nap');
+ const defNapStart = age==='0-12' ? '09:45' : '12:30';
+ const defNapMins = age==='0-12' ? 60 : (['12-18','18-24','24-30'].includes(age) ? 90 : 60);
+ const s = (state.child && state.child.schedule) || {};
+ return {
+  wakeTime: s.wakeTime || '07:00',
+  napMode: s.napMode || defNapMode,
+  napStart: s.napStart || defNapStart,
+  napMins: Number(s.napMins || defNapMins),
+  nap2Start: s.nap2Start || '14:45',
+  nap2Mins: Number(s.nap2Mins || 45),
+  bedTime: s.bedTime || '19:30'
+ };
+}
+function getFocusGoals(){
+ const g = state.child && Array.isArray(state.child.focusGoals) && state.child.focusGoals.length
+  ? state.child.focusGoals
+  : ['executive','stem','montessori','language'];
+ return g;
+}
+function inferActivityPillar(a){
+ if(a.pillar) return a.pillar;
+ if(['logic','systems'].includes(a.cat)) return 'executive';
+ if(['science','math','firstprinciples','engineering'].includes(a.cat)) return 'stem';
+ if(['practical','finemotor'].includes(a.cat)) return 'montessori';
+ if(['language','wordlab'].includes(a.cat)) return 'language';
+ if(['creativity','sensory'].includes(a.cat)) return 'waldorf';
+ if(['grossmotor','nature','social'].includes(a.cat)) return 'grit';
+ return 'montessori';
+}
+function inferSlotType(a){
+ if(a.slotType) return a.slotType;
+ const p = inferActivityPillar(a);
+ if(p==='executive' || a.cat==='math' || a.cat==='wordlab') return 'peak';
+ if(p==='stem' || p==='montessori') return 'hands';
+ if(p==='waldorf' || a.diy) return 'creative';
+ if(p==='grit' || a.cat==='grossmotor' || a.cat==='nature') return 'movement';
+ return 'calm';
+}
+function recommendedDurationMins(a){
+ if(a && a.mins) return a.mins;
+ const age = getAgeGroup();
+ const byAge = {'0-12':6,'12-18':8,'18-24':10,'24-30':12,'30-36':14,'3-4':15,'4-5':20,'5-6':22};
+ return byAge[age] || 12;
+}
+var _v16ActMap = null, _v16ActCount = -1, _v16LadLookup = null;
+function _getFastActMap(){
+ const curLen = (state.custom?state.custom.length:0)+(state.cms?state.cms.length:0);
+ if(!_v16ActMap || _v16ActCount !== curLen){
+  _v16ActMap = new Map(allActivities().map(a=>[a.id,a]));
+  _v16ActCount = curLen;
+ }
+ return _v16ActMap;
+}
+function _getFastLadLookup(){
+ if(!_v16LadLookup){
+  _v16LadLookup = new Map();
+  for(const lad of SKILL_LADDERS){
+   (lad.ids||[]).forEach((id, idx) => {
+    if(!_v16LadLookup.has(id)) _v16LadLookup.set(id, {lad, idx});
+   });
+  }
+ }
+ return _v16LadLookup;
+}
+function getLadderContext(actId){
+ const hit = _getFastLadLookup().get(actId);
+ if(!hit) return null;
+ const {lad, idx} = hit;
+ const byId = _getFastActMap();
+ const curAge = getAgeGroup();
+ const nextId = lad.ids[idx+1];
+ const nextAct = nextId ? byId.get(nextId) : null;
+ return {
+  ladderId: lad.id,
+  ladderName: lad.name,
+  icon: lad.icon,
+  step: idx+1,
+  total: lad.ids.length,
+  nextTitle: nextAct ? nextAct.title : 'Ladder Mastery Complete 🏆',
+  isNextFrontier: lad.ids.slice(0, idx).every(prevId => {
+   const pa = byId.get(prevId);
+   if(!pa) return true;
+   const ml = typeof getMastery==='function' ? getMastery(prevId) : 'none';
+   return ml==='mastered' || isDone(prevId) || pa.age !== curAge;
+  })
+ };
+}
+function scoreActivityIntelligent(a, opts={}){
+ const mats = state.child?.materials || [];
+ const ints = state.child?.interests || [];
+ const goals = getFocusGoals();
+ const excl = new Set(opts.excludeIds || []);
+ const pillar = inferActivityPillar(a);
+ const slot = inferSlotType(a);
+ let s = 0;
+
+ // 1. Zero-randomness Ladder Mastery Priority: surface exact next unmastered rung!
+ const lad = getLadderContext(a.id);
+ const ml = typeof getMastery==='function' ? getMastery(a.id) : 'none';
+ if(ml==='practicing') s += 16; // Finish practicing to achieve real mastery!
+ else if(ml==='exploring') s += 12;
+ else if(ml==='mastered') s -= 18;
+ else if(!isDone(a.id)) s += 9;
+ if(lad){
+  s += 6;
+  if(lad.isNextFrontier && ml!=='mastered') s += 14; // Exact beginner-to-mastery frontier!
+ }
+
+ // 2. Parent Priority Pillars (strongest curation driver)
+ if(goals.includes(pillar)) s += 12;
+ if(a.elite) s += 5; // Highlight newly synthesized Harvard EF + NASA + Montessori + Waldorf cards
+
+ // 3. Slot Brain-Window Alignment
+ if(opts.wantSlot && slot===opts.wantSlot) s += 10;
+ if(opts.wantPillar && pillar===opts.wantPillar) s += 9;
+
+ // 4. Child Interests, Available Materials & Philosophy Preference
+ (a.materialsTags||[]).forEach(m => { if(mats.includes(m)) s += 2; });
+ (a.interests||[]).forEach(i => { if(ints.includes(i)) s += 3; });
+ if(isLiked(a.id)) s += 2;
+ if(state.pref==='montessori' && (a.phil==='montessori'||a.phil==='balanced')) s += 3;
+ if(state.pref==='firstprinciples' && (a.phil==='firstprinciples'||a.phil==='balanced')) s += 3;
+ // 5. Live Adaptive Personalization from Parent Notes, Reflections & Observations!
+ const sig = extractParentSignals();
+ if(sig.avoidMessy){ if(a.messFree) s += 6; else s -= 10; if(a.sensory && !a.messFree) s -= 6; }
+ if(sig.boostCalmEF && (pillar==='executive' || a.cat==='social')) s += 8;
+ if(sig.boostSTEM && (pillar==='stem' || ['engineering','firstprinciples','science','logic'].includes(a.cat))) s += 8;
+ if(sig.boostWaterPractical && a.cat==='practical') s += 8;
+ if(sig.boostLanguage && (pillar==='language' || ['wordlab','language'].includes(a.cat))) s += 8;
+ if(sig.boostOutdoor && (a.setting==='outdoor' || ['grossmotor','nature'].includes(a.cat))) s += 8;
+ if(sig.boostCreative && (pillar==='waldorf' || a.cat==='creativity')) s += 8;
+ if(sig.readyStretch && lad && lad.step >= 3 && ml!=='mastered') s += 5;
+ if(sig.gentleStepBack && a.diff && /Beginner|Gentle/i.test(a.diff)) s += 5;
+ if(sig.wantsRepeat && isLiked(a.id)) s += 6;
+
+ if(excl.has(a.id)) s -= 30;
+ return s;
+}
+function buildDailyTimetable(todayList){
+ const sch = getChildSchedule();
+ const age = getAgeGroup();
+ const wake = parseHHMM(sch.wakeTime, 7*60);
+ const nap1 = parseHHMM(sch.napStart, 12*60+30);
+ const nap1End = nap1 + (sch.napMode==='none' ? 45 : sch.napMins);
+ const nap2 = parseHHMM(sch.nap2Start, 14*60+45);
+ const nap2End = nap2 + sch.nap2Mins;
+ const bed = parseHHMM(sch.bedTime, 19*60+30);
+
+ const acts = (todayList && todayList.length ? todayList : todayActivities()).slice(0,5);
+ // Sort today's 5 curated activities into their optimal brain-focus windows
+ const slotOrder = ['peak','hands','creative','movement','calm'];
+ const assigned = [];
+ const used = new Set();
+ slotOrder.forEach(want => {
+  const best = acts.find(a => !used.has(a.id) && inferSlotType(a)===want) || acts.find(a => !used.has(a.id));
+  if(best){ assigned.push({want, act:best}); used.add(best.id); }
+ });
+
+ const tPeak = wake + 70; // Peak prefrontal alertness ~70 min after waking
+ const tHands = sch.napMode==='2naps' ? (nap1End + 30) : Math.min(nap1 - 95, wake + 165);
+ const tCreative = sch.napMode==='2naps' ? (nap2End + 25) : (sch.napMode==='none' ? Math.max(wake + 360, 13*60+45) : (nap1End + 35));
+ const tMove = Math.min(bed - 150, tCreative + 95);
+ const tCalm = bed - 45;
+
+ const blocks = [];
+ blocks.push({
+  kind:'anchor', time:wake, end:wake+45, icon:'🌅',
+  title:'Wake-Up, Dressing & Breakfast Helper',
+  why:'Unhurried Montessori practical-life start builds autonomy before structured focus.'
+ });
+
+ const meta = [
+  {time:tPeak, icon:'🧠', label:'Peak Brain Focus Window', why:'Prefrontal cortex alertness peaks ~70 min after waking — best window for executive function, math, logic & memory.'},
+  {time:tHands, icon:'🔬', label:'Hands-On Discovery & STEM Lab', why:'Mid-morning tactile energy fuels deep practical life, engineering iteration, and problem-first inquiry.'},
+  {time:tCreative, icon:'🎨', label:'Post-Nap Creative & Sensory Rhythm', why:'After rest, an expansive “breathing-out” creative block nurtures imagination, art, storytelling & sensory curiosity.'},
+  {time:tMove, icon:'🌳', label:'Outdoor Movement, Nature & Grit', why:'Late-afternoon gross motor work builds balance, resilience, and deeper restorative nighttime sleep.'},
+  {time:tCalm, icon:'🌙', label:'Calm Evening Story & Reflection', why:'Low-stimulation language, emotion check-in, and sky-watching wind down the nervous system before sleep.'}
+ ];
+
+ // Insert blocks in chronological order including nap/quiet anchor
+ const actBlocks = assigned.map((item, idx) => {
+  const m = meta[idx] || meta[meta.length-1];
+  const mins = recommendedDurationMins(item.act);
+  return {
+   kind:'activity', slotIdx:idx, time:m.time, end:m.time+mins, mins,
+   icon:m.icon, label:m.label, why:m.why, act:item.act,
+   ladder:getLadderContext(item.act.id)
+  };
+ });
+
+ const napAnchors = [];
+ if(sch.napMode==='2naps'){
+  napAnchors.push({kind:'anchor', time:nap1, end:nap1End, icon:'😴', title:'Morning Restorative Nap', why:'Sleep consolidates morning neural connections & motor memory.'});
+  napAnchors.push({kind:'anchor', time:nap2, end:nap2End, icon:'😴', title:'Afternoon Nap', why:'Refreshes emotional regulation for calm evening connection.'});
+ } else if(sch.napMode==='1nap'){
+  napAnchors.push({kind:'anchor', time:nap1, end:nap1End, icon:'😴', title:`Restorative Nap (${sch.napMins} min)`, why:'Sleep locks in morning focus skills and resets prefrontal self-control.'});
+ } else {
+  napAnchors.push({kind:'anchor', time:nap1, end:nap1+45, icon:'📖', title:'Midday Quiet Time (45 min)', why:'Screen-free audio stories, books, or puzzles protect afternoon focus for 4–6 yr olds.'});
+ }
+
+ const bedAnchor = {kind:'anchor', time:bed, end:bed+30, icon:'✨', title:'Bedtime & Memory Consolidation', why:'Consistent sleep timing is the #1 biological multiplier of learning and mental resilience.'};
+
+ return [blocks[0], ...actBlocks, ...napAnchors, bedAnchor].sort((a,b)=>a.time-b.time);
+}
+
+function swapTimetableSlot(slotActId){
+ const k = todayKey();
+ const age = getAgeGroup();
+ const curIds = state.todayPlan[k] || defaultTodayIds();
+ const byId = new Map(allActivities().map(a=>[a.id,a]));
+ const oldAct = byId.get(slotActId);
+ const wantSlot = oldAct ? inferSlotType(oldAct) : null;
+ const pool = allActivities().filter(a => isStrictAgeMatch(a, age) && !curIds.includes(a.id));
+ pool.sort((a,b) => scoreActivityIntelligent(b, {wantSlot}) - scoreActivityIntelligent(a, {wantSlot}));
+ if(!pool.length){ toast('No alternate activity available in this age stage'); return; }
+ const next = pool[0];
+ state.todayPlan[k] = curIds.map(id => id===slotActId ? next.id : id);
+ save(); renderActiveView();
+ toast(`Swapped to next progression step: ${next.title} ✓`);
+}
+
+function getWeeklyAchievementStats(){
+ ensureWeekPlan();
+ const byId = new Map(allActivities().map(a=>[a.id,a]));
+ const plannedIds = [];
+ Object.values(state.weekPlan||{}).forEach(arr => {
+  if(Array.isArray(arr)) arr.forEach(id => { if(!plannedIds.includes(id)) plannedIds.push(id); });
+ });
+ const planned = plannedIds.map(id=>byId.get(id)).filter(Boolean);
+ const total = planned.length || 1;
+ const doneCount = planned.filter(a => isDone(a.id) || (typeof getMastery==='function' && getMastery(a.id)==='mastered')).length;
+ const pct = Math.round((doneCount / total) * 100);
+ const byPillar = {};
+ FOCUS_PILLARS.forEach(p => { byPillar[p.id] = {total:0, done:0, meta:p}; });
+ planned.forEach(a => {
+  const pid = inferActivityPillar(a);
+  if(!byPillar[pid]) byPillar[pid] = {total:0, done:0, meta:{id:pid,icon:'🌱',label:pid}};
+  byPillar[pid].total++;
+  if(isDone(a.id) || (typeof getMastery==='function' && getMastery(a.id)==='mastered')) byPillar[pid].done++;
+ });
+ const remaining = Math.max(0, planned.length - doneCount);
+ const daysLeft = Math.max(1, 7 - ((new Date().getDay()+6)%7));
+ return {total:planned.length, done:doneCount, pct, remaining, daysLeft, byPillar};
+}
+
+function renderTimetableHtml(todayList){
+ const sch = getChildSchedule();
+ const goals = getFocusGoals();
+ const blocks = buildDailyTimetable(todayList);
+ const doneActs = (todayList||[]).filter(a=>isDone(a.id)).length;
+ const acctNote = (typeof cloudSession!=='undefined' && cloudSession && cloudSession.user)
+  ? `☁️ Synced to ${esc(cloudSession.user.email)}`
+  : '💾 Saved to profile (sign in to sync across devices)';
+ const goalLabels = goals.map(gid => {
+  const g = FOCUS_PILLARS.find(x=>x.id===gid);
+  return g ? `<span class="tt-pill sage">${g.icon} ${esc(g.label.split('&')[0].trim())}</span>` : '';
+ }).join('');
+
+ return `
+  <div class="tt-card">
+    <div class="tt-head">
+      <div>
+        <h3 style="font-size:17px;margin:0">⏰ Today’s Personalized Timetable &amp; Focus Guide</h3>
+        <p style="font-size:12.5px;color:var(--slate2);margin-top:4px">Curated strictly for <b>${esc(state.child?.name||'your child')}</b> (${shortAgeBand(getAgeGroup())}) from Wake ${fmtClock(parseHHMM(sch.wakeTime,420))} → ${sch.napMode==='none'?'Quiet Time':'Nap '+fmtClock(parseHHMM(sch.napStart,750))} → Bed ${fmtClock(parseHHMM(sch.bedTime,1170))} • <b>${doneActs}/${(todayList||[]).length} completed today</b></p>
+        <div class="tt-meta-pills">${goalLabels}<span class="tt-pill amber">${acctNote}</span></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-small" onclick="openScheduleModal()">⏰ Edit Times &amp; Goals</button>
+        <button class="btn btn-outline btn-small" onclick="refreshTodayMix()">↻ Next Mastery Set</button>
+      </div>
+    </div>
+    <div class="tt-timeline">
+      ${blocks.map(b => {
+        if(b.kind==='anchor'){
+          return `<div class="tt-slot anchor">
+            <div><div class="tt-time">${fmtClock(b.time)}</div><span class="tt-dur">${fmtClock(b.time)} – ${fmtClock(b.end)}</span></div>
+            <div><div style="font-weight:700;font-size:14px">${b.icon} ${esc(b.title)}</div><div class="tt-why">${esc(b.why)}</div></div>
+          </div>`;
+        }
+        const a = b.act;
+        const sid = esc(a.id);
+        const done = isDone(a.id);
+        const ml = typeof getMastery==='function' ? getMastery(a.id) : 'none';
+        const ladHtml = b.ladder
+          ? `<div class="tt-ladder-tag">${b.ladder.icon} ${esc(b.ladder.ladderName)} · Step ${b.ladder.step}/${b.ladder.total} → Unlocks: ${esc(b.ladder.nextTitle.slice(0,44))}</div>`
+          : `<div class="tt-ladder-tag">🎯 Priority Match: ${esc(catName(a.cat))} · ${esc(a.diff||'Progressive')}</div>`;
+        return `<div class="tt-slot ${done?'done-slot':''}">
+          <div>
+            <div class="tt-time">${fmtClock(b.time)}</div>
+            <span class="tt-dur">⏱ ${b.mins} min</span>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--sage-dark);text-transform:uppercase;letter-spacing:.35px">${b.icon} ${esc(b.label)}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:2px;color:var(--slate)">${done?'✅ ':''}${esc(a.title)}</div>
+            <div class="tt-why"><b>Why now:</b> ${esc(b.why)}</div>
+            ${ladHtml}
+            <div class="tt-actions">
+              <button class="btn btn-primary btn-small" onclick="openActivity('${sid}')">▶ Start Guide (${b.mins}m)</button>
+              <button class="btn btn-outline btn-small" onclick="toggleComplete('${sid}')">${done?'✓ Done':'Mark Done'}</button>
+              <button class="btn btn-outline btn-small" onclick="if(typeof setMastery==='function'){setMastery('${sid}', '${ml==='mastered'?'practicing':'mastered'}')}">${ml==='mastered'?'🏆 Mastered':'Mark Mastered'}</button>
+              <button class="btn btn-outline btn-small" onclick="swapTimetableSlot('${sid}')" title="Swap with next best ladder activity">⇄ Swap</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function toggleObNapFields(){
+ const m = document.getElementById('ob-napmode')?.value || '1nap';
+ const w1 = document.getElementById('ob-nap1-wrap');
+ const w1d = document.getElementById('ob-nap1dur-wrap');
+ const w2 = document.getElementById('ob-nap2-wrap');
+ if(w1) w1.style.display = m==='none' ? 'none' : '';
+ if(w1d) w1d.style.display = m==='none' ? 'none' : '';
+ if(w2) w2.style.display = m==='2naps' ? '' : 'none';
+}
+function toggleModalNapFields(){
+ const m = document.getElementById('m-napmode')?.value || '1nap';
+ const w1 = document.getElementById('m-nap1-wrap');
+ const w1d = document.getElementById('m-nap1dur-wrap');
+ const w2 = document.getElementById('m-nap2-wrap');
+ if(w1) w1.style.display = m==='none' ? 'none' : '';
+ if(w1d) w1d.style.display = m==='none' ? 'none' : '';
+ if(w2) w2.style.display = m==='2naps' ? '' : 'none';
+}
+function renderFocusGoalCheckboxes(containerId, selected){
+ const el = document.getElementById(containerId); if(!el) return;
+ const sel = new Set(selected && selected.length ? selected : ['executive','stem','montessori','language']);
+ el.innerHTML = FOCUS_PILLARS.map(p => `
+  <label class="goal-chip ${sel.has(p.id)?'on':''}" onclick="this.classList.toggle('on', this.querySelector('input').checked)">
+    <input type="checkbox" value="${p.id}" ${sel.has(p.id)?'checked':''} onchange="this.parentElement.classList.toggle('on', this.checked)">
+    <div><b>${p.icon} ${esc(p.label)}</b><div style="font-size:11.5px;color:var(--slate2);margin-top:2px">${esc(p.desc)}</div></div>
+  </label>`).join('');
+}
+function openScheduleModal(){
+ const custom = hasCustomSchedule();
+ const raw = (state.child && state.child.schedule) || {};
+ const goals = getFocusGoals();
+ const el = document.getElementById('scheduleModalBody');
+ if(!el) return;
+ el.innerHTML = `
+  <div style="background:#F7FAF6;border:1px solid #D6E6D3;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--sage-dark);margin-bottom:10px">
+    🌿 <b>Optional:</b> Enter wake-up, nap &amp; bedtime if you’d like exact clock times next to each activity — or leave blank to use our research-backed natural peak-focus flow!
+  </div>
+  <div class="sched-grid">
+    <div class="sched-field"><label>🌅 Morning Wake-Up (optional)</label><input id="m-wake" type="time" value="${custom?esc(raw.wakeTime||''):''}"></div>
+    <div class="sched-field"><label>😴 Nap Rhythm (optional)</label><select id="m-napmode" onchange="toggleModalNapFields()">
+      <option value="" ${!custom||!raw.napMode?'selected':''}>Flexible / Not set</option>
+      <option value="1nap" ${custom&&raw.napMode==='1nap'?'selected':''}>1 Main Nap</option>
+      <option value="2naps" ${custom&&raw.napMode==='2naps'?'selected':''}>2 Naps (Infant)</option>
+      <option value="none" ${custom&&raw.napMode==='none'?'selected':''}>No Nap / Quiet Time</option>
+    </select></div>
+    <div class="sched-field" id="m-nap1-wrap"><label>Nap Start Time</label><input id="m-napstart" type="time" value="${custom?esc(raw.napStart||''):''}"></div>
+    <div class="sched-field" id="m-nap1dur-wrap"><label>Nap Duration</label><select id="m-napmins">
+      ${[45,60,75,90,120].map(v=>`<option value="${v}" ${(Number(raw.napMins)||90)===v?'selected':''}>${v} min</option>`).join('')}
+    </select></div>
+    <div class="sched-field" id="m-nap2-wrap"><label>2nd Nap Start</label><input id="m-nap2start" type="time" value="${custom?esc(raw.nap2Start||''):''}"></div>
+    <div class="sched-field"><label>🌙 Evening Bedtime (optional)</label><input id="m-bed" type="time" value="${custom?esc(raw.bedTime||''):''}"></div>
+  </div>
+  <label style="display:block;font-weight:700;font-size:13px;margin:12px 0 4px">🎯 Priority Mastery Pillars (Curates Today &amp; All 7 Days)</label>
+  <div class="goal-chip-grid" id="m-focus-goals"></div>
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap">
+    ${custom?`<button class="btn btn-outline btn-small" onclick="clearCustomSchedule()">🌿 Clear Times (Natural Flow)</button>`:'<span></span>'}
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline" onclick="closeModal('scheduleModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveScheduleModal()">Save Preferences &amp; Sync ☁️</button>
+    </div>
+  </div>`;
+ renderFocusGoalCheckboxes('m-focus-goals', goals);
+ toggleModalNapFields();
+ document.getElementById('scheduleModal').classList.add('open');
+}
+function saveScheduleModal(){
+ if(!state.child) state.child={name:'My Child',dob:'',lang:'English',extra:'',interests:[],materials:[],goals:'',abilities:''};
+ const w = document.getElementById('m-wake')?.value || '';
+ const nm = document.getElementById('m-napmode')?.value || '';
+ const ns = document.getElementById('m-napstart')?.value || '';
+ const b = document.getElementById('m-bed')?.value || '';
+ const hasAny = Boolean(w || b || ns);
+ state.child.schedule = {
+  custom: hasAny,
+  wakeTime: w,
+  napMode: nm || (ns ? '1nap' : ''),
+  napStart: ns,
+  napMins: Number(document.getElementById('m-napmins')?.value || 90),
+  nap2Start: document.getElementById('m-nap2start')?.value || '',
+  nap2Mins: 45,
+  bedTime: b
+ };
+ const pickedGoals = [...document.querySelectorAll('#m-focus-goals input:checked')].map(x=>x.value);
+ state.child.focusGoals = pickedGoals.length ? pickedGoals : ['executive','stem','montessori','language'];
+ state.todayPlan[todayKey()] = defaultTodayIds();
+ ensureWeekPlan(true);
+ save();
+ closeModal('scheduleModal');
+ renderActiveView();
+ toast(hasAny ? 'Custom rhythm & priorities saved to your account ⏰☁️' : 'Priorities saved with Natural Research Flow 🌿☁️');
+}
+
 function defaultTodayIds(excludeIds=[]){
  const age=getAgeGroup();
- const mats=state.child?.materials||[];
- const ints=state.child?.interests||[];
- const excl=new Set(excludeIds||[]);
- const score=(a)=>{
-  let s=0;
-  if(!isDone(a.id)) s+=6;
-  const ml=typeof getMastery==='function'?getMastery(a.id):'none';
-  if(ml==='practicing') s+=4;
-  else if(ml==='exploring') s+=3;
-  else if(ml==='mastered') s-=5;
-  (a.materialsTags||[]).forEach(m=>{if(mats.includes(m))s+=2});
-  (a.interests||[]).forEach(i=>{if(ints.includes(i))s+=2});
-  if(isLiked(a.id)) s+=1;
-  if(state.pref==='montessori'&&(a.phil==='montessori'||a.phil==='balanced')) s+=1;
-  if(state.pref==='firstprinciples'&&(a.phil==='firstprinciples'||a.phil==='balanced')) s+=1;
-  if(excl.has(a.id)) s-=20;
-  return s;
- };
- const allCore=[...MONTESSORI_PROGRESSION,...MONTESSORI_EXTRA,...MONTESSORI_SENSORIAL,...MONTESSORI_CURRICULUM,...MONTESSORI_FULL06,...FIRST_PRINCIPLES_20,...SEED];
+ const allCore=[...ELITE_CURRICULUM_64,...MONTESSORI_PROGRESSION,...MONTESSORI_EXTRA,...MONTESSORI_SENSORIAL,...MONTESSORI_CURRICULUM,...MONTESSORI_FULL06,...FIRST_PRINCIPLES_20,...SEED];
  // STRICT exact-age pool ONLY — zero advanced/older activities ever leak into daily plan!
- const exactCore=allCore.filter(a=>a.age===age).sort((a,b)=>score(b)-score(a));
- const exactDiy=DIY_ALL.filter(a=>isStrictAgeMatch(a,age)).sort((a,b)=>score(b)-score(a));
+ const exactCore=allCore.filter(a=>a.age===age);
+ const exactDiy=DIY_ALL.filter(a=>isStrictAgeMatch(a,age));
+ const exactAll=[...exactCore,...exactDiy];
 
- const picked=[]; const seenId=new Set(); const seenCat=new Set();
- const pickFrom=(pool, catFilter)=>{
-  for(const a of pool){
-   if(seenId.has(a.id)) continue;
-   if(catFilter && !catFilter(a)) continue;
-   if(seenCat.has(a.cat)) continue;
-   picked.push(a); seenId.add(a.id); seenCat.add(a.cat);
-   return true;
+ const picked=[]; const seenId=new Set(); const seenLadder=new Set();
+ const pickForSlot=(wantSlot, fallbackPool)=>{
+  const candidates = fallbackPool.filter(a => !seenId.has(a.id));
+  candidates.sort((a,b) => {
+   const la = getLadderContext(a.id), lb = getLadderContext(b.id);
+   const penA = la && seenLadder.has(la.ladderId) ? -8 : 0;
+   const penB = lb && seenLadder.has(lb.ladderId) ? -8 : 0;
+   return (scoreActivityIntelligent(b,{excludeIds,wantSlot}) + penB) - (scoreActivityIntelligent(a,{excludeIds,wantSlot}) + penA);
+  });
+  if(candidates.length){
+   const chosen = candidates[0];
+   picked.push(chosen); seenId.add(chosen.id);
+   const lc = getLadderContext(chosen.id);
+   if(lc) seenLadder.add(lc.ladderId);
   }
-  return false;
  };
- // Balanced 5-activity exact-age daily blend:
- // 1. Practical Life / Care  2. First-Principles / Engineering / Science  3. Word Lab / Language  4. Sensory / Motor / Creativity  5. Age-matched DIY (if available for this age) or 5th exact-age core!
- pickFrom(exactCore, a=>['practical','nature'].includes(a.cat));
- pickFrom(exactCore, a=>['firstprinciples','engineering','science','systems','logic'].includes(a.cat));
- pickFrom(exactCore, a=>['wordlab','language'].includes(a.cat));
- pickFrom(exactCore, a=>['sensory','finemotor','grossmotor','creativity','social'].includes(a.cat));
- if(exactDiy.length) pickFrom(exactDiy, null);
- // Fill up to 5 strictly from exact-age pools
- for(const a of [...exactCore, ...exactDiy]){
-  if(picked.length>=5) break;
-  if(!seenId.has(a.id) && !seenCat.has(a.cat)){ picked.push(a); seenId.add(a.id); seenCat.add(a.cat); }
- }
- for(const a of [...exactCore, ...exactDiy]){
+
+ // 5 intentional brain-window slots (ZERO randomness — every slot follows ladder mastery + parent priorities!):
+ // 1. Peak Focus (Executive Function / Logic / Math / Word Lab)
+ // 2. Hands-On Discovery (STEM / Montessori Practical Life / Science)
+ // 3. Post-Nap Creative Rhythm (Waldorf Art / Storytelling / Sensory / DIY)
+ // 4. Afternoon Movement & Grit (Gross Motor / Nature / Outdoor)
+ // 5. Calm Evening Connection (Language / Emotion / Sky / Reflection)
+ pickForSlot('peak', exactCore);
+ pickForSlot('hands', exactCore);
+ pickForSlot('creative', exactAll);
+ pickForSlot('movement', exactCore);
+ pickForSlot('calm', exactCore);
+
+ // Safety fill if any pool had fewer than 5
+ for(const a of exactAll){
   if(picked.length>=5) break;
   if(!seenId.has(a.id)){ picked.push(a); seenId.add(a.id); }
  }
@@ -5805,7 +6625,23 @@ function activityCard(a,opts={}){
  const moveCtrl=opts.movable
   ?`<select class="move-select" aria-label="Move activity to another day" onchange="if(this.value!==''){moveTodayToDay('${safeId}',+this.value);this.value=''}"><option value="">⇄ Move to day…</option>${WEEK_DAYS.map((d,i)=>`<option value="${i}">→ ${d}</option>`).join('')}</select>`
   :`<select class="move-select" aria-label="Plan activity for a day" onchange="if(this.value!==''){quickSchedule('${safeId}',this.value);this.value=''}"><option value="">📅 Plan day…</option><option value="today">☀️ Today</option>${WEEK_DAYS.map((d,i)=>`<option value="${i}">→ ${d}</option>`).join('')}</select>`;
+ const tw = opts.timeSlot || null;
+ const ribbonHtml = tw ? `
+  <div class="card-time-ribbon">
+    <div class="ctr-left">
+      <span>${tw.icon} ${esc(tw.windowTitle)}</span>
+      <span class="ctr-clock">${tw.isCustomClock?'⏰ ':'🌿 '}${esc(tw.whenText)}</span>
+    </div>
+    <div style="display:flex;gap:5px;align-items:center">
+      <span class="ctr-dur">⏱ ${tw.mins} min</span>
+      <button type="button" class="btn btn-outline btn-small" style="padding:2px 7px;font-size:11px" onclick="swapTimetableSlot('${safeId}')" title="Swap with next mastery step">⇄ Swap</button>
+    </div>
+  </div>
+  <div class="ctr-why"><b>Why now:</b> ${esc(tw.why)}</div>
+  ${tw.ladder ? `<div class="ctr-ladder">${tw.ladder.icon} ${esc(tw.ladder.ladderName)} · Step ${tw.ladder.step}/${tw.ladder.total} → ${esc(tw.ladder.nextTitle.slice(0,38))}</div>` : ''}
+ ` : '';
  return `<div class="activity-card">
+  ${ribbonHtml}
   <div class="pictorial-wrap" style="cursor:pointer" onclick="openActivity('${safeId}')">
     ${illusSVG(getActIllus(a))}
     <span class="photo-tag">${srcLabel}</span>
@@ -5994,6 +6830,7 @@ function openActivity(id){
       ${['Completed','Tried but not interested','Enjoyed and repeated','Needed assistance','Child’s own variation'].map(s=>`<button class="chip ${done&&state.completed[a.id].status===s?'chip-sage':''}" onclick="setStatus('${safeId}','${esc(s)}')">${esc(s)}</button>`).join('')}
     </div>
     <textarea id="act-note" rows="2" placeholder="Parent notes / observation..." style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px">${done?esc(state.completed[a.id].notes||''):''}</textarea>
+    <div class="sug-wrap" id="sug-act-note">${renderSugChipsHtml('act-note', SMART_SUGGESTIONS.activityNote)}</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button class="btn btn-primary btn-small" onclick="saveActivityNote('${safeId}')">Save Reflection</button>
       <button class="btn btn-outline btn-small" onclick="skipActivity('${safeId}')">Skip Today</button>
@@ -6038,8 +6875,24 @@ function renderDashboard(){
       <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip chip-sage">${esc(state.pref)}</span><span class="chip">${esc(state.child?.lang||'English')}${state.child?.extra?' + '+esc(state.child.extra):''}</span></div>
     </div>
   </div>`;
+ const wkStats = getWeeklyAchievementStats();
+ const slottedNow = mapTodayWithTimeWindows(today);
+ const nextUp = slottedNow.find(x=>!isDone(x.act.id)) || slottedNow[0];
+ const customOn = hasCustomSchedule();
+ document.getElementById('dashWelcome').innerHTML += `
+  <div class="dash-next-bar" style="margin-top:12px">
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:11.5px;font-weight:800;color:var(--sage-dark);text-transform:uppercase;letter-spacing:.35px">${nextUp ? `${nextUp.icon} Best Next Focus · ${nextUp.whenText} · ⏱ ${nextUp.mins} min` : '🎉 Today Complete'}</div>
+      <div style="font-size:15px;font-weight:800;margin-top:2px">${nextUp?esc(nextUp.act.title):'Today’s mastery activities complete!'}</div>
+      <div style="font-size:12px;color:var(--slate2);margin-top:2px">${nextUp && nextUp.ladder ? `${nextUp.ladder.icon} ${esc(nextUp.ladder.ladderName)} · Step ${nextUp.ladder.step}/${nextUp.ladder.total}` : (customOn?'Matched to your custom sleep times':'Research-backed peak focus rhythm')} • Weekly Mastery: <b>${wkStats.done}/${wkStats.total} (${wkStats.pct}%)</b></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${nextUp?`<button class="btn btn-primary btn-small" onclick="openActivity('${esc(nextUp.act.id)}')">▶ Start (${nextUp.mins}m)</button>`:''}
+      <button class="btn btn-outline btn-small" onclick="openScheduleModal()">${customOn?'⏰ Edit My Times':'✨ Add Wake/Nap Times'}</button>
+    </div>
+  </div>`;
  document.getElementById('todayThemeChip').textContent='Theme: '+theme;
- document.getElementById('todayList').innerHTML=today.length?today.map(a=>activityCard(a,{movable:true})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">All today’s cards moved or cleared! Tap below for a fresh balanced mix.</p><button class="btn btn-primary btn-small" style="margin-top:10px" onclick="refreshTodayMix()">↻ Build Fresh Today Mix</button></div>`;
+ document.getElementById('todayList').innerHTML=slottedNow.length?slottedNow.map(item=>activityCard(item.act,{movable:true,timeSlot:item})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">All today’s cards moved or cleared! Tap below for a fresh balanced mix.</p><button class="btn btn-primary btn-small" style="margin-top:10px" onclick="refreshTodayMix()">↻ Build Fresh Today Mix</button></div>`;
  renderDashArticlePreview();
  renderDashDiyPreview();
  renderConvGames();
@@ -6086,28 +6939,29 @@ function renderDaily(){
  if(typeof renderExcellenceWidgets==='function') renderExcellenceWidgets();
  if(typeof renderWordLabWidgets==='function') renderWordLabWidgets();
  const today=todayActivities();
- const diyCount=today.filter(a=>a.diy).length;
+ const slotted=mapTodayWithTimeWindows(today);
  const savedRef=state.dailyReflection[todayKey()]||'';
  document.getElementById('dailyContent').innerHTML=`
-  <div class="card" style="margin-bottom:16px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div><h3 style="font-size:16px">Today — ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h3>
-      <p style="font-size:13px;color:var(--slate2);margin-top:4px"><span class="chip badge-now" style="font-size:11.5px;padding:2px 8px;margin-right:6px">✓ Age-Matched: ${esc(getAgeGroup()==='3-4'?'3–4 yrs':getAgeGroup()==='4-5'?'4–5 yrs':getAgeGroup()==='5-6'?'5–6 yrs':getAgeGroup()+' mo')}</span> ${today.length} gentle, age-appropriate activities (${today.length-diyCount} Core/Montessori/First-Principles + ${diyCount} DIY). Tap <b>↻ Fresh Mix</b> anytime for a new exact-age set!</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-outline btn-small" onclick="showView('diy')">+ Pick Cardboard DIY</button>
-        <button class="btn btn-outline btn-small" onclick="refreshTodayMix()">↻ Fresh Mix</button>
-      </div>
+  ${renderCuteRhythmBar()}
+  <div class="grid2">${slotted.length?slotted.map(item=>activityCard(item.act,{movable:true,timeSlot:item})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">No cards left in Today — enjoy free play or tap Next Mastery Set!</p></div>`}</div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:16px;margin-bottom:4px">Daily Reflection</h3>
+    <p style="font-size:12.5px;color:var(--slate2);margin-bottom:8px">Tap quick chips or type a note — Little Discoveries learns from your notes to personalize tomorrow’s plan automatically!</p>
+    <textarea id="daily-ref" rows="3" placeholder="Tap suggestions below or write what caught their attention today..." style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px">${esc(savedRef)}</textarea>
+    <div class="sug-wrap" id="sug-daily-ref">${renderSugChipsHtml('daily-ref', SMART_SUGGESTIONS.dailyRef)}</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+      <button class="btn btn-primary btn-small" onclick="saveDailyReflection()">Save &amp; Personalize Plan ✨</button>
+      <span id="dailyRefSaved" style="font-size:12px;color:var(--sage-dark)">${savedRef?'Saved & applied ✓':''}</span>
     </div>
-  </div>
-  <div class="grid2">${today.length?today.map(a=>activityCard(a,{movable:true})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">No cards left in Today — enjoy free play or tap Fresh Mix!</p></div>`}</div>
-  <div class="card" style="margin-top:16px"><h3 style="font-size:16px;margin-bottom:8px">Daily Reflection</h3><textarea id="daily-ref" rows="3" placeholder="What did we explore? What caught their attention? What to repeat tomorrow?" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px">${esc(savedRef)}</textarea><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn btn-primary btn-small" onclick="saveDailyReflection()">Save Daily Reflection</button><span id="dailyRefSaved" style="font-size:12px;color:var(--sage-dark)">${savedRef?'Saved ✓':''}</span></div></div>`;
+  </div>`;
+ mountSugChips('sug-daily-ref', 'daily-ref', SMART_SUGGESTIONS.dailyRef);
 }
 function saveDailyReflection(){
  const txt=document.getElementById('daily-ref')?.value||'';
  state.dailyReflection[todayKey()]=txt;
  save();
- const el=document.getElementById('dailyRefSaved'); if(el) el.textContent='Saved ✓';
- toast('Daily reflection saved 📓');
+ const el=document.getElementById('dailyRefSaved'); if(el) el.textContent='Saved & applied to your plan ✓';
+ renderActiveView(); toast('Reflection saved & plan personalized ✨');
 }
 
 const WEEK_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -6120,18 +6974,32 @@ function ensureWeekPlan(force=false){
   return a && !isStrictAgeMatch(a, ageW);
  }));
  if(hasKeys && !force && !hasWrongAge) return;
- const core=[...MONTESSORI_PROGRESSION,...MONTESSORI_EXTRA,...MONTESSORI_SENSORIAL,...MONTESSORI_CURRICULUM,...MONTESSORI_FULL06,...FIRST_PRINCIPLES_20,...SEED].filter(a=>a.age===ageW);
+ const core=[...ELITE_CURRICULUM_64,...MONTESSORI_PROGRESSION,...MONTESSORI_EXTRA,...MONTESSORI_SENSORIAL,...MONTESSORI_CURRICULUM,...MONTESSORI_FULL06,...FIRST_PRINCIPLES_20,...SEED].filter(a=>a.age===ageW);
  const diyExact=DIY_ALL.filter(a=>isStrictAgeMatch(a, ageW));
+ const poolAll=[...core, ...diyExact];
+ const dayPillars=[
+  ['executive','montessori'], // Mon: Foundation
+  ['language','executive'],   // Tue: Deepen & Repeat
+  ['stem','executive'],       // Wed: STEM & Problem-First Inquiry
+  ['montessori','grit'],      // Thu: Independence & Grit
+  ['waldorf','language'],     // Fri: Creative Transfer & Imagination
+  ['stem','grit'],            // Sat: Family Project & Outdoor
+  ['waldorf','executive']     // Sun: Celebration, Review & Next Unlock
+ ];
+ const usedWeek=new Set();
  state.weekPlan={};
  WEEK_DAYS.forEach((_,i)=>{
+  const wants=dayPillars[i]||['executive','stem'];
   const list=[];
-  if(core.length) list.push(core[i%core.length].id);
-  if(diyExact.length){
-   const d=diyExact[i%diyExact.length];
-   if(d && !list.includes(d.id)) list.push(d.id);
-  } else if(core.length>1){
-   const c2=core[(i+7)%core.length];
-   if(c2 && !list.includes(c2.id)) list.push(c2.id);
+  wants.forEach(wp => {
+   const cands = poolAll.filter(a=>!usedWeek.has(a.id) && !list.includes(a.id));
+   cands.sort((a,b)=>scoreActivityIntelligent(b,{wantPillar:wp})-scoreActivityIntelligent(a,{wantPillar:wp}));
+   if(cands.length){ list.push(cands[0].id); usedWeek.add(cands[0].id); }
+  });
+  // Add a 3rd curated practical/DIY spark on Wed & Sat if available
+  if((i===2||i===5) && diyExact.length){
+   const d=diyExact.find(x=>!usedWeek.has(x.id)&&!list.includes(x.id));
+   if(d){ list.push(d.id); usedWeek.add(d.id); }
   }
   state.weekPlan[i]=list;
  });
@@ -6141,12 +7009,40 @@ function renderWeekly(){
  ensureWeekPlan();
  const byId=new Map(allActivities().map(a=>[a.id,a]));
  const allPlannedIds=new Set();
+ const wkA = getWeeklyAchievementStats();
+ let wkBanner = document.getElementById('weeklyAchieveBanner');
+ if(!wkBanner){
+  wkBanner = document.createElement('div');
+  wkBanner.id = 'weeklyAchieveBanner';
+  const calEl = document.getElementById('weeklyCalendar');
+  if(calEl && calEl.parentElement) calEl.parentElement.insertBefore(wkBanner, calEl);
+ }
+ if(wkBanner){
+  const pillarCards = Object.values(wkA.byPillar).filter(x=>x.total>0).map(x=>{
+   const pPct = Math.round((x.done/x.total)*100);
+   return `<div class="wk-pillar"><b>${x.meta.icon} ${esc(x.meta.label.split('&')[0].trim())}</b><div style="font-size:11.5px;color:var(--slate2);margin-bottom:5px">${x.done}/${x.total} achieved</div><div class="mini-bar"><div style="width:${pPct}%"></div></div></div>`;
+  }).join('');
+  wkBanner.innerHTML = `<div class="wk-achieve">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+     <div>
+       <h3 style="font-size:17px;margin:0">🏆 Weekly Mastery Mission — Achieve Everything by Sunday</h3>
+       <p style="font-size:13px;color:var(--slate2);margin-top:4px">${wkA.remaining===0?'🎉 Incredible! Every planned weekly mastery activity is complete!':`<b>${wkA.done} of ${wkA.total}</b> curated mastery activities achieved (${wkA.pct}%). Just ~${Math.ceil(wkA.remaining/wkA.daysLeft)} short focused session${Math.ceil(wkA.remaining/wkA.daysLeft)>1?'s':''}/day completes your entire week calmly!`}</p>
+     </div>
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+       <button class="btn btn-primary btn-small" onclick="openScheduleModal()">🎯 Tune Priorities</button>
+       <button class="btn btn-outline btn-small" onclick="showView('daily')">☀️ Today’s Plan</button>
+     </div>
+   </div>
+   <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:${wkA.pct}%"></div></div>
+   <div class="wk-pillars">${pillarCards}</div>
+  </div>`;
+ }
  document.getElementById('weeklyCalendar').innerHTML=WEEK_DAYS.map((d,i)=>{
   const isToday=i===(new Date().getDay()+6)%7;
   const ids=state.weekPlan[i]||[];
   ids.forEach(id=>allPlannedIds.add(id));
   const dayActs=ids.map(id=>byId.get(id)).filter(Boolean);
-  return `<div class="cal-day ${isToday?'today':''}"><h4>${d} ${isToday?'• Today':''}</h4>
+  const arc = WEEK_ARC_THEMES[i]||{tag:'',focus:''}; return `<div class="cal-day ${isToday?'today':''}"><span class="day-arc-tag">${esc(arc.tag)}</span><h4>${d} ${isToday?'• Today':''}</h4><div style="font-size:11px;color:var(--slate2);margin-bottom:6px">${esc(arc.focus)}</div>
    ${dayActs.length?dayActs.map(a=>{const sid=esc(a.id);return `<div class="cal-item ${isDone(a.id)?'done':''}">
      <div style="font-size:10px;color:var(--slate2);margin-bottom:2px">${a.diy?'📦 Cardboard DIY':'🌱 Everyday Play'}</div>
      <b>${esc(a.title)}</b><br><span style="font-size:11px">${catIcon(a.cat)} ${esc(catName(a.cat))} • ${esc(a.dur)}</span>
@@ -6170,6 +7066,10 @@ function renderWeekly(){
   if(f2&&!f2.value) f2.value=ref.rep||'';
   if(f3&&!f3.value) f3.value=ref.notes||'';
  }
+ const recentTitles = [...new Set([...plannedActs.filter(a=>isDone(a.id)).map(a=>a.title), ...plannedActs.slice(0,5).map(a=>a.title)])].slice(0,5);
+ mountSugChips('sug-ref-fav','ref-fav', recentTitles.length?recentTitles:['Pouring practice','Outdoor discovery','Storytime']);
+ mountSugChips('sug-ref-rep','ref-rep', recentTitles.length?recentTitles:['Block building','Sorting game']);
+ mountSugChips('sug-ref-notes','ref-notes', SMART_SUGGESTIONS.weeklyNotes);
 }
 function scheduleToDay(id,dayIdx){
  ensureWeekPlan();
@@ -6355,39 +7255,19 @@ function showCategory(id){activeCatId=id;activeCatSub='all';renderCategories();d
 function setCatSub(f){activeCatSub=f; if(activeCatId) renderCategoryDetail(activeCatId)}
 function renderCategories(){
  const all=allActivities();
- const byId=new Map(all.map(a=>[a.id,a]));
- const lGrid=document.getElementById('laddersGrid');
- if(lGrid){
-  lGrid.innerHTML=SKILL_LADDERS.map(lad=>{
-   const steps=lad.ids.map(id=>byId.get(id)).filter(Boolean);
-   const doneN=steps.filter(a=>isDone(a.id)).length;
-   const nextStep=steps.find(a=>!isDone(a.id));
-   return `<div class="ladder-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <b style="font-size:15.5px">${lad.icon} ${esc(lad.name)}</b>
-      <span class="chip chip-sage">${doneN} / ${steps.length} explored</span>
-    </div>
-    <p style="font-size:12.5px;color:var(--slate2)">${esc(lad.pattern)}</p>
-    <div class="ladder-steps">${steps.map((a,i)=>{
-     const d=isDone(a.id);
-     const isNxt=nextStep && nextStep.id===a.id;
-     return `<button class="ladder-pill ${d?'done':(isNxt?'next':'')}" onclick="openActivity('${esc(a.id)}')" title="${esc(a.title)}">${d?'✓':(i+1)}. ${esc(a.title.slice(0,26))}${a.title.length>26?'…':''}</button>`;
-    }).join('')}</div>
-   </div>`;
-  }).join('');
- }
  document.getElementById('catGrid').innerHTML=CATEGORIES.map(c=>{
   const acts=all.filter(a=>a.cat===c.id);
   const doneN=acts.filter(a=>isDone(a.id)).length;
   const diyN=acts.filter(a=>a.diy).length;
-  return `<div class="card" style="cursor:pointer;${activeCatId===c.id?'border-color:var(--sage);box-shadow:0 0 0 2px #D6E6D3':''}" onclick="showCategory('${c.id}')">
+  const lads=getLaddersForCategory(c.id);
+  return `<div class="card cat-card-clean" tabindex="0" role="button" aria-label="${esc(c.name)} — ${acts.length} activities and ${lads.length} mastery paths" style="${activeCatId===c.id?'border-color:var(--sage);box-shadow:0 0 0 2px #D6E6D3':''}" onclick="showCategory('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCategory('${c.id}')}">
    <div class="cat-pictorial">${illusSVG(CAT_ILLUS[c.id]||'sort')}</div>
    <h3 style="font-size:16px;margin:4px 0">${c.icon} ${esc(c.name)}</h3>
    <p style="font-size:13px;color:var(--slate2)">${esc(c.topics.slice(0,3).join(', '))}…</p>
    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
      <span class="chip chip-sage">${acts.length} activities</span>
      <span class="chip">${doneN} explored</span>
-     ${diyN?`<span class="chip badge-diy">${diyN} Cardboard DIY</span>`:''}
+     ${lads.length?`<span class="chip chip-sage">🪜 ${lads.length} Mastery Path${lads.length>1?'s':''}</span>`:''}${diyN?`<span class="chip badge-diy">📦 ${diyN} DIY</span>`:''}
    </div>
   </div>`;
  }).join('');
@@ -6404,8 +7284,38 @@ function renderCategoryDetail(id){
  else if(activeCatSub==='montessori') acts=acts.filter(a=>isMontPath(a));
  else if(activeCatSub==='core') acts=acts.filter(a=>!a.diy && !isMontPath(a));
  const subs=[['all','All ('+totalInCat+')'],['0-12','0–12 mo'],['12-18','12–18 mo'],['18-24','18–24 mo'],['24-30','24–30 mo'],['30-36','30–36 mo'],['3-4','3–4 yrs'],['4-5','4–5 yrs'],['5-6','5–6 yrs'],['montessori','🌿 Montessori Paths'],['core','🌱 Everyday Play'],['diy','📦 Cardboard DIY'],['liked','❤️ Liked'],['done','✓ Done']];
+ const catLadders = getLaddersForCategory(id);
+ const byIdCat = _getFastActMap();
+ const catLaddersHtml = catLadders.length ? `
+  <div class="cat-ladders-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <b style="font-size:15px">🪜 Step-by-Step Mastery Paths in ${esc(c.name)} (${catLadders.length})</b>
+      <span style="font-size:12px;color:var(--slate2)">Beginner → Mastery (tap any step to start)</span>
+    </div>
+    <div class="grid2">${catLadders.map(lad=>{
+      const steps=(lad.ids||[]).map(x=>byIdCat.get(x)).filter(Boolean);
+      const doneL=steps.filter(a=>isDone(a.id)).length;
+      const nxt=steps.find(a=>!isDone(a.id));
+      return `<div class="ladder-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <b style="font-size:14.5px">${lad.icon} ${esc(lad.name)}</b>
+          <span class="chip chip-sage" style="font-size:11px">${doneL}/${steps.length}</span>
+        </div>
+        <p style="font-size:12px;color:var(--slate2);margin:4px 0 8px">${esc(lad.pattern)}</p>
+        <div class="ladder-steps">${steps.map((a,i)=>{
+          const d=isDone(a.id), isN=nxt && nxt.id===a.id;
+          return `<button class="ladder-pill ${d?'done':(isN?'next':'')}" onclick="openActivity('${esc(a.id)}')" title="${esc(a.title)}">${d?'✓':(i+1)}. ${esc(a.title.slice(0,24))}${a.title.length>24?'…':''}</button>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('')}</div>
+  </div>` : '';
  document.getElementById('catDetail').innerHTML=`
-  <div class="card"><h3 style="font-size:20px">${c.icon} ${esc(c.name)}</h3>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h3 style="font-size:20px;margin:0">${c.icon} ${esc(c.name)}</h3>
+      <button class="btn btn-outline btn-small" onclick="activeCatId=null;document.getElementById('catDetail').innerHTML='';renderCategories()">✕ Close Category</button>
+    </div>
+    ${catLaddersHtml}
   <div class="grid2" style="margin-top:12px"><div><b>Topics</b><ul style="margin-left:18px;font-size:14px">${c.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><b>Learning Objectives</b><ul style="margin-left:18px;font-size:14px">${c.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul><b style="display:block;margin-top:12px">Progression by Age</b><p style="font-size:13px;color:var(--slate2)">18–24: sensory &amp; supported exploration • 24–30: independent practice &amp; problem-solving • 30–36+: sequencing, predicting, leading play. Age guides, never limits.</p></div></div>
   <div class="sub-tabs">${subs.map(([k,lbl])=>`<button class="chip ${activeCatSub===k?'chip-sage':''}" onclick="setCatSub('${k}')">${lbl}</button>`).join('')}</div>
   <h4 style="margin:10px 0">Activities (${acts.length})</h4><div class="grid3">${acts.map(a=>activityCard(a)).join('')||'<p style="color:var(--slate2)">No activities match this filter yet.</p>'}</div></div>`;
@@ -6814,6 +7724,8 @@ function renderSaved(){
  document.getElementById('savedGrid').innerHTML=list.length?list.map(a=>activityCard(a)).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:32px"><h3>Nothing here yet</h3><p style="color:var(--slate2)">Tap ❤️ Like or 🔖 Save on any of our 300 progressive activities to collect your family’s favorites here.</p><button class="btn btn-primary" style="margin-top:12px" onclick="showView('explore')">Explore All 300 Activities →</button></div>`;
 }
 function renderJournal(){
+ mountSugChips('sug-j-title','j-title',SMART_SUGGESTIONS.journalTitle);
+ mountSugChips('sug-j-note','j-note',SMART_SUGGESTIONS.journalNote);
  setTimeout(()=>{ if(typeof LD_PhotoDB!=='undefined') LD_PhotoDB.hydrateImages(); }, 0);
  document.getElementById('journalList').innerHTML=state.journal.length?state.journal.map(j=>`
   <div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><div><b>${esc(j.title)}</b> <span class="chip" style="margin-left:6px">${esc(j.type)}</span><div style="font-size:12px;color:var(--slate2);margin-top:4px">${esc(j.date)}</div></div><button class="btn btn-outline btn-small" onclick="deleteJournal('${esc(j.id)}')">Delete</button></div>
@@ -6911,7 +7823,15 @@ function renderSettings(){
   <select id="s-pref" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0"><option value="balanced" ${state.pref==='balanced'?'selected':''}>Balanced</option><option value="montessori" ${state.pref==='montessori'?'selected':''}>Montessori-focused</option><option value="firstprinciples" ${state.pref==='firstprinciples'?'selected':''}>First-principles-focused</option></select>
   <label style="font-size:13px;font-weight:600">Interests (comma separated)</label><input id="s-interests" value="${esc((c.interests||[]).join(', '))}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0">
   <label style="font-size:13px;font-weight:600">Materials at home (comma separated)</label><textarea id="s-materials" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0">${esc((c.materials||[]).join(', '))}</textarea>
-  <button class="btn btn-primary btn-small" onclick="saveSettings()">Save Preferences</button>`;
+  <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <b style="font-size:13.5px">⏰ Daily Rhythm &amp; Mastery Priorities (Synced to Account)</b>
+      <button class="btn btn-outline btn-small" onclick="openScheduleModal()">Edit Schedule &amp; Goals →</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--slate2)">${hasCustomSchedule()?`Wake: <b>${getChildSchedule().wakeTime?fmtClock(parseHHMM(getChildSchedule().wakeTime,420)):'Flexible'}</b> · ${getChildSchedule().napMode==='none'?'Quiet Time':(getChildSchedule().napStart?'Nap: <b>'+fmtClock(parseHHMM(getChildSchedule().napStart,750))+' ('+getChildSchedule().napMins+'m)</b>':'Flexible Nap')} · Bed: <b>${getChildSchedule().bedTime?fmtClock(parseHHMM(getChildSchedule().bedTime,1170)):'Flexible'}</b>`:'🌿 <b>Natural Research Flow</b> (no clock times assumed — optional to add anytime)'}</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">${getFocusGoals().map(gid=>{const g=FOCUS_PILLARS.find(x=>x.id===gid);return g?`<span class="chip chip-sage" style="font-size:11px">${g.icon} ${esc(g.label.split('&')[0].trim())}</span>`:''}).join('')}</div>
+  </div>
+  <button class="btn btn-primary btn-small" style="margin-top:12px" onclick="saveSettings()">Save Preferences</button>`;
 }
 function saveSettings(){
  if(!state.child) state.child={name:'My Child',dob:'',lang:'English',extra:'',interests:[],materials:[],goals:'',abilities:''};

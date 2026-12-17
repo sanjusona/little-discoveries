@@ -1,5 +1,5 @@
 // Little Discoveries — Offline-First Service Worker ($0 PWA + Cloud Config Ready)
-const CACHE_NAME = 'little-discoveries-v17';
+const CACHE_NAME = 'little-discoveries-v22';
 const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {

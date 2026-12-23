@@ -575,13 +575,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <div class="grid2" style="margin-top:16px;align-items:start">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <h3 style="font-size:18px">☀️ Today’s Age-Matched Activities</h3>
-            <div style="display:flex;gap:6px;align-items:center">
+            <h3 style="font-size:18px">☀️ Today’s 4 Focused Activities</h3>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
               <span class="chip chip-mustard" id="todayThemeChip"></span>
-              <button class="btn btn-outline btn-small" onclick="showView('daily')" title="Open full curriculum calendar &amp; daily tracker">📅 Calendar &amp; Track</button>
+              <span class="chip chip-sage" id="todayPrepChip" title="Estimated total setup time for all 4 tasks">⏱️ Quick Prep</span>
+              <button class="btn btn-outline btn-small" onclick="makeDayFasterPrep(todayKey())" title="Swap any heavier-prep task to a later day and keep Today fast">⚡ Faster Prep</button>
+              <button class="btn btn-outline btn-small" onclick="openQuickAddIdeaModal(todayKey())" title="Optional: add your own activity idea to Today or another day">➕ Add Idea</button>
+              <button class="btn btn-outline btn-small" onclick="showView('daily')" title="Open full curriculum calendar &amp; daily tracker">📅 Calendar</button>
             </div>
           </div>
-          <p style="font-size:13px;color:var(--slate2);margin:6px 0 12px">5 calm, age-appropriate ideas for today. Never forced — repeat what they love.</p>
+          <p style="font-size:13px;color:var(--slate2);margin:6px 0 12px">Always <b>4 focused tasks/day</b> balanced for quick prep &amp; zero back-to-back repeats. Missing items or feels repetitive? Tap <b>“🧰 Don’t Have This? Move Day”</b> on any card.</p>
           <div id="todayList" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px">
@@ -1004,6 +1007,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </nav>
 
 <!-- ACTIVITY DETAIL MODAL -->
+<div class="modal-overlay" id="quickAddIdeaModal" style="z-index:1260" onclick="if(event.target===this)closeModal('quickAddIdeaModal')">
+  <div class="modal" style="max-width:520px;padding:24px">
+    <div id="quickAddIdeaContent"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="smartPlanModal" style="z-index:1250" onclick="if(event.target===this)closeModal('smartPlanModal')">
+  <div class="modal" style="max-width:600px">
+    <div id="smartPlanModalContent"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="activityModal"><div class="modal" id="activityModalContent"></div></div>
 <!-- GUIDE READER MODAL -->
 <div class="modal-overlay" id="guideModal">
@@ -1161,7 +1174,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
    <div style="flex:1">
     <div class="lvl-title">Level 1 — Exploring &amp; First Steps</div>
     <div class="lvl-desc" id="ciDesc1">Trying it out together with gentle modeling.</div>
-    <div style="font-size:11.5px;color:var(--sage-dark);font-weight:700;margin-top:4px">→ Next day: Moves gently to Level 2 of this same task</div>
+    <div style="font-size:11.5px;color:var(--sage-dark);font-weight:700;margin-top:4px">First exposure — you choose below whether to repeat later or keep tomorrow fresh</div>
    </div>
   </button>
   <button type="button" class="lvl-opt" data-lvl="2" onclick="selectCheckinLevel(2)">
@@ -1169,7 +1182,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
    <div style="flex:1">
     <div class="lvl-title">Level 2 — Growing Confidence</div>
     <div class="lvl-desc" id="ciDesc2">Doing more independently with light encouragement.</div>
-    <div style="font-size:11.5px;color:var(--sage-dark);font-weight:700;margin-top:4px">→ Next day: Focuses on Level 3 (mastery step) of this same task</div>
+    <div style="font-size:11.5px;color:var(--sage-dark);font-weight:700;margin-top:4px">Growing confidence — repeat only if &amp; when you want below</div>
    </div>
   </button>
   <button type="button" class="lvl-opt" data-lvl="3" onclick="selectCheckinLevel(3)">
@@ -1177,14 +1190,29 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
    <div style="flex:1">
     <div class="lvl-title">Level 3 — Mastered &amp; Independent!</div>
     <div class="lvl-desc" id="ciDesc3">Confident, calm, and fluent without needing prompting.</div>
-    <div style="font-size:11.5px;color:#8A5A00;font-weight:700;margin-top:4px">→ Next day: Celebrates mastery &amp; graduates to the next step in this category!</div>
+    <div style="font-size:11.5px;color:#8A5A00;font-weight:700;margin-top:4px">Mastered! Ready to celebrate &amp; explore fresh new activities</div>
    </div>
   </button>
  </div>
- <label id="ciStaySameWrap" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--slate2);background:#FAFBF9;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;cursor:pointer">
-  <input type="checkbox" id="ciStaySame">
-  <span>💛 Give one more gentle day on this <b>same level</b> tomorrow (no rush — follow my child’s pace)</span>
- </label>
+ <div id="ciRepeatChoiceBox" style="background:#F7FBF6;border:1.5px solid #CFE2CC;border-radius:12px;padding:10px 12px;margin:10px 0">
+  <div style="font-size:13px;font-weight:800;color:var(--slate);margin-bottom:6px">🔁 Do you want to repeat this activity?</div>
+  <div id="ciRepeatPills" style="display:flex;flex-direction:column;gap:6px">
+   <label style="display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid var(--line);cursor:pointer;font-size:12.5px">
+    <input type="radio" name="ciRepeatMode" value="none" checked onchange="onCheckinRepeatModeChange('none')">
+    <span><b>✨ No repeat — keep tomorrow fresh &amp; varied</b> <span style="color:var(--slate2)">(recommended, never boring!)</span></span>
+   </label>
+   <label style="display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid var(--line);cursor:pointer;font-size:12.5px">
+    <input type="radio" name="ciRepeatMode" value="later" onchange="onCheckinRepeatModeChange('later')">
+    <span><b>🗓️ Space it out — repeat on a later day</b> <span style="color:var(--slate2)">(great repetition without back-to-back fatigue)</span></span>
+   </label>
+   <div id="ciRepeatLaterDates" style="display:none;padding:4px 0 4px 24px;flex-wrap:wrap;gap:6px;align-items:center"></div>
+   <label style="display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;background:#fff;border:1px solid var(--line);cursor:pointer;font-size:12.5px">
+    <input type="radio" name="ciRepeatMode" value="tomorrow" onchange="onCheckinRepeatModeChange('tomorrow')">
+    <span><b>🔁 Repeat tomorrow</b> <span style="color:var(--slate2)">(only if your child loved it &amp; wants another round right away)</span></span>
+   </label>
+  </div>
+  <input type="checkbox" id="ciStaySame" style="display:none">
+ </div>
  <label style="display:block;font-size:12px;font-weight:700;color:var(--slate2);margin-bottom:4px">Quick observation for this day (optional — personalizes tomorrow)</label>
  <textarea id="ciNote" rows="2" placeholder="Tap a suggestion below or jot down a sweet moment..." style="width:100%;padding:9px 10px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px"></textarea>
  <div class="sug-wrap" id="ciSugs" style="margin-top:6px"></div>
@@ -6043,23 +6071,1109 @@ function quickSetModalLevel(id, lvl){
  toast(lvl===3 ? '⭐ Marked Level 3 (Independent Mastery)!' : (lvl===2 ? '🔄 Saved Level 2 (Building Confidence)!' : '🌱 Saved Level 1 (First Try) — tap Repeat Tomorrow if you want another calm round!'));
 }
 
-function scheduleRepeatTomorrow(id){
- const tom = shiftDateKey(todayKey(), 1);
- const tomData = getActivitiesForDate(tom);
- const ids = Array.isArray(state.todayPlan?.[tom]) ? [...state.todayPlan[tom]] : (tomData.acts || []).map(x => x.id);
- if(!ids.includes(id)){
-  if(ids.length >= getDailyMaxTasks()) ids.pop();
-  ids.unshift(id);
-  state.todayPlan[tom] = ids;
-  state.planMeta = state.planMeta || {};
-  state.planMeta[tom] = state.planMeta[tom] || {};
-  const curL = Math.max(1, getTaskLevel(id) || 1);
-  state.planMeta[tom][id] = { reason: curL >= 2 ? 'continue_l2' : 'continue_l1', targetLevel: Math.min(3, curL + 1), label: '🔁 Intentional Repeat for Mastery' };
-  save();
-  if(typeof renderDashboard==='function') renderDashboard();
-  if(typeof renderDaily==='function') renderDaily();
+// ============ v32 CONNECTED PROGRESSIVE 4-SKILL WEEKLY MASTERY ENGINE ============
+// Unifies the multi-week Skill Ladder & L1->L2->L3 progression flowchart WITH weekly 4-skill focus + daily supporting activities!
+const WEEKLY_FOCUS_ROTATION = [
+ { key:'practical',   icon:'🏡', name:'Practical Life & Independence',  cats:['practical','social'] },
+ { key:'math',        icon:'🔢', name:'Early Maths & Sorting',          cats:['math','logic'] },
+ { key:'language',    icon:'🗣️', name:'Language, Listening & Stories',  cats:['language'] },
+ { key:'science',     icon:'🔬', name:'Science & Cause-Effect',         cats:['science','nature'] },
+ { key:'engineering', icon:'📦', name:'Building & Spatial Focus',       cats:['engineering','diy'] },
+ { key:'creativity',  icon:'🎨', name:'Creative Expression & Control',  cats:['creativity'] }
+];
+
+const WEEK_DAY_MASTERY_ROLES = [
+ { role:'core_intro',    short:'Day 1 · Core Skill Intro (L1)',    desc:'Introduce this week’s 4 connected ladder goals gently at Level 1' },
+ { role:'support',       short:'Day 2 · Supporting Focus (L1→L2)', desc:'Fresh supporting activities building focus & control for this week’s 4 goals' },
+ { role:'support',       short:'Day 3 · Supporting Focus (L1→L2)', desc:'New playful angle strengthening the exact sub-skills behind this week’s 4 goals' },
+ { role:'support',       short:'Day 4 · Focus & L2 Confidence',    desc:'Mid-week supporting boosters deepening attention span toward Level 2' },
+ { role:'support',       short:'Day 5 · Real-Life Transfer (L2)',  desc:'Everyday home supporting tasks applying this week’s 4 connected skills' },
+ { role:'support',       short:'Day 6 · Mastery Stretch (L2→L3)',  desc:'Confidence builders preparing for Sunday’s independent mastery check' },
+ { role:'core_showcase', short:'Day 7 · Mastery Check (L3 Goal)',  desc:'Check independent mastery across all 4 core skills — mastered skills unlock next week’s next-level step!' }
+];
+
+function getWeekMondayKey(dateKey){
+ const dt = parseDateKey(dateKey || todayKey());
+ const dowMon0 = (dt.getDay() + 6) % 7;
+ const mon = new Date(dt.getTime() - dowMon0 * 86400000);
+ return dateToKey(mon);
+}
+
+function getDayIndexInWeekMon0(dateKey){
+ const dt = parseDateKey(dateKey || todayKey());
+ return (dt.getDay() + 6) % 7;
+}
+
+function getWeekIndexNumber(mondayKey){
+ const dt = parseDateKey(mondayKey || getWeekMondayKey(todayKey()));
+ return Math.floor(dt.getTime() / (7 * 86400000));
+}
+
+function extractSkillKeywords(a){
+ if(!a) return new Set();
+ const txt = ((a.title||'') + ' ' + (a.skills||[]).join(' ') + ' ' + (a.obj||'')).toLowerCase();
+ const words = txt.match(/[a-z]{4,}/g) || [];
+ const stop = new Set(['with','from','that','this','your','child','using','into','play','activity','home','kids','build','focus','daily','gentle','simple','easy']);
+ return new Set(words.filter(w => !stop.has(w)));
+}
+
+function getConnectedNextStepForSkill(actId, age, excludeSet){
+ const byId = _getFastActMap();
+ const used = new Set(excludeSet || []);
+ if(actId) used.add(actId);
+ // 1. Strict Skill Ladder next step first (true connected progression!)
+ const lc = typeof getLadderContext === 'function' ? getLadderContext(actId) : null;
+ if(lc && lc.ladderId){
+  const lad = SKILL_LADDERS.find(l => l.id === lc.ladderId);
+  const arr = lad && (Array.isArray(lad.ids) ? lad.ids : lad.steps);
+  if(arr){
+   const idx = arr.indexOf(actId);
+   for(let i = idx + 1; i < arr.length; i++){
+    const cand = byId.get(arr[i]);
+    if(cand && !used.has(cand.id) && isStrictAgeMatch(cand, age)) return { act: cand, via: 'ladder', ladderName: lad.name || lc.ladderName, stepNum: i + 1, stepTotal: arr.length };
+   }
+  }
  }
- toast('🔁 Scheduled to repeat tomorrow — it will appear in Tomorrow’s Plan & Night-Before Prep!');
+ // 2. Connected next step in the EXACT SAME category / pillar via findNextConnectedActivity
+ const nextA = typeof findNextConnectedActivity === 'function' ? findNextConnectedActivity(actId, age, used, byId) : null;
+ if(nextA) return { act: nextA, via: 'category', ladderName: catName(nextA.cat), stepNum: null, stepTotal: null };
+ return null;
+}
+
+function invalidateFutureConnectedWeeks(afterMondayKey){
+ if(!state.weeklyMasteryPlans) return;
+ const age = getAgeGroup();
+ Object.keys(state.weeklyMasteryPlans).forEach(k => {
+  if(!k.startsWith(age + '|')) return;
+  const wkMon = k.split('|')[1];
+  if(wkMon > afterMondayKey){
+   delete state.weeklyMasteryPlans[k];
+   // Also refresh unlogged future dates in that week so Next Week shows the newly unlocked next-level step!
+   const dtMon = parseDateKey(wkMon);
+   for(let i = 0; i < 7; i++){
+    const dk = dateToKey(new Date(dtMon.getTime() + i * 86400000));
+    const hasLogs = state.dailyLogs?.[dk] && Object.keys(state.dailyLogs[dk]).length > 0;
+    const isCustomPinned = state.planMeta?.[dk] && Object.values(state.planMeta[dk]).some(m => m && (String(m.label||'').includes('Moved') || String(m.label||'').includes('Own Idea') || String(m.label||'').includes('Repeat')));
+    if(!hasLogs && !isCustomPinned && dk > todayKey()){
+     delete state.todayPlan[dk];
+     if(state.planMeta) delete state.planMeta[dk];
+    }
+   }
+  }
+ });
+}
+
+function ensureWeeklyMasteryBlueprint(mondayKey, forceNew=false){
+ state.weeklyMasteryPlans = state.weeklyMasteryPlans || {};
+ state.weeklyGraduatedSkills = state.weeklyGraduatedSkills || {};
+ const age = getAgeGroup();
+ const monDk = getWeekMondayKey(mondayKey || todayKey());
+ const curMonDk = getWeekMondayKey(todayKey());
+ const planKey = age + '|' + monDk;
+ const existing = state.weeklyMasteryPlans[planKey];
+ const byId = _getFastActMap();
+
+ if(!forceNew && existing && existing.v === 32 && Array.isArray(existing.skills) && existing.skills.length === 4){
+  const valid = existing.skills.every(sk => byId.get(sk.coreId));
+  if(valid) return existing;
+ }
+
+ // If building a future week (> current week), CONNECT DIRECTLY to the previous week's 4 skills!
+ const prevMonDk = shiftDateKey(monDk, -7);
+ const prevBp = (monDk > curMonDk && !forceNew)
+  ? ensureWeeklyMasteryBlueprint(prevMonDk, false)
+  : (state.weeklyMasteryPlans[age + '|' + prevMonDk] || null);
+
+ const wkNum = getWeekIndexNumber(monDk);
+ const salt = forceNew ? ((existing?.salt || 0) + 1) : 0;
+ const domSpec = WEEKLY_FOCUS_ROTATION[Math.abs(wkNum + salt) % WEEKLY_FOCUS_ROTATION.length];
+ const stats = getRecentActivityStats(monDk, 45);
+ const skipSet = new Set([...(state.skippedIds || []), ...(state.noRepeatIds || [])]);
+
+ // Avoid reusing Tue–Sat supporting activities from the immediately prior week so supporting days stay fresh!
+ const prevSupUsed = new Set();
+ if(prevBp && Array.isArray(prevBp.skills)){
+  prevBp.skills.forEach(sk => (sk.supportingIds || []).forEach(id => prevSupUsed.add(id)));
+ }
+ if(forceNew && existing?.skills){
+  existing.skills.forEach(sk => { if(sk.coreId) prevSupUsed.add(sk.coreId); });
+ }
+
+ const exactAll = allActivities().filter(a => isStrictAgeMatch(a, age) && !skipSet.has(a.id));
+ const pillarDefs = [
+  { num:1, key:'sensory',   icon:'🌈', label:'Sensory & Tactile Mastery',     pool: exactAll.filter(isSensoryActivity) },
+  { num:2, key:'handeye',   icon:'🎯', label:'Hand-Eye & Precision Mastery',  pool: exactAll.filter(isHandEyeActivity) },
+  { num:3, key:'movement',  icon:'💃', label:'Balance, Rhythm & Self-Control',pool: exactAll.filter(isDanceMovementActivity) },
+  { num:4, key:domSpec.key, icon:domSpec.icon, label:domSpec.name,            pool: exactAll.filter(a => domSpec.cats.includes(a.cat) || (domSpec.key==='engineering' && a.diy)) }
+ ];
+
+ const chosenWeekIds = new Set();
+ const dayHeavyCount = [0, 0, 0, 0, 0, 0];
+
+ function pickBestFromPool(pool, opts={}){
+  const list = (pool && pool.length ? pool : exactAll);
+  const pass1 = list.filter(a => !chosenWeekIds.has(a.id) && !prevSupUsed.has(a.id) && !stats.usedEver.has(a.id));
+  const pass2 = pass1.length ? pass1 : list.filter(a => !chosenWeekIds.has(a.id) && !prevSupUsed.has(a.id));
+  const finalPool = pass2.length ? pass2 : list.filter(a => !chosenWeekIds.has(a.id));
+  if(!finalPool.length) return null;
+
+  let best = null, bestScore = -1e9;
+  const kw = opts.anchorKw || null;
+  const dayIdx = typeof opts.dayIdx === 'number' ? opts.dayIdx : -1;
+  const heavyAlready = dayIdx >= 0 ? (dayHeavyCount[dayIdx] || 0) : 0;
+
+  for(let i = 0; i < finalPool.length; i++){
+   const a = finalPool[i];
+   let s = scoreActivityForChild(a, stats, null);
+   const pMin = estimateActivityPrepMinutes(a);
+   // Enforce Fast-Prep Budget per day: max 1 task/day with >=5 min prep!
+   if(heavyAlready >= 1){
+    if(pMin <= 2) s += 30;
+    else if(pMin >= 5) s -= 48;
+   } else {
+    if(pMin <= 2) s += 12;
+    else if(pMin >= 10) s -= 26;
+   }
+   // For Core Skill anchors, strongly prefer activities on a real SKILL_LADDERS progression track (early step!)
+   if(opts.preferLadder){
+    const lc = typeof getLadderContext === 'function' ? getLadderContext(a.id) : null;
+    if(lc && lc.total >= 2 && lc.step < lc.total){
+     s += 48 - (lc.step * 4);
+    }
+   }
+   // For Supporting tasks, reward shared ladder / category / keywords so they truly strengthen the Core Goal!
+   if(opts.anchorLadderId){
+    const lc = typeof getLadderContext === 'function' ? getLadderContext(a.id) : null;
+    if(lc && lc.ladderId === opts.anchorLadderId) s += 24;
+   }
+   if(kw && kw.size){
+    const akw = extractSkillKeywords(a);
+    let overlap = 0;
+    akw.forEach(w => { if(kw.has(w)) overlap++; });
+    s += Math.min(28, overlap * 9);
+   }
+   if(opts.anchorCat && a.cat === opts.anchorCat) s += 14;
+   const idNum = parseInt(String(a.id).replace(/\D/g,''), 10) || i;
+   s += (((idNum * 19 + wkNum * 37 + salt * 53 + (dayIdx+1)*11) % 13) - 6);
+   if(s > bestScore){ bestScore = s; best = a; }
+  }
+  return best;
+ }
+
+ const skills = pillarDefs.map((def, slotIdx) => {
+  let coreAct = null;
+  let connectionType = 'foundation';
+  let connectedFromId = '';
+  let connectedFromTitle = '';
+  let targetLevel = 1;
+  let effectiveLabel = def.label;
+  let effectiveIcon = def.icon;
+  let effectivePool = def.pool;
+
+  // CONNECTED MULTI-WEEK FLOWCHART: Derive this slot directly from the previous week's matching slot!
+  const prevSk = (prevBp && Array.isArray(prevBp.skills)) ? prevBp.skills[slotIdx] : null;
+  if(prevSk && prevSk.coreId && byId.get(prevSk.coreId)){
+   const prevCoreId = prevSk.coreId;
+   const prevCoreAct = byId.get(prevCoreId);
+   const prevLvl = getTaskLevel(prevCoreId); // 0=not yet logged, 1=L1, 2=L2, 3=L3 mastered
+   const manuallyGraduated = Boolean(state.weeklyGraduatedSkills[prevMonDk + '|' + slotIdx]);
+   effectiveLabel = prevSk.label || def.label;
+   effectiveIcon = prevSk.icon || def.icon;
+
+   // Case 1: Mastered (L3) OR explicitly graduated -> GRADUATE to Next Connected Ladder Step!
+   // Case 2: Actively in progress (L1 or L2) -> STAY CONNECTED on this skill at next level (L2/L3) with fresh supporting focus tasks!
+   // Case 3: Future preview (L0, week not finished yet) -> Show the Connected Next-Level Step that unlocks upon L3 mastery!
+   if(prevLvl >= 3 || manuallyGraduated || prevLvl === 0){
+    const nextConn = getConnectedNextStepForSkill(prevCoreId, age, chosenWeekIds);
+    if(nextConn && nextConn.act){
+     coreAct = nextConn.act;
+     connectionType = (prevLvl >= 3 || manuallyGraduated) ? 'graduated' : 'next_preview';
+     connectedFromId = prevCoreId;
+     connectedFromTitle = prevCoreAct.title;
+     targetLevel = 1;
+     // Align supporting pool with this connected skill's category/pillar
+     const catPool = exactAll.filter(a => a.cat === coreAct.cat);
+     if(catPool.length >= 6) effectivePool = catPool;
+    }
+   } else {
+    // Actively building (L1 or L2) -> Keep mastering this connected skill with fresh supporting tasks at next level!
+    coreAct = prevCoreAct;
+    connectionType = 'continuing';
+    connectedFromId = prevCoreId;
+    connectedFromTitle = prevCoreAct.title;
+    targetLevel = Math.min(3, prevLvl + 1);
+    const catPool = exactAll.filter(a => a.cat === coreAct.cat);
+    if(catPool.length >= 6) effectivePool = catPool;
+   }
+  }
+
+  // Fallback / Week 1 Foundation: pick best unmastered Ladder-connected Core Skill for this pillar
+  if(!coreAct){
+   coreAct = pickBestFromPool(effectivePool, { dayIdx: 0, preferLadder: true }) || pickBestFromPool(exactAll, { dayIdx: 0, preferLadder: true });
+  }
+
+  if(coreAct){
+   chosenWeekIds.add(coreAct.id);
+   if(estimateActivityPrepMinutes(coreAct) >= 5) dayHeavyCount[0]++;
+  }
+  const anchorKw = extractSkillKeywords(coreAct);
+  const anchorLc = coreAct && typeof getLadderContext === 'function' ? getLadderContext(coreAct.id) : null;
+  const coreProfile = coreAct ? getActivitySkillProfile(coreAct) : { skillDeveloping: effectiveLabel };
+
+  // Pick 5 Unique Supporting Focus Activities (Tue..Sat) specifically aligned to strengthen THIS Core Skill!
+  const supportingIds = [];
+  for(let supIdx = 0; supIdx < 5; supIdx++){
+   const daySlot = supIdx + 1;
+   const supAct = pickBestFromPool(effectivePool, { anchorKw, anchorCat: coreAct?.cat, anchorLadderId: anchorLc?.ladderId, dayIdx: daySlot })
+               || pickBestFromPool(exactAll, { anchorKw, anchorCat: coreAct?.cat, dayIdx: daySlot });
+   if(supAct){
+    supportingIds.push(supAct.id);
+    chosenWeekIds.add(supAct.id);
+    if(estimateActivityPrepMinutes(supAct) >= 5) dayHeavyCount[daySlot]++;
+   }
+  }
+
+  // Compute the exact "Up Next When Mastered (L3)" preview for the visual flowchart!
+  const upNext = coreAct ? getConnectedNextStepForSkill(coreAct.id, age, new Set([coreAct.id])) : null;
+
+  return {
+   num: def.num,
+   slotIdx,
+   key: def.key,
+   icon: effectiveIcon,
+   label: effectiveLabel,
+   skillGoal: coreProfile.skillDeveloping || effectiveLabel,
+   coreId: coreAct ? coreAct.id : '',
+   coreTitle: coreAct ? coreAct.title : effectiveLabel,
+   ladderName: anchorLc?.ladderName || '',
+   ladderStep: anchorLc?.step || null,
+   ladderTotal: anchorLc?.total || null,
+   connectionType,
+   connectedFromId,
+   connectedFromTitle,
+   targetLevel,
+   nextWhenMasteredId: upNext?.act?.id || '',
+   nextWhenMasteredTitle: upNext?.act?.title || '',
+   supportingIds
+  };
+ });
+
+ const blueprint = { v: 32, mondayKey: monDk, age, salt, createdTs: Date.now(), skills };
+ state.weeklyMasteryPlans[planKey] = blueprint;
+ return blueprint;
+}
+
+function advanceWeeklySkillToNextStep(mondayKey, slotIdx){
+ const monDk = getWeekMondayKey(mondayKey || todayKey());
+ const bp = ensureWeeklyMasteryBlueprint(monDk, false);
+ const sk = bp?.skills?.[slotIdx];
+ if(!sk) return;
+ capturePlanUndoSnapshot('Advanced Skill #' + (slotIdx+1) + ' to next connected level');
+ state.weeklyGraduatedSkills = state.weeklyGraduatedSkills || {};
+ state.weeklyGraduatedSkills[monDk + '|' + slotIdx] = true;
+ // Mark current core task as L3 mastered so the whole curriculum & ladders stay 100% consistent!
+ if(sk.coreId){
+  state.taskLevels = state.taskLevels || {};
+  state.taskLevels[sk.coreId] = { level: 3, staySame: false, lastDate: todayKey(), historyCount: (state.taskLevels[sk.coreId]?.historyCount||0) + 1 };
+  state.mastery = state.mastery || {};
+  state.mastery[sk.coreId] = 'mastered';
+ }
+ invalidateFutureConnectedWeeks(monDk);
+ syncWeekPlanFromDates();
+ save();
+ refreshAllPlanViews();
+ showPlanUndoBar(`🚀 Skill #${slotIdx+1} graduated! Next week unlocks “${sk.nextWhenMasteredTitle || 'the next ladder step'}” automatically!`);
+}
+
+function getWeeklyMasteryDayPlan(targetDateKey){
+ const dk = targetDateKey || todayKey();
+ const monDk = getWeekMondayKey(dk);
+ const dowMon0 = getDayIndexInWeekMon0(dk);
+ const bp = ensureWeeklyMasteryBlueprint(monDk, false);
+ const roleInfo = WEEK_DAY_MASTERY_ROLES[dowMon0] || WEEK_DAY_MASTERY_ROLES[1];
+ const byId = _getFastActMap();
+
+ const ids = [];
+ const meta = {};
+ bp.skills.forEach((sk) => {
+  let actId = '';
+  let badge = '';
+  let role = roleInfo.role;
+  if(dowMon0 === 0){
+   actId = sk.coreId;
+   badge = `🏆 Weekly Skill #${sk.num} Core Goal · L${sk.targetLevel || 1} Intro`;
+  } else if(dowMon0 === 6){
+   actId = sk.coreId;
+   badge = `🏆 Weekly Skill #${sk.num} · Sunday L3 Mastery Check`;
+  } else {
+   actId = sk.supportingIds[dowMon0 - 1] || sk.coreId;
+   badge = `🧩 Supports Skill #${sk.num}: ${sk.coreTitle}`;
+  }
+  if(actId && byId.get(actId) && !ids.includes(actId)){
+   ids.push(actId);
+   meta[actId] = {
+    reason: sk.key==='sensory'?'daily_sensory':(sk.key==='handeye'?'handeye_focus':(sk.key==='movement'?'dance_focus':'daily_domain_focus')),
+    label: badge,
+    masterySkillNum: sk.num,
+    masterySkillName: sk.label,
+    masteryCoreTitle: sk.coreTitle,
+    masteryCoreId: sk.coreId,
+    masteryRole: role,
+    targetLevel: dowMon0 === 6 ? 3 : Math.min(3, Math.max(sk.targetLevel || 1, dowMon0 >= 3 ? 2 : 1))
+   };
+  }
+ });
+ return { ids: ids.slice(0, getDailyMaxTasks()), meta, blueprint: bp, roleInfo };
+}
+
+function regenerateWeekMasterySkills(mondayKey){
+ const monDk = getWeekMondayKey(mondayKey || todayKey());
+ capturePlanUndoSnapshot('Refreshed 4 weekly mastery skills');
+ ensureWeeklyMasteryBlueprint(monDk, true);
+ invalidateFutureConnectedWeeks(monDk);
+ const dtMon = parseDateKey(monDk);
+ for(let i = 0; i < 7; i++){
+  const dk = dateToKey(new Date(dtMon.getTime() + i * 86400000));
+  const hasLogs = state.dailyLogs?.[dk] && Object.keys(state.dailyLogs[dk]).length > 0;
+  if(!hasLogs){
+   delete state.todayPlan[dk];
+   if(state.planMeta) delete state.planMeta[dk];
+  }
+ }
+ syncWeekPlanFromDates();
+ save();
+ refreshAllPlanViews();
+ showPlanUndoBar('🏆 Refreshed 4 connected skills for the week of ' + formatShortDate(monDk) + ' — future weeks automatically re-linked!');
+}
+
+function renderWeeklyMasteryMissionHtml(forDateKey, compact=false){
+ const dk = forDateKey || todayKey();
+ const monDk = getWeekMondayKey(dk);
+ const bp = ensureWeeklyMasteryBlueprint(monDk, false);
+ const byId = _getFastActMap();
+ const dtMon = parseDateKey(monDk);
+ const weekDates = Array.from({length:7}, (_,i) => dateToKey(new Date(dtMon.getTime() + i*86400000)));
+ const cName = state.child?.name || 'your child';
+ const dowMon0 = getDayIndexInWeekMon0(dk);
+ const roleToday = WEEK_DAY_MASTERY_ROLES[dowMon0] || WEEK_DAY_MASTERY_ROLES[1];
+
+ const cards = bp.skills.map((sk, idx) => {
+  const coreAct = byId.get(sk.coreId);
+  const curLvl = getTaskLevel(sk.coreId);
+  const allSkillIds = new Set([sk.coreId, ...(sk.supportingIds||[])].filter(Boolean));
+  let doneCount = 0;
+  weekDates.forEach(wdk => {
+   const logs = state.dailyLogs?.[wdk] || {};
+   Object.keys(logs).forEach(lid => { if(allSkillIds.has(lid)) doneCount++; });
+  });
+  const pct = Math.min(100, Math.round((Math.max(doneCount, curLvl >= 3 ? 5 : 0) / 5) * 100));
+  const lvlBadge = curLvl >= 3 ? '🏆 L3 Mastered' : (curLvl === 2 ? '🌿 L2 Building' : (curLvl === 1 ? '🌱 L1 Started' : '✨ L1 Ready'));
+  const supTitles = (sk.supportingIds||[]).slice(0,3).map(id => byId.get(id)?.title).filter(Boolean);
+
+  let connBanner = '';
+  if(sk.connectionType === 'graduated' && sk.connectedFromTitle){
+   connBanner = `<div style="font-size:11px;color:#2E6036;background:#EAF6EA;padding:3px 7px;border-radius:7px;font-weight:700">🚀 Graduated from “${esc(sk.connectedFromTitle.slice(0,36))}${sk.connectedFromTitle.length>36?'…':''}”</div>`;
+  } else if(sk.connectionType === 'continuing'){
+   connBanner = `<div style="font-size:11px;color:#7A5311;background:#FFF7E1;padding:3px 7px;border-radius:7px;font-weight:700">🔗 Continuing at Level ${sk.targetLevel} · Fresh supporting tasks to master this step</div>`;
+  } else if(sk.connectionType === 'next_preview' && sk.connectedFromTitle){
+   connBanner = `<div style="font-size:11px;color:#1E4D7B;background:#EEF6FF;padding:3px 7px;border-radius:7px;font-weight:700">🔗 Connected Next Step (unlocks after L3 on “${esc(sk.connectedFromTitle.slice(0,32))}${sk.connectedFromTitle.length>32?'…':''}”)</div>`;
+  }
+
+  return `<div style="background:#FFFFFF;border:1.5px solid #D9E7D6;border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+      <span style="font-size:11px;font-weight:800;color:var(--sage-dark);text-transform:uppercase;letter-spacing:.03em">${sk.icon} Skill #${sk.num}${sk.ladderStep&&sk.ladderTotal?` · Step ${sk.ladderStep}/${sk.ladderTotal}`:''}</span>
+      <span class="chip chip-sage" style="font-size:10.5px;padding:2px 7px">${lvlBadge}</span>
+    </div>
+    ${connBanner}
+    <div style="font-size:13.5px;font-weight:800;color:var(--slate);cursor:pointer" onclick="openActivity('${esc(sk.coreId)}')">🎯 ${esc(coreAct ? coreAct.title : sk.coreTitle)}</div>
+    <div style="font-size:11.5px;color:var(--slate2);line-height:1.4">
+      <b>Supporting focus tasks (Tue–Sat):</b> ${esc(supTitles.join(' · '))}${sk.supportingIds.length>3?' +'+(sk.supportingIds.length-3)+' more':''}
+    </div>
+    ${sk.nextWhenMasteredTitle ? `<div style="font-size:11px;color:#4E3580;background:#F8F5FE;padding:4px 7px;border-radius:7px"><b>➡️ Next Level When Mastered (L3):</b> ${esc(sk.nextWhenMasteredTitle)}</div>` : ''}
+    <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+      <div class="mini-bar" style="flex:1"><div style="width:${pct}%"></div></div>
+      <span style="font-size:11px;font-weight:700;color:var(--sage-dark)">${doneCount}/5 focus</span>
+      ${curLvl < 3 ? `<button type="button" class="btn btn-outline btn-small" style="padding:2px 7px;font-size:10.5px" title="Mark mastered & unlock next ladder step for Next Week" onclick="advanceWeeklySkillToNextStep('${esc(monDk)}', ${idx})">🚀 Mastered →</button>` : ''}
+    </div>
+  </div>`;
+ }).join('');
+
+ return `<div id="weeklyMasteryMissionCard" style="background:linear-gradient(135deg,#F4FAF3,#FFFBF2);border:1.5px solid #CFE2CC;border-radius:16px;padding:14px 16px;margin-bottom:14px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+    <div>
+      <h3 style="font-size:16.5px;margin:0;color:var(--slate)">🔗 Connected Weekly 4-Skill Mastery Path — ${esc(cName)} (${esc(formatShortDate(weekDates[0]))} – ${esc(formatShortDate(weekDates[6]))})</h3>
+      <p style="font-size:12.5px;color:var(--slate2);margin:3px 0 0">Follows your <b>L1 → L2 → L3 Connected Skill Flowchart</b>: each week builds strength in <b>4 ladder goals</b> with daily supporting focus tasks. When a skill reaches <b>L3 Mastery</b>, Next Week automatically unlocks the <b>next level step</b>; otherwise Next Week continues strengthening that skill with fresh supporting tasks! Today: <b>${esc(roleToday.short)}</b>.</p>
+    </div>
+    <button type="button" class="btn btn-outline btn-small" style="background:#fff" onclick="regenerateWeekMasterySkills('${esc(monDk)}')">🔄 Pick Different 4 Skills</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${compact?'235px':'255px'},1fr));gap:9px">${cards}</div>
+ </div>`;
+}
+
+var selectedWeekOffset = 0;
+
+function getWeekDateKeys(weekOffset=0){
+ // Map Monday (0) .. Sunday (6) of (current week + weekOffset) to exact YYYY-MM-DD keys
+ const now = parseDateKey(todayKey());
+ const dowMon0 = (now.getDay() + 6) % 7; // Mon=0..Sun=6
+ const monDt = new Date(now.getTime() + ((weekOffset * 7) - dowMon0) * 86400000);
+ return Array.from({length: 7}, (_, i) => {
+  const dt = new Date(monDt.getTime() + i * 86400000);
+  return dateToKey(dt);
+ });
+}
+
+function getCurrentWeekDateKeys(){
+ return getWeekDateKeys(0);
+}
+
+function shiftWeeklyView(delta){
+ if(delta === 0) selectedWeekOffset = 0;
+ else selectedWeekOffset = Math.max(-2, Math.min(6, (selectedWeekOffset||0) + delta));
+ renderWeekly();
+}
+
+function syncWeekPlanFromDates(){
+ const keys = getCurrentWeekDateKeys();
+ state.weekPlan = state.weekPlan || {};
+ keys.forEach((dk, i) => {
+  const dayObj = getActivitiesForDate(dk);
+  state.weekPlan[i] = (dayObj.acts || []).map(a => a.id);
+ });
+ state.weekPlanVersion = 28;
+}
+
+function estimateActivityPrepMinutes(a){
+ if(!a) return 2;
+ if(typeof a.prepMin === 'number' && a.prepMin >= 0) return a.prepMin;
+ const text = ((a.title||'') + ' ' + (a.matHouse||[]).join(' ') + ' ' + (a.steps||[]).join(' ')).toLowerCase();
+ if(/\b(freeze|overnight|ice cube|gelatin|jello|soak|bake|cook|boil|dye pasta|dyed rice|homemade playdough|slime|papier mache|paint dry)\b/.test(text)) return 10;
+ if(/\b(cardboard|cut out|scissors|tape.*wall|sensory bin|water tray|paint|tempera|glue|foam|shaving|messy|mud|bubbles|balloon)\b/.test(text) || a.diy || (!a.messFree && a.sensory)) return 5;
+ if((a.matHouse||[]).length >= 5) return 5;
+ if((a.matHouse||[]).length <= 2 || a.cost === 'zero' || a.messFree) return 1;
+ return 2;
+}
+
+function getDayPrepSummary(acts){
+ const list = acts || [];
+ const totalMin = list.reduce((sum, a) => sum + estimateActivityPrepMinutes(a), 0);
+ const quickCount = list.filter(a => estimateActivityPrepMinutes(a) <= 2).length;
+ const heavy = [...list].sort((x,y) => estimateActivityPrepMinutes(y) - estimateActivityPrepMinutes(x))[0] || null;
+ return { totalMin, quickCount, heavy };
+}
+
+function makeDayFasterPrep(dateKey){
+ const dk = dateKey || todayKey();
+ const dayData = getActivitiesForDate(dk);
+ const acts = dayData.acts || [];
+ if(!acts.length) return;
+ // Pick the highest-prep activity on this day
+ const sorted = [...acts].sort((x,y) => estimateActivityPrepMinutes(y) - estimateActivityPrepMinutes(x));
+ const heaviest = sorted[0];
+ const hMin = estimateActivityPrepMinutes(heaviest);
+ if(hMin <= 2){
+  toast('⚡ This day is already super fast (~' + getDayPrepSummary(acts).totalMin + ' min total prep)!');
+  return;
+ }
+ capturePlanUndoSnapshot('Made ' + formatShortDate(dk) + ' faster prep');
+ const quickRep = findSmartReplacementActivity(heaviest, dk, { readyAtHome: true, fastPrepOnly: true, excludeIds: [heaviest.id] });
+ if(!quickRep){
+  toast('All quick-prep matches are already in use today!');
+  return;
+ }
+ // Move the heavier-prep task cleanly to the upcoming weekend (or +3 days) and keep Today strictly 4 tasks!
+ const base = parseDateKey(dk);
+ const dow = base.getDay();
+ const satOff = (dow === 6 || dow === 0) ? 7 : (6 - dow);
+ const laterDk = shiftDateKey(dk, Math.max(2, satOff));
+
+ const ids = Array.isArray(state.todayPlan?.[dk]) ? [...state.todayPlan[dk]] : acts.map(a=>a.id);
+ const idx = ids.indexOf(heaviest.id);
+ if(idx >= 0) ids[idx] = quickRep.id;
+ state.todayPlan[dk] = ids.slice(0, getDailyMaxTasks());
+ state.planMeta = state.planMeta || {};
+ state.planMeta[dk] = state.planMeta[dk] || {};
+ state.planMeta[dk][quickRep.id] = { reason: isSensoryActivity(quickRep)?'daily_sensory':(isHandEyeActivity(quickRep)?'handeye_focus':(isDanceMovementActivity(quickRep)?'dance_focus':'daily_domain_focus')), label: '⚡ Quick 1–2 Min Prep Swap', targetLevel: 1 };
+
+ const shifted = cascadePlaceActivityOnDate(heaviest.id, laterDk, '⚡ Moved from ' + formatShortDate(dk) + ' for faster weekday prep');
+ refreshAllPlanViews();
+ showPlanUndoBar(`⚡ Faster prep! Swapped in “${quickRep.title}” (~${estimateActivityPrepMinutes(quickRep)} min) & moved “${heaviest.title}” to ${formatWeekdayShort(laterDk)}${shifted.length?' (week auto-shifted)':''}`);
+}
+
+function quickSwapRepetitiveTask(){
+ const orig = _getFastActMap().get(_spState.actId);
+ if(!orig) return;
+ const srcDk = _spState.fromDate || todayKey();
+ const targetDk = _spState.targetDate || shiftDateKey(srcDk, 4);
+ capturePlanUndoSnapshot('Swapped repetitive task ' + orig.title);
+ state.noRepeatIds = state.noRepeatIds || [];
+ const rep = findSmartReplacementActivity(orig, srcDk, { readyAtHome: true, fastPrepOnly: true, excludeIds: [orig.id] });
+ const dayData = getActivitiesForDate(srcDk);
+ let ids = Array.isArray(state.todayPlan?.[srcDk]) ? [...state.todayPlan[srcDk]] : (dayData.acts||[]).map(x=>x.id);
+ const idx = ids.indexOf(orig.id);
+ if(rep){
+  if(idx >= 0) ids[idx] = rep.id;
+  else ids.push(rep.id);
+  state.planMeta = state.planMeta || {};
+  state.planMeta[srcDk] = state.planMeta[srcDk] || {};
+  state.planMeta[srcDk][rep.id] = { reason: isSensoryActivity(rep)?'daily_sensory':(isHandEyeActivity(rep)?'handeye_focus':(isDanceMovementActivity(rep)?'dance_focus':'daily_domain_focus')), label: '🎲 Fresh Variety Swap', targetLevel: 1 };
+ }
+ state.todayPlan[srcDk] = ids.slice(0, getDailyMaxTasks());
+ // Space the repetitive one out to targetDk (at least 3+ days away) so it's never boring!
+ const spacedDk = (diffDays(srcDk, targetDk) >= 3) ? targetDk : shiftDateKey(srcDk, 4);
+ const shifted = cascadePlaceActivityOnDate(orig.id, spacedDk, '🎲 Spaced out to keep days fresh');
+ closeModal('smartPlanModal');
+ closeModal('activityModal');
+ refreshAllPlanViews();
+ showPlanUndoBar(`🎲 Fresh variety! Swapped in “${rep ? rep.title : 'a fresh task'}” today & spaced “${orig.title}” out to ${formatWeekdayShort(spacedDk)}`);
+}
+
+var _qaState = { targetDate: todayKey(), cat: 'practical', prepMin: 2 };
+
+function openQuickAddIdeaModal(defaultDk){
+ _qaState = { targetDate: defaultDk || todayKey(), cat: 'practical', prepMin: 2 };
+ renderQuickAddIdeaModal();
+ document.getElementById('quickAddIdeaModal').classList.add('open');
+ setTimeout(()=>{ document.getElementById('qaTitle')?.focus(); }, 60);
+}
+
+function setQuickAddDate(dk){
+ if(!dk) return;
+ _qaState.targetDate = dk;
+ renderQuickAddIdeaModal();
+}
+
+function renderQuickAddIdeaModal(){
+ const tk = todayKey();
+ const tom = shiftDateKey(tk, 1);
+ const thisWk = getWeekDateKeys(0).filter(d => d >= tk);
+ const nextWk = getWeekDateKeys(1);
+ const curTitle = document.getElementById('qaTitle')?.value || '';
+ const curItems = document.getElementById('qaItems')?.value || '';
+ const curNote = document.getElementById('qaNote')?.value || '';
+ const cats = [
+  { id:'sensory', label:'🌈 Sensory' },
+  { id:'finemotor', label:'🎯 Hand-Eye' },
+  { id:'grossmotor', label:'💃 Movement' },
+  { id:'practical', label:'🏡 Everyday Home' },
+  { id:'language', label:'🗣️ Language' },
+  { id:'creativity', label:'🎨 Creative' },
+  { id:'science', label:'🔬 Discovery' }
+ ];
+ const pill = (dk) => {
+  const act = _qaState.targetDate === dk;
+  const tag = dk===tk ? 'Today' : (dk===tom ? 'Tomorrow' : formatWeekdayShort(dk));
+  return `<button type="button" class="chip ${act?'chip-sage':''}" style="${act?'font-weight:800;border-color:var(--sage-dark)':''}" onclick="setQuickAddDate('${dk}')">${esc(tag)}</button>`;
+ };
+ document.getElementById('quickAddIdeaContent').innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px">
+    <div>
+      <h2 style="font-size:19px;margin:0">➕ Add Your Own Activity Idea <span style="font-size:12px;font-weight:500;color:var(--slate2)">(completely optional)</span></h2>
+      <div style="font-size:12.5px;color:var(--slate2);margin-top:3px">Have something in mind? Drop it onto any day — we’ll keep that day at <b>4 tasks</b> and shift the 4th task forward automatically.</div>
+    </div>
+    <button type="button" class="btn btn-outline btn-small" onclick="closeModal('quickAddIdeaModal')">✕</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div>
+      <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px">Activity name *</label>
+      <input id="qaTitle" type="text" value="${esc(curTitle)}" placeholder="e.g. Watering balcony plants, Sorting family socks, Park swing..." style="width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:10px;font-size:14px">
+    </div>
+    <div>
+      <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px">Which day?</label>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">${thisWk.map(pill).join('')}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">${nextWk.slice(0,5).map(pill).join('')}</div>
+      <input type="date" value="${esc(_qaState.targetDate)}" min="${esc(tk)}" onchange="setQuickAddDate(this.value)" style="padding:5px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px">
+    </div>
+    <div>
+      <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:5px">Skill focus (optional)</label>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${cats.map(c=>`<button type="button" class="chip ${_qaState.cat===c.id?'chip-sage':''}" onclick="_qaState.cat='${c.id}';renderQuickAddIdeaModal()">${c.label}</button>`).join('')}
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:3px">Items at home (optional)</label>
+        <input id="qaItems" type="text" value="${esc(curItems)}" placeholder="e.g. Small watering can" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px">
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;margin-bottom:3px">Quick note (optional)</label>
+        <input id="qaNote" type="text" value="${esc(curNote)}" placeholder="e.g. Let child hold handle" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button type="button" class="btn btn-outline btn-small" onclick="closeModal('quickAddIdeaModal')">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="saveQuickAddIdea()">✅ Add to ${esc(_qaState.targetDate===tk?'Today':formatWeekdayShort(_qaState.targetDate))} (Keep 4/Day)</button>
+    </div>
+  </div>`;
+}
+
+function saveQuickAddIdea(){
+ const title = (document.getElementById('qaTitle')?.value || '').trim();
+ if(!title){ toast('Please enter a short activity name first.'); return; }
+ const itemsRaw = (document.getElementById('qaItems')?.value || '').trim();
+ const note = (document.getElementById('qaNote')?.value || '').trim();
+ const mats = itemsRaw ? itemsRaw.split(/[,;]+/).map(s=>s.trim()).filter(Boolean) : ['Everyday household items'];
+ const id = 'cu' + Date.now();
+ const age = getAgeGroup();
+ const newAct = {
+  id, title, age, cat: _qaState.cat || 'practical',
+  mins: 10, prepMin: 2, messFree: true, cost: 'zero', space: 'indoor', mess: 'low',
+  sensory: _qaState.cat === 'sensory',
+  handEye: _qaState.cat === 'finemotor',
+  danceMove: _qaState.cat === 'grossmotor',
+  skills: ['Hands-On Focus', 'Curiosity', 'Everyday Independence'],
+  matHouse: mats, matBuy: ['None needed'],
+  obj: note || 'Parent-chosen real-life activity tailored to your child’s curiosity today.',
+  why: 'Parent-chosen real-life activity tailored to your child’s curiosity today.',
+  steps: [
+   'Gather ' + mats.join(', ') + ' calmly before inviting your child.',
+   note || 'Demonstrate slowly once, then step back and let your child lead at their own pace.',
+   'Name what your child notices and celebrate their effort.'
+  ],
+  say: ['You’re trying that all by yourself!', 'What do you notice?'],
+  observe: 'Watch for curiosity, steady focus, and joyful independence.',
+  next: 'Repeat whenever your child asks, adding one small independent step.'
+ };
+ state.custom = state.custom || [];
+ state.custom.unshift(newAct);
+ // Invalidate fast activity cache so new custom task resolves immediately!
+ _v16ActMap = null;
+ _v16ActCount = -1;
+ capturePlanUndoSnapshot('Added custom idea ' + title);
+ const dk = _qaState.targetDate || todayKey();
+ const shifted = cascadePlaceActivityOnDate(id, dk, '✨ Your Own Idea');
+ closeModal('quickAddIdeaModal');
+ refreshAllPlanViews();
+ showPlanUndoBar(`✨ Added “${title}” to ${dk===todayKey()?'Today':formatWeekdayShort(dk)} (still 4 tasks/day${shifted.length?', shifted '+shifted.length+' task forward':''})`);
+}
+
+function findSmartReplacementActivity(origAct, targetDateKey, opts={}){
+ const age = getAgeGroup();
+ const stats = getRecentActivityStats(targetDateKey, 21);
+ const curIds = new Set(state.todayPlan?.[targetDateKey] || []);
+ const excl = new Set([...(opts.excludeIds||[]), ...curIds, origAct?.id].filter(Boolean));
+ const allAge = allActivities().filter(a => isStrictAgeMatch(a, age) && !excl.has(a.id));
+ const fresh = allAge.filter(a => !stats.usedEver.has(a.id));
+ const pool = fresh.length ? fresh : allAge;
+ if(!pool.length) return null;
+
+ // Match same Skill Focus pillar whenever possible!
+ let sameFocus = pool;
+ if(origAct){
+  if(isSensoryActivity(origAct)) sameFocus = pool.filter(isSensoryActivity);
+  else if(isHandEyeActivity(origAct)) sameFocus = pool.filter(isHandEyeActivity);
+  else if(isDanceMovementActivity(origAct)) sameFocus = pool.filter(isDanceMovementActivity);
+  else sameFocus = pool.filter(a => a.cat === origAct.cat);
+  if(!sameFocus.length) sameFocus = pool;
+ }
+
+ // If "readyAtHome" is requested (user is missing materials!), strongly prefer zero-cost / basic kitchen / user's own materials!
+ const myMats = (state.child?.materials || []).map(m => String(m).toLowerCase());
+ const basicRe = /\b(bowl|cup|spoon|water|towel|box|cardboard|paper|lid|pot|pan|sock|pillow|music|song|clapping|scarf|flour|oats|tape|bottle|container|chair|mat|book)\b/i;
+ const specialRe = /\b(chia|sequin|pipe cleaner|googly|glitter|kinetic|shaving foam|borax|water bead|magnet|tempera|acrylic|gelatin|food colou?ring|slime|pom-pom)\b/i;
+
+ let best = null, bestScore = -1e9;
+ for(const cand of sameFocus){
+  let sc = scoreActivityForChild(cand, stats, null);
+  const mJoined = (cand.matHouse || []).join(' ').toLowerCase();
+  const pMin = estimateActivityPrepMinutes(cand);
+  if(opts.fastPrepOnly){
+   if(pMin <= 2) sc += 40;
+   else if(pMin <= 4) sc += 10;
+   else sc -= 45;
+  } else {
+   if(pMin <= 2) sc += 14;
+   else if(pMin >= 8) sc -= 18;
+  }
+  if(opts.readyAtHome){
+   if(cand.cost === 'zero') sc += 15;
+   if(basicRe.test(mJoined)) sc += 18;
+   if(specialRe.test(mJoined)) sc -= 35;
+   if((cand.matHouse||[]).length <= 3) sc += 10;
+   myMats.forEach(mm => { if(mm && mJoined.includes(mm)) sc += 14; });
+  }
+  if(sc > bestScore){ bestScore = sc; best = cand; }
+ }
+ return best;
+}
+
+function cascadePlaceActivityOnDate(actId, targetDk, reasonLabel='📅 Rescheduled'){
+ // Places actId onto targetDk (respecting strict max 4/day) and smoothly cascades any bumped task forward across subsequent days!
+ const maxN = getDailyMaxTasks();
+ state.todayPlan = state.todayPlan || {};
+ state.planMeta = state.planMeta || {};
+ let carryId = actId;
+ let carryMeta = { reason: 'continue_l1', label: reasonLabel, targetLevel: Math.min(3, Math.max(1, getTaskLevel(actId) || 1)) };
+ let curDk = targetDk;
+ const shiftedLog = [];
+
+ for(let step = 0; step < 10 && carryId; step++){
+  // Ensure curDk has a concrete plan before shifting
+  const dayData = getActivitiesForDate(curDk);
+  let ids = Array.isArray(state.todayPlan[curDk]) ? [...state.todayPlan[curDk]] : (dayData.acts||[]).map(x=>x.id);
+  state.planMeta[curDk] = state.planMeta[curDk] || { ...(dayData.meta||{}) };
+
+  // Remove duplicate if carryId is already on this date
+  ids = ids.filter(x => x !== carryId);
+  // Insert carryId at top (for target date) or bottom (for cascaded items)
+  if(step === 0) ids.unshift(carryId);
+  else ids.push(carryId);
+  state.planMeta[curDk][carryId] = carryMeta;
+
+  if(ids.length > maxN){
+   // Bump the last unlogged task (never bump a task already logged on curDk!)
+   let bumpIdx = ids.length - 1;
+   while(bumpIdx > 0 && (ids[bumpIdx] === carryId || (typeof getDayLog==='function' && getDayLog(curDk, ids[bumpIdx])))){
+    bumpIdx--;
+   }
+   const bumpedId = ids.splice(bumpIdx, 1)[0];
+   const nextDk = shiftDateKey(curDk, 1);
+   const bumpedAct = _getFastActMap().get(bumpedId);
+   shiftedLog.push({ id: bumpedId, title: bumpedAct?.title || bumpedId, from: curDk, to: nextDk });
+   state.todayPlan[curDk] = ids;
+   carryId = bumpedId;
+   carryMeta = state.planMeta[curDk][bumpedId] || { reason: 'daily_domain_focus', label: '↪ Shifted smoothly from ' + formatShortDate(curDk), targetLevel: Math.max(1, getTaskLevel(bumpedId)||1) };
+   curDk = nextDk;
+  } else {
+   state.todayPlan[curDk] = ids;
+   carryId = null;
+  }
+ }
+ syncWeekPlanFromDates();
+ save();
+ return shiftedLog;
+}
+
+function refreshAllPlanViews(){
+ if(typeof renderDashboard==='function') renderDashboard();
+ if(typeof renderDaily==='function') renderDaily();
+ if(typeof renderWeekly==='function') renderWeekly();
+}
+
+var _spState = { actId:'', fromDate:'', targetDate:'', mode:'move', replaceSource:true };
+var _lastPlanUndo = null;
+var _undoBarTimer = null;
+
+function capturePlanUndoSnapshot(summaryText){
+ _lastPlanUndo = {
+  summary: summaryText || 'Last schedule change',
+  todayPlan: JSON.parse(JSON.stringify(state.todayPlan || {})),
+  weekPlan: JSON.parse(JSON.stringify(state.weekPlan || {})),
+  planMeta: JSON.parse(JSON.stringify(state.planMeta || {})),
+  skippedIds: JSON.parse(JSON.stringify(state.skippedIds || []))
+ };
+}
+
+function showPlanUndoBar(msg){
+ let bar = document.getElementById('planUndoBar');
+ if(!bar){
+  bar = document.createElement('div');
+  bar.id = 'planUndoBar';
+  bar.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1400;background:#1F2B24;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);display:flex;align-items:center;gap:12px;max-width:92vw;font-size:13px;line-height:1.35';
+  document.body.appendChild(bar);
+ }
+ bar.innerHTML = `<span style="flex:1">${esc(msg)}</span><button type="button" class="btn btn-small" style="background:#D9A441;color:#1F2B24;border:none;font-weight:800;white-space:nowrap" onclick="undoLastPlanShift()">↩️ Undo</button><button type="button" style="background:transparent;border:none;color:#B8C9BE;cursor:pointer;font-size:15px;padding:0 4px" onclick="hidePlanUndoBar()">✕</button>`;
+ bar.style.display = 'flex';
+ if(_undoBarTimer) clearTimeout(_undoBarTimer);
+ _undoBarTimer = setTimeout(hidePlanUndoBar, 15000);
+}
+
+function hidePlanUndoBar(){
+ const bar = document.getElementById('planUndoBar');
+ if(bar) bar.style.display = 'none';
+ if(_undoBarTimer){ clearTimeout(_undoBarTimer); _undoBarTimer = null; }
+}
+
+function undoLastPlanShift(){
+ if(!_lastPlanUndo) return;
+ state.todayPlan = _lastPlanUndo.todayPlan;
+ state.weekPlan = _lastPlanUndo.weekPlan;
+ state.planMeta = _lastPlanUndo.planMeta;
+ state.skippedIds = _lastPlanUndo.skippedIds;
+ _lastPlanUndo = null;
+ hidePlanUndoBar();
+ save();
+ refreshAllPlanViews();
+ toast('↩️ Restored your previous week plan!');
+}
+
+function formatWeekdayShort(dk){
+ const dt = parseDateKey(dk);
+ const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()];
+ const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];
+ return wd + ' · ' + mo + ' ' + dt.getDate();
+}
+
+function previewPlanImpact(actId, srcDk, targetDk, mode){
+ const orig = _getFastActMap().get(actId);
+ if(!orig || !targetDk || targetDk === srcDk) return null;
+ const maxN = getDailyMaxTasks();
+ const repAct = mode === 'move' ? findSmartReplacementActivity(orig, srcDk, { readyAtHome: true, excludeIds: [orig.id] }) : null;
+ // Simulate cascading shift without mutating state
+ const simShifts = [];
+ let carryId = orig.id;
+ let curDk = targetDk;
+ for(let step = 0; step < 5 && carryId; step++){
+  const dayData = getActivitiesForDate(curDk);
+  let ids = Array.isArray(state.todayPlan?.[curDk]) ? [...state.todayPlan[curDk]] : (dayData.acts||[]).map(x=>x.id);
+  ids = ids.filter(x => x !== carryId);
+  if(step === 0) ids.unshift(carryId);
+  else ids.push(carryId);
+  if(ids.length > maxN){
+   let bumpIdx = ids.length - 1;
+   while(bumpIdx > 0 && (ids[bumpIdx] === carryId || (typeof getDayLog==='function' && getDayLog(curDk, ids[bumpIdx])))) bumpIdx--;
+   const bumpedId = ids[bumpIdx];
+   const nextDk = shiftDateKey(curDk, 1);
+   const bumpedAct = _getFastActMap().get(bumpedId);
+   simShifts.push({ title: bumpedAct?.title || bumpedId, from: curDk, to: nextDk });
+   carryId = bumpedId;
+   curDk = nextDk;
+  } else {
+   carryId = null;
+  }
+ }
+ return { orig, repAct, simShifts };
+}
+
+function openSmartPlanModal(actId, fromDateKey, defaultTab=''){
+ const a = _getFastActMap().get(actId) || allActivities().find(x => x.id === actId);
+ if(!a) return;
+ closeModal('activityModal');
+ const srcDk = fromDateKey || selectedDailyDate || todayKey();
+ const tomDk = shiftDateKey(srcDk, 1);
+ _spState = { actId: a.id, fromDate: srcDk, targetDate: tomDk, mode: defaultTab==='repeat' ? 'repeat' : 'move', replaceSource: true };
+ renderSmartPlanModal();
+ document.getElementById('smartPlanModal').classList.add('open');
+}
+
+function setSmartPlanDate(dk){
+ if(!dk) return;
+ _spState.targetDate = dk;
+ renderSmartPlanModal();
+}
+
+function setSmartPlanMode(mode){
+ _spState.mode = mode;
+ renderSmartPlanModal();
+}
+
+function renderSmartPlanModal(){
+ const a = _getFastActMap().get(_spState.actId);
+ if(!a) return;
+ const sp = getActivitySkillProfile(a);
+ const srcDk = _spState.fromDate || todayKey();
+ const tk = todayKey();
+ const tomDk = shiftDateKey(srcDk, 1);
+
+ // Build exact remaining days of THIS week (after srcDk) + all 7 days of NEXT week!
+ const thisWeekAll = getWeekDateKeys(0);
+ const nextWeekAll = getWeekDateKeys(1);
+ const thisWeekPicks = thisWeekAll.filter(dk => dk > srcDk);
+ // If today is Sunday (no days left this week), also show next week prominently
+ const nextWeekPicks = nextWeekAll.filter(dk => dk > srcDk);
+
+ if(_spState.targetDate === srcDk){
+  _spState.targetDate = thisWeekPicks[0] || nextWeekPicks[0] || tomDk;
+ }
+
+ const preview = previewPlanImpact(a.id, srcDk, _spState.targetDate, _spState.mode);
+ const isMove = _spState.mode === 'move';
+ const targetNice = formatWeekdayShort(_spState.targetDate);
+ const srcNice = srcDk === tk ? 'Today (' + formatWeekdayShort(srcDk) + ')' : formatWeekdayShort(srcDk);
+
+ const renderDayPill = (dk) => {
+  const active = _spState.targetDate === dk;
+  const tag = dk === tomDk ? ' · Tomorrow' : '';
+  return `<button type="button" class="chip ${active?'chip-sage':''}" style="padding:7px 11px;font-size:12.5px;${active?'font-weight:800;border-color:var(--sage-dark)':''}" onclick="setSmartPlanDate('${dk}')">${esc(formatWeekdayShort(dk))}${tag}</button>`;
+ };
+
+ const shiftPreviewHtml = preview ? `
+  <div style="margin:10px 0 12px;padding:11px 13px;border-radius:12px;background:#FFFFFF;border:1.5px solid #CFE2CC;font-size:12.5px;line-height:1.55;color:var(--slate)">
+    <div style="font-weight:800;color:var(--sage-dark);margin-bottom:5px">✨ How Your Week Plan Will Update Automatically:</div>
+    ${isMove
+      ? `<div>• <b>${esc(srcNice)}:</b> Moves this out &amp; immediately swaps in <b>“${esc(preview.repAct ? preview.repAct.title : 'Ready-at-Home Activity')}”</b> (ready at home, same skill!)</div>`
+      : `<div>• <b>${esc(srcNice)}:</b> Keeps <b>“${esc(a.title)}”</b> on ${srcDk===tk?'Today':esc(formatShortDate(srcDk))}</div>`}
+    <div>• <b>${esc(targetNice)}:</b> Places <b>“${esc(a.title)}”</b> on this day</div>
+    ${preview.simShifts.length
+      ? `<div>• <b>Rest of Week Shifts Smoothly:</b> ${preview.simShifts.slice(0,2).map(s=>`“${esc(s.title)}” shifts <b>${esc(formatShortDate(s.from))} → ${esc(formatShortDate(s.to))}</b>`).join('; ')}${preview.simShifts.length>2?` (+${preview.simShifts.length-2} more day shifted cleanly, max 4/day, zero tasks lost)`:''}</div>`
+      : `<div>• <b>Rest of Week:</b> Fits cleanly into ${esc(targetNice)} with zero overcrowding (max 4/day).</div>`}
+  </div>` : '';
+
+ document.getElementById('smartPlanModalContent').innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px">
+    <div>
+      <span class="focus-cat-badge">${sp.icon} ${esc(sp.focusType)}</span>
+      <h2 style="font-size:19px;margin:6px 0 2px">${esc(a.title)}</h2>
+      <div style="font-size:12.5px;color:var(--slate2)">Currently on <b>${esc(srcNice)}</b> · Needed: ${esc((a.matHouse||[]).join(', '))}</div>
+    </div>
+    <button class="btn btn-outline btn-small" onclick="closeModal('smartPlanModal')">✕ Close</button>
+  </div>
+
+  <div class="section" style="background:#F7FBF6;border-color:#CFE2CC;margin-top:0">
+    <h3 style="margin:0 0 6px;font-size:15.5px">🧰 Don’t Have This Today? Pick Another Day — This Week or Next Week</h3>
+    <p style="font-size:12.5px;color:var(--slate2);margin:0 0 10px">Tap any day below to move (or repeat) this activity. Today gets a fresh ready-at-home activity and <b>the rest of your week adjusts automatically</b>.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">
+      <div onclick="setSmartPlanMode('move')" style="cursor:pointer;padding:8px 10px;border-radius:11px;border:1.5px solid ${isMove?'var(--sage-dark)':'var(--line)'};background:${isMove?'#EDF7EB':'#fff'}">
+        <b style="font-size:12.5px;color:var(--slate)">📅 Move to Another Day</b>
+        <div style="font-size:11.5px;color:var(--slate2);margin-top:2px">Don’t have items today — switch it to another day &amp; replace Today</div>
+      </div>
+      <div onclick="setSmartPlanMode('repeat')" style="cursor:pointer;padding:8px 10px;border-radius:11px;border:1.5px solid ${!isMove?'var(--sage-dark)':'var(--line)'};background:${!isMove?'#EDF7EB':'#fff'}">
+        <b style="font-size:12.5px;color:var(--slate)">🔁 Keep Today &amp; Repeat Later</b>
+        <div style="font-size:11.5px;color:var(--slate2);margin-top:2px">Do it today AND schedule another round on your chosen day</div>
+      </div>
+    </div>
+
+    ${thisWeekPicks.length ? `
+      <div style="font-size:11.5px;font-weight:800;color:var(--sage-dark);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Later This Week</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${thisWeekPicks.map(renderDayPill).join('')}</div>
+    ` : ''}
+
+    <div style="font-size:11.5px;font-weight:800;color:var(--sage-dark);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Next Week</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${nextWeekPicks.map(renderDayPill).join('')}</div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+      <label style="font-size:12px;font-weight:700;color:var(--slate2)" for="spDateInput">Or pick any other calendar date:</label>
+      <input id="spDateInput" type="date" value="${esc(_spState.targetDate)}" min="${esc(shiftDateKey(tk,1))}" onchange="setSmartPlanDate(this.value)" style="padding:5px 9px;border:1px solid var(--line);border-radius:9px;font-size:12.5px">
+    </div>
+
+    ${shiftPreviewHtml}
+
+    <button class="btn btn-primary" style="width:100%;padding:11px 14px;font-size:14px" onclick="executeSmartDateSchedule()">
+      ${isMove
+        ? ('✅ Move to ' + esc(targetNice) + ' &amp; Update Week Plan')
+        : ('🔁 Schedule Repeat on ' + esc(targetNice) + ' &amp; Update Week Plan')}
+    </button>
+  </div>
+
+  <div class="home-swap-box" style="margin:10px 0 0">
+    <div style="font-weight:800;font-size:13.5px;color:#7A5311;margin-bottom:4px">🏠 Quick At-Home Substitute (If You Want to Do It Right Now)</div>
+    <div style="font-size:12.5px;color:var(--slate);line-height:1.45;margin-bottom:9px">${esc(buildHomeAlternatives(a))}</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-small" onclick="quickSwapRepetitiveTask()">🎲 Feels Repetitive? Swap Fresh &amp; Space Out</button>
+      <button class="btn btn-outline btn-small" onclick="executeSmartMissingSwap(false)">🔀 Just Swap Today (Don’t Save for Later)</button>
+      <button class="btn btn-terra btn-small" onclick="executeSmartSkip(true)">⏭️ Skip &amp; Allocate Fresh Activity</button>
+      <button class="btn btn-outline btn-small" onclick="executeSmartSkip(false)">🌿 Skip &amp; Keep Day Lighter</button>
+    </div>
+  </div>`;
+}
+
+function executeSmartMissingSwap(saveOrigForTargetDate){
+ const orig = _getFastActMap().get(_spState.actId);
+ if(!orig) return;
+ const srcDk = _spState.fromDate || todayKey();
+ const targetDk = _spState.targetDate || shiftDateKey(srcDk, 1);
+ capturePlanUndoSnapshot('Swapped ' + orig.title);
+ const replacement = findSmartReplacementActivity(orig, srcDk, { readyAtHome: true });
+
+ const dayData = getActivitiesForDate(srcDk);
+ let ids = Array.isArray(state.todayPlan?.[srcDk]) ? [...state.todayPlan[srcDk]] : (dayData.acts||[]).map(x=>x.id);
+ const idx = ids.indexOf(orig.id);
+ if(replacement){
+  if(idx >= 0) ids[idx] = replacement.id;
+  else ids.push(replacement.id);
+  state.planMeta = state.planMeta || {};
+  state.planMeta[srcDk] = state.planMeta[srcDk] || {};
+  state.planMeta[srcDk][replacement.id] = { reason: isSensoryActivity(replacement)?'daily_sensory':(isHandEyeActivity(replacement)?'handeye_focus':(isDanceMovementActivity(replacement)?'dance_focus':'daily_domain_focus')), label: '🏠 Swapped to Ready-at-Home Match', targetLevel: 1 };
+ } else if(idx >= 0){
+  ids.splice(idx, 1);
+ }
+ state.todayPlan[srcDk] = ids.slice(0, getDailyMaxTasks());
+
+ let shifted = [];
+ if(saveOrigForTargetDate && targetDk !== srcDk){
+  shifted = cascadePlaceActivityOnDate(orig.id, targetDk, '🧰 Moved for when items are ready');
+ } else {
+  syncWeekPlanFromDates();
+  save();
+ }
+ closeModal('smartPlanModal');
+ closeModal('activityModal');
+ refreshAllPlanViews();
+ const repTxt = replacement ? `Swapped in “${replacement.title}” (ready at home)` : 'Updated day plan';
+ const shTxt = saveOrigForTargetDate ? ` · Moved “${orig.title}” to ${formatWeekdayShort(targetDk)}${shifted.length?' & shifted '+shifted.length+' day(s)':''}` : '';
+ showPlanUndoBar('🏠 ' + repTxt + shTxt);
+}
+
+function executeSmartDateSchedule(){
+ const orig = _getFastActMap().get(_spState.actId);
+ if(!orig) return;
+ const srcDk = _spState.fromDate || todayKey();
+ const targetDk = _spState.targetDate || shiftDateKey(srcDk, 1);
+ if(targetDk === srcDk){
+  toast('Pick a different day from ' + formatShortDate(srcDk) + ' to move or repeat.');
+  return;
+ }
+ capturePlanUndoSnapshot((_spState.mode==='move'?'Moved ':'Repeated ') + orig.title);
+
+ let repAct = null;
+ if(_spState.mode === 'move'){
+  const dayData = getActivitiesForDate(srcDk);
+  let ids = Array.isArray(state.todayPlan?.[srcDk]) ? [...state.todayPlan[srcDk]] : (dayData.acts||[]).map(x=>x.id);
+  const idx = ids.indexOf(orig.id);
+  // Pick a ready-at-home replacement so the parent immediately has something doable today!
+  repAct = findSmartReplacementActivity(orig, srcDk, { readyAtHome: true, excludeIds: [orig.id] });
+  if(idx >= 0){
+   if(repAct) ids[idx] = repAct.id;
+   else ids.splice(idx, 1);
+  }
+  state.todayPlan[srcDk] = ids.slice(0, getDailyMaxTasks());
+  if(repAct){
+   state.planMeta = state.planMeta || {};
+   state.planMeta[srcDk] = state.planMeta[srcDk] || {};
+   state.planMeta[srcDk][repAct.id] = { reason: isSensoryActivity(repAct)?'daily_sensory':(isHandEyeActivity(repAct)?'handeye_focus':(isDanceMovementActivity(repAct)?'dance_focus':'daily_domain_focus')), label: '🏠 Ready-at-Home Replacement', targetLevel: 1 };
+  }
+ }
+
+ const label = _spState.mode === 'repeat' ? '🔁 Scheduled Repeat for Mastery' : ('🧰 Moved from ' + formatShortDate(srcDk));
+ const shifted = cascadePlaceActivityOnDate(orig.id, targetDk, label);
+
+ closeModal('smartPlanModal');
+ closeModal('activityModal');
+ refreshAllPlanViews();
+ const verb = _spState.mode === 'repeat' ? 'Scheduled repeat of' : 'Moved';
+ const repPart = repAct ? ` · Today now has “${repAct.title}”` : '';
+ const shPart = shifted.length ? ` · Week auto-shifted (${shifted.length} task${shifted.length>1?'s':''})` : '';
+ showPlanUndoBar(`✅ ${verb} “${orig.title}” to ${formatWeekdayShort(targetDk)}${repPart}${shPart}`);
+}
+
+function executeSmartSkip(allocateReplacement){
+ const orig = _getFastActMap().get(_spState.actId);
+ if(!orig) return;
+ const srcDk = _spState.fromDate || todayKey();
+ capturePlanUndoSnapshot('Skipped ' + orig.title);
+ state.skippedIds = state.skippedIds || [];
+ if(!state.skippedIds.includes(orig.id)) state.skippedIds.push(orig.id);
+
+ const dayData = getActivitiesForDate(srcDk);
+ let ids = Array.isArray(state.todayPlan?.[srcDk]) ? [...state.todayPlan[srcDk]] : (dayData.acts||[]).map(x=>x.id);
+ const idx = ids.indexOf(orig.id);
+ let repAct = null;
+ if(idx >= 0){
+  if(allocateReplacement){
+   repAct = findSmartReplacementActivity(orig, srcDk, { readyAtHome: true, excludeIds: [orig.id] });
+   if(repAct) ids[idx] = repAct.id;
+   else ids.splice(idx, 1);
+  } else {
+   ids.splice(idx, 1);
+  }
+ }
+ state.todayPlan[srcDk] = ids;
+ if(repAct){
+  state.planMeta = state.planMeta || {};
+  state.planMeta[srcDk] = state.planMeta[srcDk] || {};
+  state.planMeta[srcDk][repAct.id] = { reason: isSensoryActivity(repAct)?'daily_sensory':(isHandEyeActivity(repAct)?'handeye_focus':(isDanceMovementActivity(repAct)?'dance_focus':'daily_domain_focus')), label: '✨ Fresh Same-Skill Replacement', targetLevel: 1 };
+ }
+ syncWeekPlanFromDates();
+ save();
+ closeModal('smartPlanModal');
+ closeModal('activityModal');
+ refreshAllPlanViews();
+ showPlanUndoBar(repAct ? `⏭️ Skipped & swapped in “${repAct.title}”` : '🌿 Skipped — keeping this day calm and lighter');
+}
+
+function scheduleRepeatTomorrow(id){
+ openSmartPlanModal(id, selectedDailyDate || todayKey(), 'repeat');
 }
 
 function renderDailySkillFocusStripHtml(acts, metaMap){
@@ -6321,16 +7435,20 @@ function renderNightBeforePrepCardHtml(baseDateKey){
       <div style="color:var(--slate2);margin-top:2px"><b>Gather tonight:</b> ${esc((a.matHouse||[]).slice(0,4).join(', '))}</div>
       <div style="color:#4E3580;margin-top:2px">${esc(getNightBeforeSummary(a))}</div>
     </div>
-    <button type="button" class="btn btn-outline btn-small" style="padding:4px 8px;font-size:11px" onclick="event.preventDefault();openActivity('${esc(a.id)}')">🖼️ How-To</button>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <button type="button" class="btn btn-outline btn-small" style="padding:4px 8px;font-size:11px" onclick="event.preventDefault();openActivity('${esc(a.id)}')">🖼️ How-To</button>
+      <button type="button" class="btn btn-outline btn-small" style="padding:4px 8px;font-size:11px;border-color:#E5C87D;color:#7A5311;background:#FFFBF0" onclick="event.preventDefault();openSmartPlanModal('${esc(a.id)}','${esc(tomKey)}')">🧰 Don’t Have? Move</button>
+    </div>
   </label>`;
  }).join('');
 
  return `<div class="prep-night-box" id="nightBeforePrepCard">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
     <div>
-      <h3 style="font-size:16px;margin:0;color:#3E2A66">🌙 Night-Before Setup Checklist — For Tomorrow (${esc(formatShortDate(tomKey))})</h3>
-      <p style="font-size:12.5px;color:var(--slate2);margin:2px 0 0">Spend 2 calm minutes tonight gathering these items so tomorrow’s 4 tasks start effortlessly!</p>
+      <h3 style="font-size:16px;margin:0;color:#3E2A66">🌙 Night-Before Quick Setup — For Tomorrow (${esc(formatShortDate(tomKey))})</h3>
+      <p style="font-size:12.5px;color:var(--slate2);margin:2px 0 0">Est. prep for all ${acts.length} tasks: <b>~${getDayPrepSummary(acts).totalMin} min</b>. Taking too long? Tap <b>⚡ Faster Prep</b> to swap heavy setups to the weekend!</p>
     </div>
+    <button type="button" class="btn btn-outline btn-small" style="border-color:#B7A4DE;color:#4E3580;background:#fff" onclick="makeDayFasterPrep('${esc(tomKey)}')">⚡ Make Tomorrow Faster Prep</button>
     <span class="chip" style="background:#EFE9FA;color:#4E3580">${allMats.length} items total</span>
   </div>
   ${rows}
@@ -7828,8 +8946,7 @@ function saveScheduleModal(){
 }
 
 function getDailyMaxTasks(){
- const v = Number(state.child?.dailyLimit || 4);
- return (v === 3 || v === 4) ? v : 4;
+ return 4;
 }
 
 function getRecentActivityStats(targetDateKey, lookbackDays=21){
@@ -7845,6 +8962,8 @@ function getRecentActivityStats(targetDateKey, lookbackDays=21){
 
  // STRICT ZERO-REPEAT MEMORY: gather EVERY activity ever completed or planned on ANY OTHER date!
  (state.done || []).forEach(id => usedEver.add(id));
+ (state.skippedIds || []).forEach(id => usedEver.add(id));
+ (state.noRepeatIds || []).forEach(id => usedEver.add(id));
  Object.entries(state.dailyLogs || {}).forEach(([dk, dayLogs]) => {
   if(dk === targetDk) return;
   Object.keys(dayLogs || {}).forEach(id => usedEver.add(id));
@@ -7901,6 +9020,8 @@ function scoreActivityForChild(a, stats, wantSlot){
  ints.forEach(t => { if(t && hay.includes(t)) s += 10; });
  mats.forEach(m => { if(m && hay.includes(m)) s += 8; });
  if(prefs.messFree && a.messFree) s += 8;
+ // Keep pure baby-food / meal-prep recipes in Explore rather than occupying a core Daily Play slot
+ if(/\b(porridge mix|sathu maavu|baby food|travel food|feeding with|mealtime|flight preparation|refuses to eat|sleep music)\b/i.test(a.title||'')) s -= 45;
  if(a.guide === 'NOW') s += 10;
  else if(a.guide === 'ADAPT') s += 4;
  const catUsed = (stats?.catCounts?.[a.cat]) || 0;
@@ -7955,9 +9076,19 @@ function defaultTodayIds(excludeIds=[], targetDateKey=null, metaOut=null){
   if(!finalPool.length) return null;
 
   let best = null, bestScore = -1e9;
+  const heavyAlready = picked.filter(p => estimateActivityPrepMinutes(p) >= 5).length;
   for(let i = 0; i < finalPool.length; i++){
    const x = finalPool[i];
    let s = scoreActivityForChild(x, stats, opts.wantSlot || null);
+   const pMin = estimateActivityPrepMinutes(x);
+   // Fast-Prep Daily Protection: max 1 task/day >4 min prep; other 3 tasks strongly favor quick 1-2 min setup!
+   if(heavyAlready >= 1){
+    if(pMin <= 2) s += 26;
+    else if(pMin >= 5) s -= 42;
+   } else {
+    if(pMin <= 2) s += 10;
+    else if(pMin >= 10) s -= 24;
+   }
    if(usedCats.has(x.cat)) s -= 26;
    if(opts.preferNew && (String(x.id).startsWith('dm') || String(x.id).startsWith('sp'))) s += 16;
    if(opts.preferDance && x.danceMove) s += 28;
@@ -8189,9 +9320,10 @@ function buildConnectedDayPlan(targetDateKey, isPreview=false, forceFreshMix=fal
    const curLvl = prevLog ? Math.min(3, Number(prevLog.level)) : getTaskLevel(pid);
    const staySame = Boolean(prevLog && prevLog.staySame);
 
+   // NEVER auto-force yesterday's task onto the very next day unless parent explicitly chose 'tomorrow'!
    if(prevLog && curLvl < 3){
-    const targetLvl = staySame ? curLvl : Math.min(3, curLvl + 1);
-    if(!used.has(pid) && directAdded < maxDirectContinue){
+    if(prevLog.repeatChoice === 'tomorrow' && !used.has(pid) && directAdded < maxDirectContinue){
+     const targetLvl = staySame ? curLvl : Math.min(3, curLvl + 1);
      resultIds.push(pid); used.add(pid); directAdded++;
      meta[pid] = { reason:'continue', prevLevel:curLvl, targetLevel:targetLvl, staySame, fromDate:prevDate };
     }
@@ -8205,10 +9337,7 @@ function buildConnectedDayPlan(targetDateKey, isPreview=false, forceFreshMix=fal
     }
     continue;
    }
-   if(isPreview && !used.has(pid) && curLvl < 3 && directAdded < maxDirectContinue){
-    resultIds.push(pid); used.add(pid); directAdded++;
-    meta[pid] = { reason:'carried', targetLevel:Math.max(1, curLvl || 1), fromDate:prevDate };
-   } else if(!prevLog && curLvl < 3){
+   if(!isPreview && !prevLog && curLvl < 3){
     deferForCarryPrompt.add(pid);
    }
   }
@@ -8230,7 +9359,8 @@ function buildConnectedDayPlan(targetDateKey, isPreview=false, forceFreshMix=fal
  // Multi-Week Concept Memory (previous 2–21 days): remembers last week's concepts and surfaces next level or next ladder step!
  if(resultIds.length < maxN - 1){
   const hist = getRecentActivityStats(targetDateKey, 21);
-  const priorContinue = hist.weekConceptQueue.find(item => item.daysAgo >= 2 && item.level < 3 && !used.has(item.id) && !deferForCarryPrompt.has(item.id));
+  const noRepSet = new Set(state.noRepeatIds || []);
+  const priorContinue = hist.weekConceptQueue.find(item => item.daysAgo >= 4 && item.level < 3 && !noRepSet.has(item.id) && !used.has(item.id) && !deferForCarryPrompt.has(item.id));
   if(priorContinue){
    const nextLvl = Math.min(3, priorContinue.level + 1);
    resultIds.push(priorContinue.id); used.add(priorContinue.id);
@@ -8243,6 +9373,18 @@ function buildConnectedDayPlan(targetDateKey, isPreview=false, forceFreshMix=fal
      resultIds.push(nextStep.id); used.add(nextStep.id);
      meta[nextStep.id] = { reason:'week_graduated', fromTitle:priorMastered.act.title, fromCat:catName(priorMastered.act.cat), targetLevel:1, fromDate:priorMastered.fromDate };
     }
+   }
+  }
+ }
+
+ // Primary v31 Weekly 4-Skill Mastery Plan: fill remaining slots with today's aligned Core Goal or Supporting Focus tasks!
+ if(resultIds.length < maxN && !forceFreshMix){
+  const wkPlan = getWeeklyMasteryDayPlan(targetDateKey);
+  for(const wid of wkPlan.ids){
+   if(resultIds.length >= maxN) break;
+   if(!used.has(wid)){
+    resultIds.push(wid); used.add(wid);
+    meta[wid] = wkPlan.meta[wid] || { reason:'daily_domain_focus', targetLevel:1 };
    }
   }
  }
@@ -8276,6 +9418,11 @@ function getActivitiesForDate(dk){
 
  if(dk > tk){
   todayActivities();
+  const savedFuture = state.todayPlan?.[dk];
+  if(Array.isArray(savedFuture) && savedFuture.length){
+   const acts = savedFuture.map(id=>byId.get(id)).filter(a=>a && isStrictAgeMatch(a, age));
+   if(acts.length) return { acts, meta: state.planMeta?.[dk] || {}, isFuture:true, isPast:false };
+  }
   const prev = buildConnectedDayPlan(dk, true);
   return { acts: prev.ids.map(id=>byId.get(id)).filter(Boolean), meta: prev.meta, isFuture:true, isPast:false };
  }
@@ -8284,17 +9431,21 @@ function getActivitiesForDate(dk){
   const savedIds = Array.isArray(state.todayPlan?.[dk]) ? [...state.todayPlan[dk]] : [];
   const loggedIds = Object.keys(state.dailyLogs?.[dk] || {});
   loggedIds.forEach(id=>{ if(!savedIds.includes(id)) savedIds.push(id); });
+  if(!savedIds.length && dk >= getWeekMondayKey(tk)){
+   const wkDay = getWeeklyMasteryDayPlan(dk);
+   return { acts: wkDay.ids.map(id=>byId.get(id)).filter(Boolean), meta: wkDay.meta, isFuture:false, isPast:true };
+  }
   return { acts: savedIds.map(id=>byId.get(id)).filter(Boolean), meta: state.planMeta?.[dk] || {}, isFuture:false, isPast:true };
  }
 
  const cur = state.todayPlan[tk];
  const hasAnyLogToday = Object.keys(state.dailyLogs?.[tk] || {}).length > 0;
- const versionStale = (state.curriculumVersion !== 26) && !hasAnyLogToday;
+ const versionStale = (state.curriculumVersion !== 32) && !hasAnyLogToday;
  const needsRebuild = versionStale || !Array.isArray(cur) || !cur.length || cur.length > getDailyMaxTasks() || cur.some(id=>{
   const a=byId.get(id);
   return a && !isStrictAgeMatch(a, age);
  });
- if(versionStale) state.curriculumVersion = 26;
+ if(versionStale) state.curriculumVersion = 32;
  if(needsRebuild){
   const built = buildConnectedDayPlan(tk, false);
   state.todayPlan[tk] = built.ids;
@@ -8580,6 +9731,11 @@ function openTaskCheckinModal(actId, dateKey){
 
  const stayCb = document.getElementById('ciStaySame');
  if(stayCb) stayCb.checked = Boolean(existing?.staySame);
+ _ciState.repeatMode = existing?.repeatChoice || 'none';
+ _ciState.repeatLaterDate = shiftDateKey(dk, 3);
+ const rRadios = document.querySelectorAll('input[name="ciRepeatMode"]');
+ rRadios.forEach(r => { r.checked = (r.value === _ciState.repeatMode); });
+ onCheckinRepeatModeChange(_ciState.repeatMode);
 
  const noteEl = document.getElementById('ciNote');
  if(noteEl) noteEl.value = existing?.note || '';
@@ -8604,8 +9760,29 @@ function selectCheckinLevel(lvl){
  document.querySelectorAll('#ciLevels .lvl-opt').forEach(b=>{
   b.classList.toggle('selected', Number(b.dataset.lvl) === _ciState.level);
  });
- const wrap = document.getElementById('ciStaySameWrap');
- if(wrap) wrap.style.display = _ciState.level < 3 ? 'flex' : 'none';
+ const rBox = document.getElementById('ciRepeatChoiceBox');
+ if(rBox) rBox.style.display = _ciState.level < 3 ? 'block' : 'none';
+ if(_ciState.level === 3) _ciState.repeatMode = 'none';
+}
+
+function onCheckinRepeatModeChange(mode){
+ _ciState.repeatMode = mode || 'none';
+ const box = document.getElementById('ciRepeatLaterDates');
+ if(!box) return;
+ if(mode !== 'later'){ box.style.display = 'none'; return; }
+ const base = _ciState.dateKey || todayKey();
+ const d3 = shiftDateKey(base, 3);
+ const d5 = shiftDateKey(base, 5);
+ const d7 = shiftDateKey(base, 7);
+ if(!_ciState.repeatLaterDate || _ciState.repeatLaterDate <= shiftDateKey(base, 1)) _ciState.repeatLaterDate = d3;
+ const picks = [
+  { dk: d3, label: 'In 3 Days (' + formatShortDate(d3) + ')' },
+  { dk: d5, label: 'In 5 Days (' + formatShortDate(d5) + ')' },
+  { dk: d7, label: 'Next Week (' + formatShortDate(d7) + ')' }
+ ];
+ box.style.display = 'flex';
+ box.innerHTML = picks.map(p => `<button type="button" class="chip ${_ciState.repeatLaterDate===p.dk?'chip-sage':''}" style="font-size:11.5px;padding:4px 9px" onclick="_ciState.repeatLaterDate='${p.dk}';onCheckinRepeatModeChange('later')">${esc(p.label)}</button>`).join('') +
+  `<input type="date" value="${esc(_ciState.repeatLaterDate)}" min="${esc(shiftDateKey(base,2))}" onchange="_ciState.repeatLaterDate=this.value" style="padding:3px 7px;border:1px solid var(--line);border-radius:7px;font-size:11.5px">`;
 }
 
 function saveTaskCheckin(){
@@ -8614,10 +9791,17 @@ function saveTaskCheckin(){
  if(!actId) return;
  const dk = dateKey || todayKey();
  const note = (document.getElementById('ciNote')?.value || '').trim();
- const staySame = level < 3 ? Boolean(document.getElementById('ciStaySame')?.checked) : false;
+ const repeatChoice = level < 3 ? (_ciState.repeatMode || 'none') : 'none';
+ const staySame = (repeatChoice === 'tomorrow');
 
  if(!state.dailyLogs[dk]) state.dailyLogs[dk] = {};
- state.dailyLogs[dk][actId] = { level, staySame, note, ts:Date.now() };
+ state.dailyLogs[dk][actId] = { level, staySame, repeatChoice, note, ts:Date.now() };
+ state.noRepeatIds = state.noRepeatIds || [];
+ if(repeatChoice === 'none'){
+  if(!state.noRepeatIds.includes(actId)) state.noRepeatIds.push(actId);
+ } else {
+  state.noRepeatIds = state.noRepeatIds.filter(x => x !== actId);
+ }
 
  const prev = state.taskLevels[actId] || { level:0, lastDate:'', historyCount:0 };
  state.taskLevels[actId] = {
@@ -8643,17 +9827,31 @@ function saveTaskCheckin(){
   state.planMeta[_tk] = rebuilt.meta;
  }
 
+ // Connected Flowchart Sync: logging L1/L2/L3 immediately updates Next Week's connected progression!
+ invalidateFutureConnectedWeeks(getWeekMondayKey(dk));
+ // Apply parent's explicit repeat choice!
+ let laterDkUsed = '';
+ if(repeatChoice === 'later' && _ciState.repeatLaterDate){
+  laterDkUsed = _ciState.repeatLaterDate;
+  cascadePlaceActivityOnDate(actId, laterDkUsed, '🔁 Spaced Repeat (Level ' + Math.min(3, level + 1) + ')');
+ } else if(repeatChoice === 'tomorrow'){
+  laterDkUsed = shiftDateKey(dk, 1);
+  cascadePlaceActivityOnDate(actId, laterDkUsed, '🔁 Parent-Requested Repeat Tomorrow');
+ }
  save();
  closeModal('taskCheckinModal');
+ refreshAllPlanViews();
  renderActiveView();
  const cName = state.child?.name || 'your child';
  if(level === 3){
   showCelebration(actId);
-  toast(`🏆 Wonderful! ${cName} mastered Level 3 — tomorrow advances to the next step in this category!`);
- } else if(staySame){
-  toast(`💛 Saved Level ${level} — we’ll give ${cName} one more gentle day on Level ${level} tomorrow.`);
+  toast(`🏆 Wonderful! ${cName} mastered Level 3 — fresh new activities ahead!`);
+ } else if(repeatChoice === 'later' && laterDkUsed){
+  toast(`🗓️ Saved Level ${level} — tomorrow stays fresh, and we scheduled a repeat on ${formatWeekdayShort(laterDkUsed)}!`);
+ } else if(repeatChoice === 'tomorrow'){
+  toast(`🔁 Saved Level ${level} — scheduled another gentle round for tomorrow as requested!`);
  } else {
-  toast(`🌱 Saved Level ${level} — tomorrow’s plan gently moves to Level ${level+1} of this same task!`);
+  toast(`✨ Saved Level ${level} — no repeat tomorrow! Fresh new activities ready.`);
  }
 }
 
@@ -8763,9 +9961,10 @@ function activityCard(a,opts={}){
   <div class="meta"><span>${catIcon(a.cat)} ${esc(catName(a.cat))}</span><span>⏱ ${esc(a.prep)}</span><span>▶ ${esc(a.dur)}</span><span>${a.setting==='outdoor'?'🌳 Outdoor':'🏠 Indoor'}</span>${a.messFree?'<span>✨ Mess-free</span>':''}${a.sensory?'<span>✋ Sensory</span>':''}</div>
   <div class="skill-tag-row">
     <span class="focus-cat-badge">${getActivitySkillProfile(a, meta).icon} Focus: ${esc(getActivitySkillProfile(a, meta).focusType)}</span>
+    ${meta && meta.masteryRole ? `<span class="chip" style="font-size:11px;font-weight:800;background:${meta.masteryRole==='support'?'#EEF6FF':'#FFF6E0'};color:${meta.masteryRole==='support'?'#1E4D7B':'#7A5311'};border:1px solid ${meta.masteryRole==='support'?'#C5DDF7':'#EAD095'}">${meta.masteryRole==='support' ? ('🧩 Supports Skill #'+meta.masterySkillNum+': '+esc((meta.masteryCoreTitle||'').slice(0,34))+((meta.masteryCoreTitle||'').length>34?'…':'')) : ('🏆 Weekly Skill #'+meta.masterySkillNum+(meta.masteryRole==='core_showcase'?' · Sunday Mastery Showcase':' · Core Goal'))}</span>` : ''}
     <span class="skill-dev-badge">🧬 Skill: ${esc(getActivitySkillProfile(a, meta).skillDeveloping.slice(0,68))}${getActivitySkillProfile(a, meta).skillDeveloping.length>68?'…':''}</span>
   </div>
-  <p style="font-size:13px;color:var(--slate2)">${esc(a.obj.slice(0,130))}${a.obj.length>130?'…':''}</p>
+  <p style="font-size:13px;color:var(--slate2)">${esc((a.obj||a.why||'').slice(0,130))}${(a.obj||a.why||'').length>130?'…':''}</p>
   ${meta ? `<div class="why-pill"><b>💡 Why planned:</b> ${esc(explainTaskChoice(a, meta))}</div>` : ''}
   <div class="home-swap-pill"><b>🏠 With things at home:</b> ${esc(buildHomeAlternatives(a))}</div>
   <div style="font-size:12px"><b>🌙 Prep items:</b> ${(a.matHouse||[]).slice(0,3).map(esc).join(', ')}${(a.matHouse||[]).length>3?' +'+(a.matHouse.length-3):''}</div>
@@ -8773,9 +9972,8 @@ function activityCard(a,opts={}){
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;align-items:center">
     <button class="btn btn-primary btn-small" onclick="openActivity('${safeId}')">How to Make &amp; Play</button>
     <button class="btn ${done?'btn-outline':'btn-terra'} btn-small" onclick="openTaskCheckinModal('${safeId}','${esc(dateKey)}')">${dayLog?('✓ Done · L'+dayLog.level):(done?'✓ Tracked':'✓ Track Progress')}</button>
-    <button class="btn btn-like btn-small ${liked?'liked':''}" onclick="toggleLike('${safeId}')">${liked?'❤️':'🤍'}</button>
-    <button class="btn btn-outline btn-small" onclick="toggleSave('${safeId}')">${saved?'🔖':'🔖 Save'}</button>
-    ${moveCtrl}
+    <button class="btn btn-outline btn-small" style="border-color:#DFC484;background:#FFFDF5;color:#6E4B10" onclick="openSmartPlanModal('${safeId}','${esc(dateKey)}')">🧰 Don’t Have This? Move Day</button>
+    <button class="btn btn-outline btn-small" onclick="toggleSave('${safeId}')">${saved?'🔖 Saved':'🔖'}</button>
   </div>
   ${done?`<div style="font-size:12px;color:var(--sage-dark)">✓ ${esc(state.completed?.[a.id]?.status||'Logged · Level '+(curLvl||1))} • ${esc(state.completed?.[a.id]?.date||dateKey)}</div>`:''}
  </div>`;
@@ -8902,7 +10100,8 @@ function openActivity(id){
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
     <button class="btn btn-primary btn-small" onclick="addToToday('${safeId}')">☀️ Add to Today</button>
-    <button class="btn btn-outline btn-small" onclick="scheduleRepeatTomorrow('${safeId}')">🔁 Repeat Tomorrow</button>
+    <button class="btn btn-outline btn-small" onclick="openSmartPlanModal('${safeId}','${esc(selectedDailyDate||todayKey())}','repeat')">🔁 Repeat on Another Day…</button>
+    <button class="btn btn-outline btn-small" style="border-color:#DFC484;background:#FFFDF5;color:#6E4B10" onclick="openSmartPlanModal('${safeId}','${esc(selectedDailyDate||todayKey())}')">🧰 Don’t Have This? Move Day</button>
     <button class="btn btn-like btn-small ${liked?'liked':''}" onclick="toggleLike('${safeId}');openActivity('${safeId}')">${liked?'❤️ Liked':'🤍 Like'}</button>
     <button class="btn btn-outline btn-small" onclick="toggleSave('${safeId}');openActivity('${safeId}')">${saved?'🔖 Saved':'🔖 Save'}</button>
     <button class="btn ${done?'btn-outline':'btn-terra'} btn-small" onclick="toggleComplete('${safeId}');openActivity('${safeId}')">${done?'✓ Completed':'✓ Mark Completed'}</button>
@@ -8985,9 +10184,7 @@ function openActivity(id){
     <div class="sug-wrap" id="sug-act-note">${renderSugChipsHtml('act-note', SMART_SUGGESTIONS.activityNote)}</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button class="btn btn-primary btn-small" onclick="saveActivityNote('${safeId}')">Save Reflection</button>
-      <button class="btn btn-outline btn-small" onclick="skipActivity('${safeId}')">Skip Today</button>
-      <button class="btn btn-outline btn-small" onclick="rescheduleActivity('${safeId}')">Move to Tomorrow</button>
-      <button class="btn btn-outline btn-small" onclick="replaceActivity('${safeId}')">Swap with Another</button>
+      <button class="btn btn-outline btn-small" onclick="openSmartPlanModal('${safeId}','${esc(selectedDailyDate||todayKey())}')">🔄 Skip / Move / Missing Items…</button>
     </div>
     <p style="font-size:12px;color:var(--slate2);margin-top:8px">Unsuccessful attempts are not failures. Follow your child’s lead.</p>
   </div>`;
@@ -9045,7 +10242,9 @@ function renderDashboard(){
   </div>`;
  const _todayDataV24 = getActivitiesForDate(todayKey());
  document.getElementById('todayThemeChip').textContent='Theme: '+theme + ' · 🌈 Sensory · 🎯 Hand-Eye · 💃 Dance';
- document.getElementById('todayList').innerHTML=(slottedNow.length ? renderDailySkillFocusStripHtml(slottedNow.map(i=>i.act), _todayDataV24.meta) : '') + (slottedNow.length?slottedNow.map(item=>activityCard(item.act,{movable:true,timeSlot:item,dateKey:todayKey(),planMeta:_todayDataV24.meta[item.act.id]||null})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">All today’s cards moved or cleared! Tap below for a fresh balanced mix.</p></div>`);
+ const prepEl = document.getElementById('todayPrepChip');
+ if(prepEl){ const ps = getDayPrepSummary(_todayDataV24.acts); prepEl.textContent = `⏱️ ~${ps.totalMin} min prep (${_todayDataV24.acts.length} tasks)`; }
+ document.getElementById('todayList').innerHTML=renderWeeklyMasteryMissionHtml(todayKey(), true) + (slottedNow.length ? renderDailySkillFocusStripHtml(slottedNow.map(i=>i.act), _todayDataV24.meta) : '') + (slottedNow.length?slottedNow.map(item=>activityCard(item.act,{movable:true,timeSlot:item,dateKey:todayKey(),planMeta:_todayDataV24.meta[item.act.id]||null})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">All today’s cards moved or cleared! Tap below for a fresh balanced mix.</p></div>`);
  let _dashRoadmapWrap = document.getElementById('dashNightAndRoadmap');
  if(!_dashRoadmapWrap){
   _dashRoadmapWrap = document.createElement('div');
@@ -9066,7 +10265,7 @@ function renderDashboard(){
     <div style="background:var(--cream);padding:12px;border-radius:12px;text-align:center"><div style="font-size:24px;font-weight:700">${state.saved.length}</div><div style="font-size:12px;color:var(--slate2)">🔖 Saved</div></div>
     <div style="background:var(--cream);padding:12px;border-radius:12px;text-align:center"><div style="font-size:24px;font-weight:700">${state.journal.length}</div><div style="font-size:12px;color:var(--slate2)">📓 Observations</div></div>
   </div>
-  <div class="progress-bar" style="margin-top:12px"><div class="progress-fill" style="width:${Math.min(100,doneToday/5*100)}%"></div></div>
+  <div class="progress-bar" style="margin-top:12px"><div class="progress-fill" style="width:${Math.min(100,doneToday/getDailyMaxTasks()*100)}%"></div></div>
   <p style="font-size:12px;color:var(--slate2);margin-top:6px">Gentle progress — no scores. Every exploration counts.</p>`;
  document.getElementById('weekPreview').innerHTML=`<b>${esc(monthly.weeks[2]||monthly.weeks[0])}</b><p style="font-size:13px;color:var(--slate2);margin:6px 0">Blends Everyday Play + Cardboard DIY Studio. Move any activity across Monday–Sunday anytime.</p><div style="display:flex;gap:6px;flex-wrap:wrap">${today.slice(0,3).map(a=>`<span class="chip">${a.diy?'📦':'🌱'} ${esc(a.title.slice(0,26))}</span>`).join('')}</div><button class="btn btn-outline btn-small" style="margin-top:10px" onclick="showView('weekly')">Open Weekly Schedule →</button>`;
  document.getElementById('monthPreview').innerHTML=`<b>${esc(monthly.theme)}</b><p style="font-size:13px;color:var(--slate2);margin:6px 0">${esc(monthly.focus)}</p><div style="display:flex;gap:6px;flex-wrap:wrap">${monthly.cats.map(c=>`<span class="chip chip-sage">${esc(c)}</span>`).join('')}</div>`;
@@ -9075,24 +10274,29 @@ function renderDashboard(){
  const favs=favIds.map(id=>byId.get(id)).filter(Boolean);
  document.getElementById('repeatSection').innerHTML=favs.length?favs.slice(0,12).map(a=>`<button class="chip chip-sage" onclick="openActivity('${esc(a.id)}')">${isLiked(a.id)?'❤️':'🔁'} ${esc(a.title)}</button>`).join('')+`<span style="font-size:13px;color:var(--slate2)">— repetition builds mastery.</span>`:`<span style="font-size:13px;color:var(--slate2)">Tap ❤️ Like on any activity or mark “Enjoyed and repeated” — it will appear here for easy revisiting.</span>`;
 }
-function refreshTodayMix(){const prev=state.todayPlan[todayKey()]||[];state.todayPlan[todayKey()]=defaultTodayIds(prev);save();renderActiveView();toast('Refreshed with 5 fresh age-matched activities for '+getAgeGroup()+' ☀️')}
+function refreshTodayMix(){const prev=state.todayPlan[todayKey()]||[];state.todayPlan[todayKey()]=defaultTodayIds(prev);save();renderActiveView();toast('Refreshed with 4 fresh age-matched activities for '+getAgeGroup()+' ☀️')}
 
 // ============ RENDER: PLAN / DAILY / WEEKLY / MONTHLY ============
 function renderPlan(){
  const age=getAgeGroup(); const m=MONTHLY[age]||MONTHLY['30-36'];
- const acts=allActivities().filter(a=>a.age===age);
+ const acts=allActivities().filter(a=>isStrictAgeMatch(a, age));
+ const coreActs=acts.filter(a=>!a.diy);
+ const diyActs=acts.filter(a=>a.diy);
  document.getElementById('planContent').innerHTML=`
-  <div class="card" style="margin-bottom:16px"><h3 style="font-size:18px">Age Stage: ${age==='3-4'?'3–4 years':age+' months'} → Monthly Focus: ${esc(m.theme)}</h3><p style="font-size:14px;color:var(--slate2);margin-top:6px">${esc(m.focus)}</p>
+  <div class="card" style="margin-bottom:16px"><h3 style="font-size:18px">Age Stage: ${age==='3-4'?'3–4 years':(age==='4-5'?'4–5 years':(age==='5-6'?'5–6 years':age+' months'))} → Monthly Focus: ${esc(m.theme)}</h3><p style="font-size:14px;color:var(--slate2);margin-top:6px">${esc(m.focus)}</p>
   <div class="grid2" style="margin-top:12px"><div><b>🌿 Montessori objectives</b><ul style="margin-left:18px;font-size:14px">${m.montessori.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>🔬 First-principles objectives</b><ul style="margin-left:18px;font-size:14px">${m.first.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
   <h3 style="font-size:16px;margin:16px 0 10px">Weekly Themes (4)</h3>
-  <div class="grid2">${m.weeks.map((w,i)=>`<div class="card"><b>${esc(w)}</b><p style="font-size:13px;color:var(--slate2);margin:6px 0">Daily recommendations, repetition opportunities, materials &amp; reflection in Weekly view.</p><button class="btn btn-outline btn-small" onclick="showView('weekly')">Open Week ${i+1} →</button></div>`).join('')}</div>
-  <h3 style="font-size:16px;margin:20px 0 10px">🌿 Everyday Play &amp; Montessori Paths in This Stage (${acts.filter(a=>!a.diy).length})</h3>
-  <div class="grid3">${acts.filter(a=>!a.diy).map(a=>activityCard(a)).join('')}</div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px">
-    <h3 style="font-size:16px">📦 Cardboard DIY Boards in This Stage (${acts.filter(a=>a.diy).length})</h3>
-    <button class="btn btn-outline btn-small" onclick="showView('diy')">Browse All 136 Cardboard DIY Boards →</button>
+  <div class="grid2">${m.weeks.map((w,i)=>`<div class="card"><b>${esc(w)}</b><p style="font-size:13px;color:var(--slate2);margin:6px 0">Daily 4-pillar priorities (Sensory · Hand-Eye · Dance · Daily Focus) synced with your Weekly Curriculum.</p><button class="btn btn-outline btn-small" onclick="showView('weekly')">Open Weekly Plan →</button></div>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 10px">
+    <h3 style="font-size:16px">🌿 Stage-Matched Play &amp; Montessori Highlights (Showing 12 of ${coreActs.length})</h3>
+    <button class="btn btn-primary btn-small" onclick="showView('explore');document.getElementById('f-age').value='${esc(age)}';renderExplore();">Browse All ${coreActs.length} Stage Activities →</button>
   </div>
-  <div class="grid3">${acts.filter(a=>a.diy).map(a=>activityCard(a)).join('')}</div>`;
+  <div class="grid3">${coreActs.slice(0,12).map(a=>activityCard(a)).join('')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px">
+    <h3 style="font-size:16px">📦 Cardboard DIY Boards in This Stage (Showing ${Math.min(6,diyActs.length)} of ${diyActs.length})</h3>
+    <button class="btn btn-outline btn-small" onclick="showView('diy')">Browse Cardboard DIY Studio →</button>
+  </div>
+  <div class="grid3">${diyActs.slice(0,6).map(a=>activityCard(a)).join('')}</div>`;
 }
 function renderDaily(){
  ensureCurriculumState();
@@ -9110,6 +10314,7 @@ function renderDaily(){
   ${renderCurriculumCalendarHtml()}
   ${renderCarryForwardBannerHtml(dk)}
   ${renderCuteRhythmBar()}
+  ${renderWeeklyMasteryMissionHtml(dk, true)}
   ${slotted.length ? renderDailySkillFocusStripHtml(slotted.map(i=>i.act), dayData.meta) : ''}
   <div class="grid2">${slotted.length?slotted.map(item=>activityCard(item.act,{movable:!dayData.isPast&&!dayData.isFuture,timeSlot:item,dateKey:dk,planMeta:dayData.meta[item.act.id]||null})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">${emptyMsg}</p></div>`}</div>
   ${renderNightBeforePrepCardHtml(dk)}
@@ -9130,24 +10335,14 @@ function saveDailyReflection(){const el=document.getElementById('daily-ref');if(
 
 const WEEK_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function ensureWeekPlan(force=false){
- const ageW = getAgeGroup();
- const maxN = getDailyMaxTasks();
- const byId = _getFastActMap();
- const hasKeys = Object.keys(state.weekPlan).length > 0;
- const hasWrongAge = hasKeys && Object.values(state.weekPlan).some(arr=>Array.isArray(arr)&&arr.some(id=>{
-  const a=byId.get(id);
-  return a && !isStrictAgeMatch(a, ageW);
- }));
- if(hasKeys && !force && !hasWrongAge && state.weekPlanVersion === 26) return;
-
- const usedWeek = new Set();
- WEEK_DAYS.forEach((dName, i) => {
-  const dk = shiftDateKey(todayKey(), i);
-  const ids = defaultTodayIds([...usedWeek], dk);
-  ids.forEach(id => usedWeek.add(id));
-  state.weekPlan[i] = ids.slice(0, maxN);
- });
- state.weekPlanVersion = 26;
+ if(force){
+  const keys = getCurrentWeekDateKeys();
+  keys.forEach(dk => {
+   const hasLogs = state.dailyLogs?.[dk] && Object.keys(state.dailyLogs[dk]).length > 0;
+   if(!hasLogs) delete state.todayPlan[dk];
+  });
+ }
+ syncWeekPlanFromDates();
  save();
 }
 function renderWeekly(){
@@ -9175,27 +10370,51 @@ function renderWeekly(){
      </div>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
        <button class="btn btn-primary btn-small" onclick="openScheduleModal()">🎯 Tune Priorities</button>
-       <button class="btn btn-outline btn-small" onclick="showView('daily')">☀️ Today’s Plan</button>
+       <button class="btn btn-outline btn-small" onclick="openQuickAddIdeaModal(todayKey())">➕ Add Idea</button>
+      <button class="btn btn-outline btn-small" onclick="showView('daily')">☀️ Today’s Plan</button>
      </div>
    </div>
    <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:${wkA.pct}%"></div></div>
    <div class="wk-pillars">${pillarCards}</div>
   </div>`;
  }
+ const wkOff = selectedWeekOffset || 0;
+ const wkKeys = getWeekDateKeys(wkOff);
+ const wkRangeLabel = (wkOff===0?'This Week':(wkOff===1?'Next Week':(wkOff===-1?'Last Week':(wkOff>1?'In '+wkOff+' Weeks':Math.abs(wkOff)+' Weeks Ago')))) + ' (' + formatShortDate(wkKeys[0]) + ' – ' + formatShortDate(wkKeys[6]) + ')';
+ let wkNav = document.getElementById('weeklyWeekSwitcher');
+ if(!wkNav){
+  wkNav = document.createElement('div');
+  wkNav.id = 'weeklyWeekSwitcher';
+  const calEl = document.getElementById('weeklyCalendar');
+  if(calEl && calEl.parentElement) calEl.parentElement.insertBefore(wkNav, calEl);
+ }
+ if(wkNav){
+  wkNav.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px;padding:9px 12px;border-radius:12px;background:#F7FBF6;border:1px solid #CFE2CC">
+    <button type="button" class="btn btn-outline btn-small" onclick="shiftWeeklyView(-1)">◀ Prev Week</button>
+    <div style="font-weight:800;font-size:14px;color:var(--slate)">📅 ${esc(wkRangeLabel)}</div>
+    <div style="display:flex;gap:6px">
+      ${wkOff!==0?`<button type="button" class="btn btn-outline btn-small" onclick="shiftWeeklyView(0)">This Week</button>`:''}
+      <button type="button" class="btn btn-primary btn-small" onclick="shiftWeeklyView(1)">Next Week ▶</button>
+    </div>
+  </div>` + renderWeeklyMasteryMissionHtml(wkKeys[0], false);
+ }
  document.getElementById('weeklyCalendar').innerHTML=WEEK_DAYS.map((d,i)=>{
-  const isToday=i===(new Date().getDay()+6)%7;
-  const ids=state.weekPlan[i]||[];
+  const dk = wkKeys[i];
+  const isToday = dk === todayKey();
+  const dayData = getActivitiesForDate(dk);
+  const dayActs = dayData.acts || [];
+  const ids = dayActs.map(a => a.id);
+  if(wkOff === 0) state.weekPlan[i] = ids;
   ids.forEach(id=>allPlannedIds.add(id));
-  const dayActs=ids.map(id=>byId.get(id)).filter(Boolean);
-  const arc = WEEK_ARC_THEMES[i]||{tag:'',focus:''}; return `<div class="cal-day ${isToday?'today':''}"><span class="day-arc-tag">${esc(arc.tag)}</span><h4>${d} ${isToday?'• Today':''}</h4><div style="font-size:11px;color:var(--slate2);margin-bottom:6px">${esc(arc.focus)}</div>
-   ${dayActs.length?dayActs.map(a=>{const sid=esc(a.id);return `<div class="cal-item ${isDone(a.id)?'done':''}">
-     <div style="font-size:10px;color:var(--slate2);margin-bottom:2px">${a.diy?'📦 Cardboard DIY':'🌱 Everyday Play'}</div>
-     <b>${esc(a.title)}</b><br><span style="font-size:11px">${catIcon(a.cat)} ${esc(catName(a.cat))} • ${esc(a.dur)}</span>
+  const arc = WEEK_ARC_THEMES[i]||{tag:'',focus:''};
+  return `<div class="cal-day ${isToday?'today':''}"><span class="day-arc-tag">${esc(arc.tag)}</span><h4>${d} <span style="font-weight:500;font-size:11px;color:var(--slate2)">${esc(formatShortDate(dk))}</span> ${isToday?'• Today':''}</h4><div style="font-size:11px;color:var(--slate2);margin-bottom:6px">${esc(arc.focus)}</div>
+   ${dayActs.length?dayActs.map(a=>{const sid=esc(a.id);const sp=getActivitySkillProfile(a, dayData.meta?.[a.id]);return `<div class="cal-item ${isDone(a.id)?'done':''}">
+     <div style="font-size:10px;color:var(--sage-dark);font-weight:700;margin-bottom:2px">${dayData.meta?.[a.id]?.masteryRole==='support' ? ('🧩 Supports Skill #'+dayData.meta[a.id].masterySkillNum) : (dayData.meta?.[a.id]?.masterySkillNum ? ('🏆 Core Skill #'+dayData.meta[a.id].masterySkillNum) : (sp.icon+' '+esc(sp.focusType)))}</div>
+     <b>${esc(a.title)}</b><br><span style="font-size:11px;color:var(--slate2)">🧬 ${esc(sp.skillDeveloping.slice(0,48))}${sp.skillDeveloping.length>48?'…':''}</span>
      <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;align-items:center">
-       <button class="btn btn-outline btn-small" style="padding:3px 7px;font-size:11px" onclick="openActivity('${sid}')">Make/Play</button>
-       <button class="btn btn-outline btn-small" style="padding:3px 7px;font-size:11px" onclick="toggleComplete('${sid}')">${isDone(a.id)?'✓':'Done'}</button>
-       <select class="move-select" aria-label="Move to day" onchange="if(this.value!==''){moveBetweenDays('${sid}',${i},+this.value);this.value=''}"><option value="">Move →</option>${WEEK_DAYS.map((dn,di)=>di===i?'':`<option value="${di}">${dn.slice(0,3)}</option>`).join('')}</select>
-       <button class="btn btn-outline btn-small" style="padding:3px 7px;font-size:11px" onclick="removeFromDay('${sid}',${i})">✕</button>
+       <button class="btn btn-outline btn-small" style="padding:3px 7px;font-size:11px" onclick="openActivity('${sid}')">How-To</button>
+       <button class="btn btn-outline btn-small" style="padding:3px 7px;font-size:11px" onclick="openTaskCheckinModal('${sid}','${esc(dk)}')">${isDone(a.id)?'✓':'Track'}</button>
+       <button class="btn btn-outline btn-small" style="padding:3px 7px;font-size:11px;border-color:#DFC484;color:#6E4B10;background:#FFFDF5" onclick="openSmartPlanModal('${sid}','${esc(dk)}')">🧰 Move Day</button>
      </div>
    </div>`}).join(''):'<div style="font-size:12px;color:var(--slate2)">Free play / rest</div>'}
    <button class="btn btn-outline btn-small" style="width:100%;margin-top:6px;font-size:12px" onclick="addToDay(${i})">+ Add Activity</button>
@@ -9203,7 +10422,7 @@ function renderWeekly(){
  }).join('');
  const plannedActs=[...allPlannedIds].map(id=>byId.get(id)).filter(Boolean);
  const mats=[...new Set(plannedActs.flatMap(a=>a.matHouse||[]))];
- document.getElementById('weeklyMaterials').innerHTML=(mats.length?mats.slice(0,18).map(m=>`<span class="chip chip-sage">✓ ${esc(m)}</span>`).join(''):'')+`<span style="font-size:12px;color:var(--slate2)">Everyday household supplies &amp; recycled cardboard. Use “Move →” on any card to reschedule between days.</span>`;
+ document.getElementById('weeklyMaterials').innerHTML=(mats.length?mats.slice(0,18).map(m=>`<span class="chip chip-sage">✓ ${esc(m)}</span>`).join(''):'')+`<span style="font-size:12px;color:var(--slate2)">Everyday household supplies &amp; recycled cardboard. Tap “🧰 Move Day” on any card to shift it to another day this week or next week — the rest of the week adjusts automatically.</span>`;
  const ref=state.reflection[todayKey()];
  if(ref){
   const f1=document.getElementById('ref-fav'),f2=document.getElementById('ref-rep'),f3=document.getElementById('ref-notes');
@@ -9217,10 +10436,12 @@ function renderWeekly(){
  mountSugChips('sug-ref-notes','ref-notes', SMART_SUGGESTIONS.weeklyNotes);
 }
 function scheduleToDay(id,dayIdx){
- ensureWeekPlan();
- if(!Array.isArray(state.weekPlan[dayIdx])) state.weekPlan[dayIdx]=[];
- if(!state.weekPlan[dayIdx].includes(id)) state.weekPlan[dayIdx].push(id);
- save(); renderActiveView(); toast('Scheduled for '+WEEK_DAYS[dayIdx]+' 📅');
+ const keys = getWeekDateKeys(selectedWeekOffset || 0);
+ const dk = keys[dayIdx] || todayKey();
+ capturePlanUndoSnapshot('Added activity to ' + formatWeekdayShort(dk));
+ const shifted = cascadePlaceActivityOnDate(id, dk, '📅 Added to ' + WEEK_DAYS[dayIdx]);
+ refreshAllPlanViews();
+ showPlanUndoBar('📅 Added to ' + formatWeekdayShort(dk) + (shifted.length ? ' · Shifted ' + shifted.length + ' task(s) forward' : ''));
 }
 function moveBetweenDays(id,fromIdx,toIdx){
  ensureWeekPlan();
@@ -10017,7 +11238,10 @@ function resetData(){if(confirm('Reset all local data?')){try{localStorage.remov
 function renderCMS(){
  document.getElementById('cms-cat').innerHTML=CATEGORIES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
  const all=allActivities();
- document.querySelector('#cmsTable tbody').innerHTML=all.map(a=>{const sid=esc(a.id);return `<tr><td><b>${esc(a.title)}</b></td><td>${esc(a.age)}</td><td>${esc(catName(a.cat))}</td><td><span class="chip ${a.status==='published'?'chip-sage':a.status==='review'?'chip-mustard':''}">${esc(a.status||'published')}</span></td><td><button class="btn btn-outline btn-small" onclick="openActivity('${sid}')">View</button> ${(a.id.startsWith('cms')||a.id.startsWith('cu'))?`<button class="btn btn-outline btn-small" onclick="cmsDelete('${sid}')">Delete</button>`:''}</td></tr>`}).join('');
+ const q=(document.getElementById('cms-search')?.value||'').toLowerCase().trim();
+ const filtered = q ? all.filter(a=>(a.title+' '+a.age+' '+catName(a.cat)).toLowerCase().includes(q)) : all;
+ const shown = filtered.slice(0, 40);
+ document.querySelector('#cmsTable tbody').innerHTML=shown.map(a=>{const sid=esc(a.id);return `<tr><td><b>${esc(a.title)}</b></td><td>${esc(a.age)}</td><td>${esc(catName(a.cat))}</td><td><span class="chip ${a.status==='published'?'chip-sage':a.status==='review'?'chip-mustard':''}">${esc(a.status||'published')}</span></td><td><button class="btn btn-outline btn-small" onclick="openActivity('${sid}')">View</button> ${(a.id.startsWith('cms')||a.id.startsWith('cu'))?`<button class="btn btn-outline btn-small" onclick="cmsDelete('${sid}')">Delete</button>`:''}</td></tr>`;}).join('') + (filtered.length > 40 ? `<tr><td colspan="5" style="text-align:center;color:var(--slate2);font-size:12.5px">Showing first 40 of ${filtered.length} activities (use Explore to filter all ${all.length}).</td></tr>` : '');
 }
 function cmsSave(){
  const title=document.getElementById('cms-title').value.trim(); if(!title){toast('Title required');return}

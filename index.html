@@ -584,7 +584,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
               <button class="btn btn-outline btn-small" onclick="showView('daily')" title="Open full curriculum calendar &amp; daily tracker">📅 Calendar</button>
             </div>
           </div>
-          <p style="font-size:13px;color:var(--slate2);margin:6px 0 12px">Always <b>4 focused tasks/day</b> balanced for quick prep &amp; zero back-to-back repeats. Missing items or feels repetitive? Tap <b>“🧰 Don’t Have This? Move Day”</b> on any card.</p>
+          <p style="font-size:13px;color:var(--slate2);margin:6px 0 12px">4 age-matched activities each day — each card shows its weekly mastery goal, supporting focus activities &amp; next level when mastered. Adapts automatically to your daily check-ins &amp; reflections.</p>
           <div id="todayList" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px">
@@ -6109,6 +6109,122 @@ function getWeekIndexNumber(mondayKey){
  return Math.floor(dt.getTime() / (7 * 86400000));
 }
 
+function getDailyReportSignals(targetDateKey){
+ const tk = targetDateKey || todayKey();
+ const texts = [];
+ const levels = [];
+ // Read recent 5 days of daily reflections & per-task check-in reports
+ for(let d = 0; d <= 5; d++){
+  const dk = shiftDateKey(tk, -d);
+  const ref = state.dailyReflection?.[dk];
+  if(ref && String(ref).trim()) texts.push(String(ref).toLowerCase());
+  const logs = state.dailyLogs?.[dk] || {};
+  Object.values(logs).forEach(lg => {
+   if(lg?.note && String(lg.note).trim()) texts.push(String(lg.note).toLowerCase());
+   if(lg?.level) levels.push(Number(lg.level));
+  });
+ }
+ const combined = texts.join(' ');
+ const needsFocus = /\b(focus|distract|short attention|restless|bored|fussy|lost interest|can't sit|cant sit|wandering|quick|attention)\b/.test(combined);
+ const needsGentle = /\b(hard|struggl|too tough|difficult|frustrat|cry|crying|not ready|couldn't|couldnt|needed help|stuck)\b/.test(combined);
+ const readyStepUp = /\b(easy|mastered|independent|did it alone|confident|fast|loved it|too easy|ready for more)\b/.test(combined);
+ const interestWords = [];
+ ['water','music','dance','song','ball','spoon','pour','rice','book','animal','paint','car','block','outside','nature','sensory','sort','scoop','puzzle','crayon','stack','climb'].forEach(w => {
+  if(combined.includes(w)) interestWords.push(w);
+ });
+ let summary = '';
+ if(needsFocus) summary = 'extra calm focus-building support';
+ else if(needsGentle) summary = 'gentler confidence-building steps';
+ else if(readyStepUp) summary = 'stepped-up challenge toward mastery';
+ else if(interestWords.length) summary = 'matched to favorite interest (' + interestWords.slice(0,2).join(', ') + ')';
+ return { hasReport: texts.length > 0 || levels.length > 0, needsFocus, needsGentle, readyStepUp, interestWords, summary };
+}
+
+function refreshRemainingWeekFromReport(baseDateKey){
+ const dk = baseDateKey || todayKey();
+ const monDk = getWeekMondayKey(dk);
+ const age = getAgeGroup();
+ const bp = ensureWeeklyMasteryBlueprint(monDk, false);
+ if(!bp || !Array.isArray(bp.skills)) return;
+ const sig = getDailyReportSignals(dk);
+ if(!sig.hasReport) return;
+
+ const byId = _getFastActMap();
+ const skipSet = new Set([...(state.skippedIds || []), ...(state.noRepeatIds || [])]);
+ const exactAll = allActivities().filter(a => isStrictAgeMatch(a, age) && !skipSet.has(a.id));
+ const stats = getRecentActivityStats(dk, 45);
+ const dtMon = parseDateKey(monDk);
+
+ // Collect already-locked/logged IDs in this week so we never disturb done days
+ const usedIds = new Set();
+ bp.skills.forEach(sk => { if(sk.coreId) usedIds.add(sk.coreId); });
+ for(let i = 0; i < 7; i++){
+  const wdk = dateToKey(new Date(dtMon.getTime() + i * 86400000));
+  if(wdk <= dk){
+   (state.todayPlan?.[wdk] || []).forEach(id => usedIds.add(id));
+  }
+ }
+
+ // Retune upcoming unlogged supporting days (Tue..Sat after baseDateKey) inside the SAME 4 weekly skills!
+ const curDow = getDayIndexInWeekMon0(dk);
+ for(let supDay = Math.max(1, curDow + 1); supDay <= 5; supDay++){
+  const wdk = dateToKey(new Date(dtMon.getTime() + supDay * 86400000));
+  const hasLogs = state.dailyLogs?.[wdk] && Object.keys(state.dailyLogs[wdk]).length > 0;
+  const isPinned = state.planMeta?.[wdk] && Object.values(state.planMeta[wdk]).some(m => m && (String(m.label||'').includes('Moved') || String(m.label||'').includes('Own Idea') || String(m.label||'').includes('Repeat')));
+  if(hasLogs || isPinned) continue;
+
+  let heavyCount = 0;
+  bp.skills.forEach(sk => {
+   const coreAct = byId.get(sk.coreId);
+   // Stay strictly within the SAME category / pillar — NO new categories!
+   const samePool = exactAll.filter(a => !usedIds.has(a.id) && (coreAct ? a.cat === coreAct.cat : true));
+   const pool = samePool.length >= 2 ? samePool : exactAll.filter(a => !usedIds.has(a.id));
+   if(!pool.length) return;
+
+   let best = null, bestScore = -1e9;
+   const anchorKw = extractSkillKeywords(coreAct);
+   for(const a of pool){
+    let s = scoreActivityForChild(a, stats, null);
+    const pMin = estimateActivityPrepMinutes(a);
+    if(heavyCount >= 1 && pMin >= 5) s -= 45;
+    if(pMin <= 2) s += 16;
+    // Apply real parent daily-report signals!
+    if(sig.needsFocus){
+     if(a.messFree) s += 18;
+     if(pMin <= 2) s += 18;
+     if((a.mins || 10) <= 10) s += 16;
+     if(/\b(focus|match|sort|pour|transfer|stack|peg|drop|scoop|calm|quiet|thread|pinch)\b/i.test((a.title||'')+' '+(a.obj||''))) s += 20;
+    }
+    if(sig.needsGentle){
+     if(getStageNum(a) <= 2) s += 22;
+     if(a.diff && /easy|gentle|beginner/i.test(a.diff)) s += 14;
+    }
+    if(sig.readyStepUp){
+     if(getStageNum(a) >= 2) s += 18;
+    }
+    if(sig.interestWords.length){
+     const txt = ((a.title||'')+' '+(a.obj||'')+' '+(a.matHouse||[]).join(' ')).toLowerCase();
+     sig.interestWords.forEach(w => { if(txt.includes(w)) s += 18; });
+    }
+    const akw = extractSkillKeywords(a);
+    akw.forEach(w => { if(anchorKw.has(w)) s += 7; });
+    if(s > bestScore){ bestScore = s; best = a; }
+   }
+   if(best){
+    sk.supportingIds[supDay - 1] = best.id;
+    usedIds.add(best.id);
+    if(estimateActivityPrepMinutes(best) >= 5) heavyCount++;
+   }
+  });
+  // Clear cached auto-plan for wdk so it reflects the report-adapted supporting activities immediately!
+  delete state.todayPlan[wdk];
+  if(state.planMeta) delete state.planMeta[wdk];
+ }
+ bp.lastReportSummary = sig.summary || '';
+ invalidateFutureConnectedWeeks(monDk);
+ syncWeekPlanFromDates();
+}
+
 function extractSkillKeywords(a){
  if(!a) return new Set();
  const txt = ((a.title||'') + ' ' + (a.skills||[]).join(' ') + ' ' + (a.obj||'')).toLowerCase();
@@ -6411,6 +6527,8 @@ function getWeeklyMasteryDayPlan(targetDateKey){
   }
   if(actId && byId.get(actId) && !ids.includes(actId)){
    ids.push(actId);
+   const supTitles = (sk.supportingIds || []).map(sid => byId.get(sid)?.title).filter(t => t && t !== byId.get(actId)?.title).slice(0, 2);
+   const repSig = getDailyReportSignals(dk);
    meta[actId] = {
     reason: sk.key==='sensory'?'daily_sensory':(sk.key==='handeye'?'handeye_focus':(sk.key==='movement'?'dance_focus':'daily_domain_focus')),
     label: badge,
@@ -6419,6 +6537,12 @@ function getWeeklyMasteryDayPlan(targetDateKey){
     masteryCoreTitle: sk.coreTitle,
     masteryCoreId: sk.coreId,
     masteryRole: role,
+    masteryNextTitle: sk.nextWhenMasteredTitle || '',
+    masteryNextId: sk.nextWhenMasteredId || '',
+    masterySupTitles: supTitles,
+    masteryConnType: sk.connectionType || '',
+    masteryFromTitle: sk.connectedFromTitle || '',
+    reportAdaptation: (role === 'support' && repSig.summary) ? repSig.summary : '',
     targetLevel: dowMon0 === 6 ? 3 : Math.min(3, Math.max(sk.targetLevel || 1, dowMon0 >= 3 ? 2 : 1))
    };
   }
@@ -9828,6 +9952,7 @@ function saveTaskCheckin(){
  }
 
  // Connected Flowchart Sync: logging L1/L2/L3 immediately updates Next Week's connected progression!
+ refreshRemainingWeekFromReport(dk);
  invalidateFutureConnectedWeeks(getWeekMondayKey(dk));
  // Apply parent's explicit repeat choice!
  let laterDkUsed = '';
@@ -9960,12 +10085,17 @@ function activityCard(a,opts={}){
   <h3 style="cursor:pointer" onclick="openActivity('${safeId}')">${esc(a.title)}</h3>
   <div class="meta"><span>${catIcon(a.cat)} ${esc(catName(a.cat))}</span><span>⏱ ${esc(a.prep)}</span><span>▶ ${esc(a.dur)}</span><span>${a.setting==='outdoor'?'🌳 Outdoor':'🏠 Indoor'}</span>${a.messFree?'<span>✨ Mess-free</span>':''}${a.sensory?'<span>✋ Sensory</span>':''}</div>
   <div class="skill-tag-row">
-    <span class="focus-cat-badge">${getActivitySkillProfile(a, meta).icon} Focus: ${esc(getActivitySkillProfile(a, meta).focusType)}</span>
-    ${meta && meta.masteryRole ? `<span class="chip" style="font-size:11px;font-weight:800;background:${meta.masteryRole==='support'?'#EEF6FF':'#FFF6E0'};color:${meta.masteryRole==='support'?'#1E4D7B':'#7A5311'};border:1px solid ${meta.masteryRole==='support'?'#C5DDF7':'#EAD095'}">${meta.masteryRole==='support' ? ('🧩 Supports Skill #'+meta.masterySkillNum+': '+esc((meta.masteryCoreTitle||'').slice(0,34))+((meta.masteryCoreTitle||'').length>34?'…':'')) : ('🏆 Weekly Skill #'+meta.masterySkillNum+(meta.masteryRole==='core_showcase'?' · Sunday Mastery Showcase':' · Core Goal'))}</span>` : ''}
-    <span class="skill-dev-badge">🧬 Skill: ${esc(getActivitySkillProfile(a, meta).skillDeveloping.slice(0,68))}${getActivitySkillProfile(a, meta).skillDeveloping.length>68?'…':''}</span>
+    <span class="skill-dev-badge">🧬 ${esc(getActivitySkillProfile(a, meta).skillDeveloping.slice(0,72))}${getActivitySkillProfile(a, meta).skillDeveloping.length>72?'…':''}</span>
   </div>
   <p style="font-size:13px;color:var(--slate2)">${esc((a.obj||a.why||'').slice(0,130))}${(a.obj||a.why||'').length>130?'…':''}</p>
-  ${meta ? `<div class="why-pill"><b>💡 Why planned:</b> ${esc(explainTaskChoice(a, meta))}</div>` : ''}
+  ${meta && meta.masteryRole ? `<div class="why-pill" style="background:#F7FBF6;border-color:#CFE2CC;line-height:1.5">
+    ${meta.masteryRole==='support'
+      ? `<div><b>🧩 Supporting Focus Activity</b> for this week’s goal: <a href="#" style="color:var(--sage-dark);font-weight:800;text-decoration:underline" onclick="event.preventDefault();openActivity('${esc(meta.masteryCoreId||a.id)}')">${esc(meta.masteryCoreTitle||'')}</a></div>`
+      : `<div><b>🏆 This Week’s Mastery Goal${meta.masteryRole==='core_showcase'?' (Sunday L3 Check)':''}</b>${meta.masteryConnType==='graduated'&&meta.masteryFromTitle?` · Graduated from “${esc(meta.masteryFromTitle)}”`:''}</div>`}
+    ${meta.masterySupTitles && meta.masterySupTitles.length ? `<div style="font-size:11.5px;color:var(--slate2);margin-top:2px"><b>Supporting activities this week:</b> ${esc(meta.masterySupTitles.join(' · '))}</div>` : ''}
+    ${meta.masteryNextTitle ? `<div style="font-size:11.5px;color:#4E3580;margin-top:2px"><b>➡️ Next level when mastered (L3):</b> ${esc(meta.masteryNextTitle)}</div>` : ''}
+    ${meta.reportAdaptation ? `<div style="font-size:11.5px;color:#2E6036;margin-top:2px"><b>💡 Tuned from your daily report:</b> ${esc(meta.reportAdaptation)}</div>` : ''}
+  </div>` : (meta ? `<div class="why-pill"><b>💡 Why planned:</b> ${esc(explainTaskChoice(a, meta))}</div>` : '')}
   <div class="home-swap-pill"><b>🏠 With things at home:</b> ${esc(buildHomeAlternatives(a))}</div>
   <div style="font-size:12px"><b>🌙 Prep items:</b> ${(a.matHouse||[]).slice(0,3).map(esc).join(', ')}${(a.matHouse||[]).length>3?' +'+(a.matHouse.length-3):''}</div>
   ${dayLog && dayLog.note ? `<div class="day-log-note"><b>${esc(formatShortDate(dateKey))} note:</b> ${esc(dayLog.note)}</div>` : ''}
@@ -10244,7 +10374,7 @@ function renderDashboard(){
  document.getElementById('todayThemeChip').textContent='Theme: '+theme + ' · 🌈 Sensory · 🎯 Hand-Eye · 💃 Dance';
  const prepEl = document.getElementById('todayPrepChip');
  if(prepEl){ const ps = getDayPrepSummary(_todayDataV24.acts); prepEl.textContent = `⏱️ ~${ps.totalMin} min prep (${_todayDataV24.acts.length} tasks)`; }
- document.getElementById('todayList').innerHTML=renderWeeklyMasteryMissionHtml(todayKey(), true) + (slottedNow.length ? renderDailySkillFocusStripHtml(slottedNow.map(i=>i.act), _todayDataV24.meta) : '') + (slottedNow.length?slottedNow.map(item=>activityCard(item.act,{movable:true,timeSlot:item,dateKey:todayKey(),planMeta:_todayDataV24.meta[item.act.id]||null})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">All today’s cards moved or cleared! Tap below for a fresh balanced mix.</p></div>`);
+ document.getElementById('todayList').innerHTML=(slottedNow.length?slottedNow.map(item=>activityCard(item.act,{movable:true,timeSlot:item,dateKey:todayKey(),planMeta:_todayDataV24.meta[item.act.id]||null})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">All today’s cards moved or cleared! Tap below for a fresh balanced mix.</p></div>`);
  let _dashRoadmapWrap = document.getElementById('dashNightAndRoadmap');
  if(!_dashRoadmapWrap){
   _dashRoadmapWrap = document.createElement('div');
@@ -10314,8 +10444,7 @@ function renderDaily(){
   ${renderCurriculumCalendarHtml()}
   ${renderCarryForwardBannerHtml(dk)}
   ${renderCuteRhythmBar()}
-  ${renderWeeklyMasteryMissionHtml(dk, true)}
-  ${slotted.length ? renderDailySkillFocusStripHtml(slotted.map(i=>i.act), dayData.meta) : ''}
+
   <div class="grid2">${slotted.length?slotted.map(item=>activityCard(item.act,{movable:!dayData.isPast&&!dayData.isFuture,timeSlot:item,dateKey:dk,planMeta:dayData.meta[item.act.id]||null})).join(''):`<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--slate2)">${emptyMsg}</p></div>`}</div>
   ${renderNightBeforePrepCardHtml(dk)}
   ${renderWhyAndRoadmapCardHtml(dk)}
@@ -10331,7 +10460,16 @@ function renderDaily(){
   </div>`;
  mountSugChips('sug-daily-ref', 'daily-ref', SMART_SUGGESTIONS.dailyRef);
 }
-function saveDailyReflection(){const el=document.getElementById('daily-ref');if(!el)return;const dk=selectedDailyDate||todayKey();state.dailyReflection[dk]=el.value.trim();save();toast('Reflection saved for '+formatShortDate(dk)+' — tomorrow’s plan will adapt 🌱');}
+function saveDailyReflection(){
+ const el=document.getElementById('daily-ref');if(!el)return;
+ const dk=selectedDailyDate||todayKey();
+ state.dailyReflection[dk]=el.value.trim();
+ refreshRemainingWeekFromReport(dk);
+ save();
+ refreshAllPlanViews();
+ const sig = getDailyReportSignals(dk);
+ toast('Reflection saved for '+formatShortDate(dk)+(sig.summary ? ' — upcoming supporting tasks tuned ('+sig.summary+') 🌱' : ' — tomorrow’s plan adapted 🌱'));
+}
 
 const WEEK_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function ensureWeekPlan(force=false){
@@ -10396,7 +10534,7 @@ function renderWeekly(){
       ${wkOff!==0?`<button type="button" class="btn btn-outline btn-small" onclick="shiftWeeklyView(0)">This Week</button>`:''}
       <button type="button" class="btn btn-primary btn-small" onclick="shiftWeeklyView(1)">Next Week ▶</button>
     </div>
-  </div>` + renderWeeklyMasteryMissionHtml(wkKeys[0], false);
+  </div>`;
  }
  document.getElementById('weeklyCalendar').innerHTML=WEEK_DAYS.map((d,i)=>{
   const dk = wkKeys[i];
